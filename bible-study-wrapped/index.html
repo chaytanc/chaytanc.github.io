@@ -169,6 +169,25 @@ p{margin:0;font-size:17px;max-width:42ch}
 #menu button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #menu button[aria-current]{box-shadow:inset 0 0 0 2px #fff}
 @media (max-height:680px){#slide{padding-top:50px;gap:12px}#slide h2{font-size:clamp(20px,5vw,26px)!important}.rows{gap:5px}.track{height:8px}.tl small{font-size:11px}.tl span{font-size:13px}.card{gap:8px;padding:14px 18px}.card .tagl{font-size:13px}.grid6 button{padding:10px 12px}.note{font-size:12px}}
+.egg{all:unset;cursor:pointer;display:inline-block;position:relative;line-height:0;-webkit-tap-highlight-color:transparent}
+.egg svg{display:block;overflow:visible;animation:hop 1s steps(2) infinite}
+.egg:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
+.card .egg{position:absolute;right:14px;bottom:100%;margin-bottom:-3px;z-index:2}
+.bub{position:absolute;bottom:100%;right:0;margin-bottom:8px;background:#fff;color:#111;font:700 12px/1.3 "DM Sans",sans-serif;padding:7px 10px;border-radius:10px;width:max-content;max-width:190px;text-align:left;white-space:normal;box-shadow:0 6px 18px rgba(0,0,0,.25);animation:pop .3s ease;z-index:3}
+.blink{animation:blink 1s steps(2) infinite}.flipA{animation:flipA 2.4s steps(1) infinite}.flipB{animation:flipB 2.4s steps(1) infinite}
+.raise{animation:hop .9s steps(2) infinite}.wag{animation:wag .5s steps(2) infinite}.fly{animation:fly 1.4s ease-in-out infinite alternate}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.2s steps(2) infinite}
+.swing{transform-box:fill-box;transform-origin:50% 0;animation:swing .7s ease-in-out infinite alternate}
+@keyframes hop{50%{transform:translateY(-2px)}}@keyframes wag{50%{transform:translateY(-1px)}}@keyframes blink{50%{opacity:.25}}
+@keyframes flipA{0%{opacity:1}50%{opacity:0}}@keyframes flipB{0%{opacity:0}50%{opacity:1}}
+@keyframes fly{to{transform:translate(4px,-5px)}}@keyframes pulse{50%{transform:scale(1.15)}}@keyframes swing{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.eggk{background:none;border:0;padding:0;margin:0;color:inherit;font:700 15px "DM Sans",sans-serif;text-align:left;cursor:pointer;align-self:flex-start}
+#parade{position:absolute;left:0;bottom:86px;z-index:7;display:flex;gap:16px;align-items:flex-end;pointer-events:none;animation:march 9s linear forwards}
+#parade span{display:block;animation:hop .45s steps(2) infinite}
+@keyframes march{from{transform:translateX(540px)}to{transform:translateX(-110%)}}
+.trot{position:relative;height:46px;overflow:hidden;margin-top:-4px}
+.trot>div{position:absolute;bottom:0;display:flex;gap:10px;align-items:flex-end;animation:trot 14s linear infinite}
+@keyframes trot{from{left:100%}to{left:-45%}}
 </style>
   <div id="menu" role="menu" hidden></div>
   <div id="ctl">
@@ -278,9 +297,62 @@ const TT={night:{bg:"#101010",ink:"#ffffff",sh:"#ff4fa3",sh2:"#00e1ff"},blue:{bg
 const neuro=Object.entries(R).filter(([,r])=>has(r[5])).map(([n,r])=>({l:n,v:r[5]}));
 const gio=Object.entries(R).filter(([,r])=>has(r[0])).map(([n,r])=>({l:n,v:r[0]}));
 const tiles=()=>P.map(p=>`<button data-go="${p.id}" style="background:${p.bg};color:${p.ink}"><span>${p.name}</span><small>${p.persona}</small></button>`).join("");
+/* 8-bit easter eggs: one sprite per person, drawn from photos, each doing something in character */
+const PAL0={E:"#1a1a1a",B:"#141414",k:"#3a3a3a",W:"#ffffff",r:"#e8251a",c:"#00e1ff",b:"#7436ff",L:"#c8ff3a",o:"#ff7a3d",y:"#ffd22e",p:"#ff4fa3",g:"#e8b923",s:"#d7dde3",n:"#111111",F:"#d8b58a",e:"#b98d62",v:"#8a2a6b",w:"#7a4a2a"};
+const BODY=["...TTTTTTTT...","..TTTTTTTTTT..","..TTTTTTTTTT..","..STTTTTTTTS..","....TTTTTT....","....PPPPPP....","....PP..PP....","....PP..PP....","....BB..BB...."];
+const bodyOf=(k,long)=>{const b=BODY.map(r=>r.split(""));
+  if(k==="inner")for(let y=0;y<5;y++){b[y][6]="U";b[y][7]="U"}
+  if(k==="hood"){b[1][5]="U";b[1][8]="U";b[2][5]="U";b[2][8]="U"}
+  if(k==="tank"){b[0]="...SSTTTTSS...".split("");b[1]="..SSTTTTTTSS..".split("");b[2]="..SSTTTTTTSS..".split("");b[7]="....SS..SS....".split("")}
+  if(long){for(let y=0;y<3;y++){b[y][2]="H";b[y][11]="H"}b[0][3]="H";b[0][10]="H"}
+  return b.map(r=>r.join(""))};
+const PROPS={
+  signal:{g:[".ccccc.","c.....c","..ccc..",".c...c.","...c...","...k...","...k...","...k..."],cls:"blink"},
+  cardA:{g:["WWWWW","WkkkW","WkWkW","WkWkW","WkkkW","WWWWW","..k..","..k.."],cls:"flipA"},
+  cardB:{g:["WWWWW","WkkkW","WkWkW","WkkkW","WWWkW","WWWWW","..k..","..k.."],cls:"flipB"},
+  shield:{g:[".bbbbb.","bbbLbbb","bbLLLbb","bbLLLbb","bbLLLbb","bbbobbb",".bbobb.","..bbb.."],cls:"raise"},
+  sun:{g:["..o.o..",".oyyyo.","oyyyyyo",".oyyyo.","..o.o.."],cls:"pulse"},
+  frisbee:{g:["ppppp",".ppp."],cls:"fly"},
+  bell:{g:["...k...","..ggg..",".ggggg.",".ggggg.",".ggggg.","ggggggg","...k..."],cls:"swing"},
+  sword:{g:[".s.",".s.",".s.",".s.",".s.",".s.","ggg",".w.",".w."],cls:"raise"},
+  dog:{g:[".........ee..",".........FEe.","F.......FFFFn",".FFFFFFFvFF..",".FFFFFFFF....",".FFFFFFFF....",".F.F...F.F...",".F.F...F.F..."],cls:"wag"}
+};
+const SP={
+  hasifi:{name:"Hasifi",pal:{H:"#1a1412",S:"#b37b57",M:"#7a3b30",T:"#1f2436",P:"#2a2f3a"},body:"plain",
+    head:["....HHHHHH....","...HHHHHHHH...","...HHHHHSSSH..","...SESSSSES...","...SSSSSSSS...","....SSMMSS....",".....SSSS....."],
+    props:[{k:"shield",x:10,dy:-4}],line:"Wild Seed deserved better. Neuromancer too. I will defend them both."},
+  ali:{name:"Ali",pal:{H:"#5a3a22",h:"#a8743f",S:"#cf9670",M:"#8a3b3b",K:"#111111",T:"#3b2116",U:"#f2ede4",P:"#4d6a8f"},body:"inner",long:true,
+    head:["...KKKKKKKK...","...HHhHHhHH...","..HHSSSSSSHH..","..HSESSSSESH..","..HSSSSSSSSH..","..HHSSMMSSHH..","..HH.SSSS.HH.."],
+    props:[{k:"cardA",x:10,dy:-7},{k:"cardB",x:10,dy:-7}],line:"Neuromancer: 0. Wild Seed: 9.25. I contain multitudes."},
+  varun:{name:"Varun",pal:{H:"#141010",S:"#8c5b3e",M:"#5a2a22",G:"#d4b070",T:"#24306b",P:"#15161a"},body:"plain",
+    head:["..H.HH.HH.H...","..HHHHHHHHHH..",".HHHHHHHHHHHH.","..HHSSSSSSHH..","..HGGGSSGGGH..","...GEGSSGEG...","...SSSSSSSS...","....SSMMSS....",".....SSSS....."],
+    props:[{k:"signal",x:9,dy:-7}],line:"Neuromancer is a 9. I will not be taking questions."},
+  kelvin:{name:"Kelvin",pal:{H:"#121212",S:"#e2b48e",M:"#9a4a3a",G:"#2b2b2b",T:"#1e2533",P:"#22262e"},body:"plain",
+    head:["....HHHHHH....","...HHHHHHHH...","...HSSSSSSH...","...GGGSSGGG...","...GEGSSGEG...","...SSSSSSSS...","....SSMMSS....",".....SSSS....."],
+    props:[{k:"sun",x:4,y:-7},{k:"frisbee",x:12,dy:0}],line:"Everything gets a 7 or higher. Anyway, frisbee at 2?"},
+  rene:{name:"Rene",pal:{H:"#2a1d16",S:"#e8bc98",M:"#a24a48",T:"#8fcfc4",U:"#eec7c7",P:"#1f2436",B:"#b9bec7"},body:"inner",
+    head:["....HHHHHH....","...HHHHHHHHHH.","...HSSSSSSH.HH","...SESSSSES..H","...SSSSSSSS...","....SSMMSS....",".....SSSS....."],
+    props:[{k:"bell",x:10,dy:-4}],line:"Ding ding: the club has spoken. Also, I'm crying in the H Mart again."},
+  kailey:{name:"Kailey",pal:{H:"#2b1a14",S:"#f0c6a4",M:"#b0485a",T:"#f4c9c4",U:"#ffffff",P:"#2a2f3a"},body:"hood",long:true,
+    head:["....HHHHHH....","...HHHHHHHHH..","..HHHSSSSSHH..","..HSESSSSESH..","..HSSSSSSSSH..","..HHSSMMSSHH..","..HH.SSSS.HH.."],
+    props:[{k:"sword",x:11,dy:-7}],line:"Dungeon Crawler Carl: 9. Entering the next floor."},
+  chaytan:{name:"Chaytan",pal:{H:"#2a1a12",D:"#3a2416",S:"#d9a17c",M:"#7a3328",T:"#3d4a3a",P:"#7b8494"},body:"tank",
+    head:["...H.HH.H.H...","...HHHHHHHH...","...HSSSSSSH...","...SESSSSES...","...DSSSSSSD...","...DDDMMDDD...","....DDDDDD...."],
+    props:[{k:"dog",x:1,y:6}],line:"Circe? 5. Booboo agrees."},
+  booboo:{name:"Booboo",dog:true,line:"woof. (10/10, no notes)"}
+};
+const sprite=(id,s)=>{const d=SP[id];let items;
+  if(d.dog)items=[{g:PROPS.dog.g,x:0,y:0,cls:"wag"}];
+  else{const hr=d.head.length+3;items=[{g:[...d.head,...bodyOf(d.body,d.long)],x:0,y:0,pal:d.pal,cls:""},...d.props.map(p=>({g:PROPS[p.k].g,x:p.x,y:p.y!==undefined?p.y:hr+p.dy,cls:PROPS[p.k].cls}))]}
+  const minY=Math.min(...items.map(i=>i.y)),W=Math.max(...items.map(i=>i.x+i.g[0].length)),H=Math.max(...items.map(i=>i.y+i.g.length))-minY;
+  const g=items.map(it=>`<g class="${it.cls}">`+it.g.map((row,y)=>{let out="",x=0;while(x<row.length){const ch=row[x];let n=1;while(row[x+n]===ch)n++;if(ch!==".")out+=`<rect x="${it.x+x}" y="${it.y+y-minY}" width="${n}" height="1" fill="${(it.pal&&it.pal[ch])||PAL0[ch]}"/>`;x+=n}return out}).join("")+`</g>`).join("");
+  return `<svg width="${W*s}" height="${H*s}" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges" aria-hidden="true">${g}</svg>`};
+const egg=(id,s,cls)=>`<button class="egg${cls?" "+cls:""}" data-egg="${id}" aria-label="${SP[id].name}, 8-bit">${sprite(id,s||3)}</button>`;
+function say(b){b.querySelector(".bub")?.remove();const d=document.createElement("div");d.className="bub";d.textContent=SP[b.dataset.egg].line;b.appendChild(d);setTimeout(()=>d.remove(),3200)}
+function parade(){if(document.getElementById("parade"))return;const d=document.createElement("div");d.id="parade";d.innerHTML=["hasifi","ali","varun","kelvin","rene","kailey","chaytan","booboo"].map(id=>`<span>${sprite(id,3)}</span>`).join("");document.getElementById("story").appendChild(d);setTimeout(()=>d.remove(),9200)}
 const S={
  club:[
-  ()=>`<div class="k rise">Bible Study Wrapped · Year one</div><h1 class="rise" style="--d:.15">Nine books.<br>${total} ratings.<br>Some feelings.</h1><p class="rise" style="--d:.45">Fourteen months of Bible Study (the book club kind). Who loved what, who hated what, and who gave Neuromancer a zero.</p><button class="go rise" style="--d:.7" data-act="next">Let's go</button>`,
+  ()=>`<button class="eggk rise" data-egg="parade" style="opacity:.85">Bible Study Wrapped · Year one</button><h1 class="rise" style="--d:.15">Nine books.<br>${total} ratings.<br>Some feelings.</h1><p class="rise" style="--d:.45">Fourteen months of Bible Study (the book club kind). Who loved what, who hated what, and who gave Neuromancer a zero.</p><button class="go rise" style="--d:.7" data-act="next">Let's go</button>`,
   ()=>`<div class="k rise">The year in meetings · club average on the right</div><h2 class="rise" style="--d:.1;font-size:clamp(22px,6vw,30px)">Strong start, summer slump, big finish.</h2><div class="tl rise" style="--d:.25">${MEET.map(m=>m.t?`<div class="nx"><b>${m.d}</b><span>${esc(m.t)}</span><em></em><small>${esc(m.w)}</small></div>`:`<div><b>${m.d}</b><span>${esc(B[m.i])}</span><em>${clubAvg[m.i].toFixed(1)}</em><small>${esc(m.w)}</small></div>`).join("")}</div>`,
   ()=>`<div class="k rise">The club's books, ranked</div><h2 class="rise" style="--d:.1">Giovanni's Room ran away with it.</h2><div class="rows rise" style="--d:.25">${rankB.map((b,j)=>`<div class="row"><div class="t">${j+1}. ${esc(b.t)}</div><div class="v">${b.a.toFixed(1)}</div><div class="track"><div class="fillb" data-w="${b.a*10}" style="transition-delay:${.3+j*.08}s"></div></div></div>`).join("")}</div><p class="note rise" style="--d:.6">Club average out of 10. The top three come back in every chapter.</p>`,
   ()=>`<div class="k rise">Most divisive book</div><h1 class="rise" style="--d:.1">Neuromancer</h1><p class="rise" style="--d:.3">Scores ran from a flat 0 to a 9. Two readers gave it a 9; five gave it a 4 or lower.</p>${strip(neuro,.45)}<p class="note rise" style="--d:.8">Tharyn rated exactly one book all year. It was this one. It got a 9.</p>`,
@@ -310,10 +382,10 @@ for(const p of P){
    ()=>take(p.hot,p.hotTxt,"Your hottest take"),
    ()=>take(p.cold,p.coldTxt,"Where you went the other way"),
    ()=>`<div class="k rise">Your taste twin</div><h1 class="pop" style="--d:.3">${esc(p.twinShow||p.twin.o)}</h1><p class="rise" style="--d:.7">${p.twinTxt}</p><p class="note rise" style="--d:.9">Closest match: ${p.twin.o}, correlation ${p.twin.c.toFixed(2)} (1 means identical taste, 0 means no relation), over the ${p.twin.n} books you both rated. Small sample, so hold it loosely.</p>`,
-   ()=>`<div class="card pop" style="--d:.1"><div class="lbl">${p.name} · Bible Study Wrapped · Year one</div><h2>${p.persona}</h2><div class="g"><div><div class="lbl">Top ${p.top.length>1?"books":"book"}</div><ol>${p.top.map(t=>`<li>${esc(t)}</li>`).join("")}</ol></div><div><div class="lbl">Bottom ${p.low.length>1?"books":"book"}</div><ol>${p.low.map(t=>`<li>${esc(t)}</li>`).join("")}</ol></div><div><div class="lbl">Average</div><div class="val"><b class="n">${p.avg.toFixed(2)}</b></div></div><div><div class="lbl">Books rated</div><div class="val"><b class="n">${p.n}</b> of 9</div></div><div><div class="lbl">Range</div><div class="val"><b class="n">${Math.min(...p.vals)}–${Math.max(...p.vals)}</b></div></div><div><div class="lbl">Taste twin</div><div class="val">${esc(p.twinShow||p.twin.o)}</div></div></div><div><div class="lbl">From the group chat</div><p class="quote">${esc(p.lore)}</p></div></div>`
+   ()=>`<div class="card pop" style="--d:.1;position:relative">${egg(p.id)}<div class="lbl">${p.name} · Bible Study Wrapped · Year one</div><h2>${p.persona}</h2><div class="g"><div><div class="lbl">Top ${p.top.length>1?"books":"book"}</div><ol>${p.top.map(t=>`<li>${esc(t)}</li>`).join("")}</ol></div><div><div class="lbl">Bottom ${p.low.length>1?"books":"book"}</div><ol>${p.low.map(t=>`<li>${esc(t)}</li>`).join("")}</ol></div><div><div class="lbl">Average</div><div class="val"><b class="n">${p.avg.toFixed(2)}</b></div></div><div><div class="lbl">Books rated</div><div class="val"><b class="n">${p.n}</b> of 9</div></div><div><div class="lbl">Range</div><div class="val"><b class="n">${Math.min(...p.vals)}–${Math.max(...p.vals)}</b></div></div><div><div class="lbl">Taste twin</div><div class="val">${esc(p.twinShow||p.twin.o)}</div></div></div><div><div class="lbl">From the group chat</div><p class="quote">${esc(p.lore)}</p></div></div>`
   ];
 }
-S.end=[()=>`<div class="k rise">Next up</div><h2 class="rise" style="--d:.1">The Invisible Life of Addie LaRue</h2><p class="rise" style="--d:.25">Same cast, new book. Tap anyone to replay their chapter.</p><div class="grid6 rise" style="--d:.35">${tiles()}</div><p class="note rise" style="--d:.6">Also in the room: Vibhav (4 ratings, an 8 for Piranesi and for Carl), Kailey (3 ratings, a 9 for Carl) and Tharyn (1 rating; see Neuromancer). Five ratings next year and you get a chapter.</p>`];
+S.end=[()=>`<div class="k rise">Next up</div><h2 class="rise" style="--d:.1">The Invisible Life of Addie LaRue</h2><p class="rise" style="--d:.25">Same cast, new book. Tap anyone to replay their chapter.</p><div class="grid6 rise" style="--d:.35">${tiles()}</div><p class="note rise" style="--d:.6">Also in the room: Vibhav (4 ratings, an 8 for Piranesi and for Carl), Kailey (3 ratings, a 9 for Carl) and Tharyn (1 rating; see Neuromancer). Five ratings next year and you get a chapter.</p><div class="trot rise" style="--d:.8"><div>${egg("kailey",2)}${egg("booboo",2)}</div></div>`];
 const ORDER=["club","taste",...P.map(p=>p.id),"end"];
 const META=id=>P.find(p=>p.id===id)||(id==="taste"?{...CLUB,name:"Group taste"}:CLUB);
 const MENU=[["The club","club"],["Timeline","timeline"],["Group taste","taste"],...P.map(p=>[p.name,p.id,p]),["Next up","end"]];
@@ -356,8 +428,8 @@ document.getElementById("tapR").onclick=()=>{if(menu.hidden)next();else{closeMen
 document.getElementById("tapL").onclick=()=>{if(menu.hidden)prev();else{closeMenu();arm()}};
 document.getElementById("next").onclick=next;document.getElementById("prev").onclick=prev;
 pb.onclick=()=>setPause(!paused);
-sl.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)return go(g.dataset.go);if(ch!=="end")next()});
-addEventListener("keydown",e=>{if(e.key==="Escape"){closeMenu();arm();return}if(!menu.hidden)return;if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")prev();else if(e.key===" "){e.preventDefault();setPause(!paused)}});
+sl.addEventListener("click",e=>{const eg=e.target.closest("[data-egg]");if(eg){clearTimeout(timer);return eg.dataset.egg==="parade"?parade():(say(eg),arm())}const g=e.target.closest("[data-go]");if(g)return go(g.dataset.go);if(e.target.closest("[data-act=next]"))return next();const r=sl.getBoundingClientRect();if(e.clientX-r.left<r.width*.32)prev();else if(ch!=="end")next()});
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeMenu();arm();return}if(!menu.hidden)return;if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")prev();else if(e.key===" "){e.preventDefault();setPause(!paused)}else if(e.key==="b"||e.key==="B")parade()});
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h&&h!==ch&&!(h==="timeline"&&ch==="club"&&ix===1))go(h)});
 go(location.hash.slice(1)||"club");
 }
