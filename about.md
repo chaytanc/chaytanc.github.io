@@ -3,7 +3,7 @@ layout: home
 title: About
 nav_order: 1
 nav_exclude: false
-permalink: /
+permalink: /about/
 description: More than you wanted to know 
 ---
 
