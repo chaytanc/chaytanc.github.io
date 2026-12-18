@@ -54,7 +54,7 @@ sections:
       - {name: Grist, url: "https://grist.org/feed/"}
       - gnews: "site:insideclimatenews.org"
       - gnews: "Copernicus climate"
-      - gnews: "EPA rollback"
+      - gnews: "EPA"
 
   wealth:
     label: wealth
@@ -94,7 +94,6 @@ watched_people:
   - Lee Zeldin
   - Jerome Powell
   - Kevin Warsh
-  - Ray Madoff
   - Zeke Hausfather
 
 # Two headlines a day from outside this list on purpose.
