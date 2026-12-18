@@ -1,0 +1,10 @@
+{
+  "name": "chaytanc-portal",
+  "private": true,
+  "description": "The 3D portal homepage. Fonts are embedded in portal_shell.html; run ./build.sh to rebuild ../../index.html.",
+  "scripts": { "build": "./build.sh" },
+  "devDependencies": {
+    "esbuild": "0.20.2",
+    "three": "0.160.0"
+  }
+}

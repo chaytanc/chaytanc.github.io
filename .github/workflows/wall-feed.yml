@@ -1,0 +1,52 @@
+# Rebuilds the homepage wall once a day: _wall/wall.py reads _wall/sources.yml and
+# _wall/oligarchs.json, fetches today's sources, and writes feed.json + state.json
+# to the wall-data branch, which the homepage loads directly. main is untouched,
+# so the site doesn't rebuild every day.
+name: Wall feed
+
+on:
+  schedule:
+    - cron: "17 13 * * *"   # 5:17am Pacific standard time (6:17am in summer)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wall-feed
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r _wall/requirements.txt
+
+      - name: Check out the wall-data branch (created on the first run)
+        run: |
+          if git ls-remote --exit-code --heads origin wall-data >/dev/null; then
+            git fetch --depth=1 origin wall-data
+            git worktree add -B wall-data data FETCH_HEAD
+          else
+            git worktree add --orphan -b wall-data data
+          fi
+
+      - name: Build today's feed
+        run: python _wall/wall.py --state data/state.json --out data/feed.json
+
+      - name: Save it
+        working-directory: data
+        run: |
+          git config user.name "wall-feed bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feed.json state.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "wall feed for $(date -u +%F)"
+          git push origin wall-data

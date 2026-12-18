@@ -1,0 +1,104 @@
+# What the homepage wall pulls from. Edit freely; the daily job reads this file.
+#
+# Each section has quotas (how many of each kind land on the wall) and feeds.
+# A feed is either an RSS url, or a Google News search (gnews: "<query>").
+# Each run fetches a random few feeds per section (fetch_per_section), favouring
+# ones that weren't used recently, so the wall doesn't hear the same voices daily.
+
+fetch_per_section: 4
+
+sections:
+  right_manosphere:
+    label: right & manosphere
+    quota: {quotes: 7, headlines: 3, numbers: 2}
+    feeds:
+      - gnews: "site:mediamatters.org"
+      - gnews: "site:rightwingwatch.org"
+      - gnews: "site:isdglobal.org"
+      - gnews: "site:gnet-research.org"
+      - {name: The Bulwark, url: "https://www.thebulwark.com/feed"}
+      - gnews: "Joe Rogan"
+      - gnews: "Theo Von"
+      - gnews: "Andrew Schulz"
+      - gnews: "Tucker Carlson"
+      - gnews: "Candace Owens"
+      - gnews: "Nick Fuentes"
+      - gnews: "manosphere"
+      - gnews: "Andrew Tate"
+      - {name: Lex Fridman Podcast, url: "https://lexfridman.com/feed/podcast/"}
+      # Trump's Truth Social posts, archived daily by UC Santa Barbara's American Presidency Project
+      - {name: Truth Social, url: "https://www.presidency.ucsb.edu/taxonomy/term/199/all/feed", speaker: Donald Trump}
+
+  anti_trans:
+    label: anti-trans
+    quota: {quotes: 2, headlines: 2, numbers: 3}
+    feeds:
+      - gnews: "site:mediamatters.org transgender"
+      - gnews: "site:mediamatters.org trans"
+      - {name: Erin in the Morning, url: "https://www.erininthemorning.com/feed"}
+      - gnews: "anti-trans bills"
+
+  finance:
+    label: finance
+    quota: {quotes: 3, headlines: 3, numbers: 2}
+    feeds:
+      - {name: Google News Business, url: "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en"}
+      - {name: Federal Reserve, url: "https://www.federalreserve.gov/feeds/press_all.xml"}
+      - gnews: "site:fortune.com finance"
+
+  climate:
+    label: climate
+    quota: {quotes: 3, headlines: 3, numbers: 2}
+    feeds:
+      - {name: Carbon Brief, url: "https://www.carbonbrief.org/feed"}
+      - {name: Grist, url: "https://grist.org/feed/"}
+      - gnews: "site:insideclimatenews.org"
+      - gnews: "Copernicus climate"
+      - gnews: "EPA rollback"
+
+  wealth:
+    label: wealth
+    quota: {quotes: 1, headlines: 2, numbers: 3}
+    feeds:
+      - gnews: "wealth inequality"
+      - gnews: "billionaires"
+      - gnews: "site:thestranger.com Slog AM"
+
+# Oligarchs are sampled from oligarchs.json each day (see _about there); each drawn
+# person becomes a Google News search in this section.
+oligarchs:
+  label: oligarchs
+  quota: {quotes: 5, headlines: 4, numbers: 1}
+  draw: 6
+
+# Whose words count as a quote. Anyone not on this list or in oligarchs.json is
+# quoted as the outlet ("[NPR]: ..."). The job also adds people on its own when
+# they're quoted in headlines often (state.json -> watched_auto).
+watched_people:
+  - Joe Rogan
+  - Theo Von
+  - Andrew Schulz
+  - Lex Fridman
+  - Tucker Carlson
+  - Candace Owens
+  - Nick Fuentes
+  - Ben Shapiro
+  - Tim Pool
+  - Laura Loomer
+  - Steve Bannon
+  - Megyn Kelly
+  - Matt Walsh
+  - Andrew Tate
+  - Donald Trump
+  - JD Vance
+  - Lee Zeldin
+  - Jerome Powell
+  - Kevin Warsh
+  - Ray Madoff
+  - Zeke Hausfather
+
+# Two headlines a day from outside this list on purpose.
+wildcards:
+  count: 2
+  gdelt_countries: [IN, NG, BR, MX, ZA, ID, PH, KE, TR, EG, AR, PK, BD, VN, CO, PL, UA, JP, KR, FR]
+  gnews_editions: [GB, IN, AU, NG, ZA, CA, IE, KE, PH, SG, NZ, GH]

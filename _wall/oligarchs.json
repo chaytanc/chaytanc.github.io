@@ -1,0 +1,529 @@
+{
+ "_about": {
+  "tiers": {
+   "1": "net worth >= $200B, or set by hand for outsized influence",
+   "2": "$100-200B",
+   "3": "$50-100B",
+   "4": "under $50B",
+   "5": "influence, not ranked by money (fill in)"
+  },
+  "sampling_weight": {
+   "1": 5,
+   "2": 3,
+   "3": 2,
+   "4": 1,
+   "5": 3
+  },
+  "sources": "Forbes monthly top 10 (Dec 1, 2026) for the top 10; Forbes 2026 World's Billionaires list (Mar 1, 2026) for the rest",
+  "dropped": "Warren Buffett (reported died Dec 1, 2026)",
+  "match": "terms counted in headlines (case-sensitive whole words). Use full names where a last name is a common word or shared (Page, Dell, Walton, Koch).",
+  "multipliers": {
+   "ai": 2.0
+  },
+  "reserved_tier1_slots": 2
+ },
+ "people": [
+  {
+   "name": "Elon Musk",
+   "tier": 1,
+   "net_worth_b": 890,
+   "as_of": "2026-12-01",
+   "source_of_wealth": "SpaceX, Tesla, xAI, X",
+   "sector": "tech",
+   "query": "\"Elon Musk\"",
+   "match": [
+    "Musk"
+   ],
+   "ai": true
+  },
+  {
+   "name": "Jeff Bezos",
+   "tier": 1,
+   "net_worth_b": 377,
+   "as_of": "2026-12-01",
+   "source_of_wealth": "Amazon, Washington Post, Blue Origin",
+   "sector": "tech",
+   "query": "\"Jeff Bezos\"",
+   "match": [
+    "Bezos",
+    "Blue Origin"
+   ],
+   "ai": false
+  },
+  {
+   "name": "Larry Page",
+   "tier": 1,
+   "net_worth_b": 244,
+   "as_of": "2026-12-01",
+   "source_of_wealth": "Google",
+   "sector": "tech",
+   "query": "\"Larry Page\"",
+   "match": [
+    "Larry Page"
+   ],
+   "ai": true
+  },
+  {
+   "name": "Sergey Brin",
+   "tier": 1,
+   "net_worth_b": 225,
+   "as_of": "2026-12-01",
+   "source_of_wealth": "Google",
+   "sector": "tech",
+   "query": "\"Sergey Brin\"",
+   "match": [
+    "Sergey Brin",
+    "Brin"
+   ],
+   "ai": true
+  },
+  {
+   "name": "Mark Zuckerberg",
+   "tier": 1,
+   "net_worth_b": 218,
+   "as_of": "2026-12-01",
+   "source_of_wealth": "Meta",
+   "sector": "tech",
+   "query": "\"Mark Zuckerberg\"",
+   "match": [
+    "Zuckerberg"
+   ],
+   "ai": true
+  },
+  {
+   "name": "Michael Dell",
+   "tier": 2,
+   "net_worth_b": 194,
+   "as_of": "2026-12-01",
+   "source_of_wealth": "Dell Technologies",
+   "sector": "tech",
+   "query": "\"Michael Dell\"",
+   "match": [
+    "Michael Dell"
+   ],
+   "ai": false
+  },
+  {
+   "name": "Steve Ballmer",
+   "tier": 2,
+   "net_worth_b": 153,
+   "as_of": "2026-12-01",
+   "source_of_wealth": "Microsoft",
+   "sector": "tech",
+   "query": "\"Steve Ballmer\"",
+   "match": [
+    "Steve Ballmer"
+   ],
+   "ai": false
+  },
+  {
+   "name": "Rob Walton",
+   "tier": 2,
+   "net_worth_b": 152,
+   "as_of": "2026-12-01",
+   "source_of_wealth": "Walmart",
+   "sector": "retail",
+   "query": "\"Rob Walton\"",
+   "match": [
+    "Rob Walton"
+   ],
+   "ai": false
+  },
+  {
+   "name": "Larry Ellison",
+   "tier": 2,
+   "net_worth_b": 150,
+   "as_of": "2026-12-01",
+   "source_of_wealth": "Oracle",
+   "sector": "tech",
+   "query": "\"Larry Ellison\"",
+   "match": [
+    "Ellison"
+   ],
+   "ai": true
+  },
+  {
+   "name": "Jensen Huang",
+   "tier": 2,
+   "net_worth_b": 133,
+   "as_of": "2026-12-01",
+   "source_of_wealth": "Nvidia",
+   "sector": "tech",
+   "query": "\"Jensen Huang\"",
+   "match": [
+    "Jensen Huang",
+    "Huang"
+   ],
+   "ai": true
+  },
+  {
+   "name": "Bernard Arnault",
+   "tier": 2,
+   "net_worth_b": 171,
+   "as_of": "2026-03-01",
+   "source_of_wealth": "LVMH",
+   "sector": "luxury",
+   "query": "\"Bernard Arnault\"",
+   "match": [
+    "Bernard Arnault"
+   ],
+   "ai": false
+  },
+  {
+   "name": "Carlos Slim Helu",
+   "tier": 2,
+   "net_worth_b": 125,
+   "as_of": "2026-03-01",
+   "source_of_wealth": "America Movil",
+   "sector": "telecom",
+   "query": "\"Carlos Slim Helu\"",
+   "match": [
+    "Carlos Slim Helu"
+   ],
+   "ai": false
+  },
+  {
+   "name": "Changpeng Zhao",
+   "tier": 2,
+   "net_worth_b": 110,
+   "as_of": "2026-03-01",
+   "source_of_wealth": "Binance",
+   "sector": "crypto",
+   "query": "\"Changpeng Zhao\"",
+   "match": [
+    "Changpeng Zhao",
+    "CZ Binance"
+   ],
+   "ai": false
+  },
+  {
+   "name": "Michael Bloomberg",
+   "tier": 2,
+   "net_worth_b": 109,
+   "as_of": "2026-03-01",
+   "source_of_wealth": "Bloomberg LP",
+   "sector": "finance/media",
+   "query": "\"Michael Bloomberg\"",
+   "match": [
+    "Michael Bloomberg"
+   ],
+   "ai": false
+  },
+  {
+   "name": "Bill Gates",
+   "tier": 2,
+   "net_worth_b": 108,
+   "as_of": "2026-03-01",
+   "source_of_wealth": "Microsoft",
+   "sector": "tech",
+   "query": "\"Bill Gates\"",
+   "match": [
+    "Bill Gates"
+   ],
+   "ai": false
+  },
+  {
+   "name": "Mukesh Ambani",
+   "tier": 3,
+   "net_worth_b": 99.7,
+   "as_of": "2026-03-01",
+   "source_of_wealth": "Reliance",
+   "sector": "diversified",
+   "query": "\"Mukesh Ambani\"",
+   "match": [
+    "Mukesh Ambani"
+   ],
+   "ai": false
+  },
+  {
+   "name": "Thomas Peterffy",
+   "tier": 3,
+   "net_worth_b": 82.9,
+   "as_of": "2026-03-01",
+   "source_of_wealth": "Interactive Brokers",
+   "sector": "finance",
+   "query": "\"Thomas Peterffy\"",
+   "match": [
+    "Thomas Peterffy"
+   ],
+   "ai": false
+  },
+  {
+   "name": "Julia Koch",
+   "tier": 3,
+   "net_worth_b": 81.2,
+   "as_of": "2026-03-01",
+   "source_of_wealth": "Koch Inc.",
+   "sector": "diversified",
+   "query": "\"Julia Koch\"",
+   "match": [
+    "Julia Koch"
+   ],
+   "ai": false
+  },
+  {
+   "name": "Charles Koch",
+   "tier": 3,
+   "net_worth_b": 73.8,
+   "as_of": "2026-03-01",
+   "source_of_wealth": "Koch Inc.",
+   "sector": "diversified",
+   "query": "\"Charles Koch\"",
+   "match": [
+    "Charles Koch"
+   ],
+   "ai": false
+  },
+  {
+   "name": "Zhang Yiming",
+   "tier": 3,
+   "net_worth_b": 69.3,
+   "as_of": "2026-03-01",
+   "source_of_wealth": "ByteDance (TikTok)",
+   "sector": "tech",
+   "query": "\"Zhang Yiming\"",
+   "match": [
+    "Zhang Yiming",
+    "ByteDance"
+   ],
+   "ai": false
+  },
+  {
+   "name": "Jeff Yass",
+   "tier": 3,
+   "net_worth_b": 67.4,
+   "as_of": "2026-03-01",
+   "source_of_wealth": "Susquehanna",
+   "sector": "finance",
+   "query": "\"Jeff Yass\"",
+   "match": [
+    "Jeff Yass"
+   ],
+   "ai": false
+  },
+  {
+   "name": "Gautam Adani",
+   "tier": 3,
+   "net_worth_b": 63.8,
+   "as_of": "2026-03-01",
+   "source_of_wealth": "Adani Group",
+   "sector": "diversified",
+   "query": "\"Gautam Adani\"",
+   "match": [
+    "Gautam Adani"
+   ],
+   "ai": false
+  },
+  {
+   "name": "Ma Huateng",
+   "tier": 3,
+   "net_worth_b": 53.8,
+   "as_of": "2026-03-01",
+   "source_of_wealth": "Tencent",
+   "sector": "tech",
+   "query": "\"Ma Huateng\"",
+   "match": [
+    "Ma Huateng"
+   ],
+   "ai": false
+  },
+  {
+   "name": "Masayoshi Son",
+   "tier": 3,
+   "net_worth_b": 51.5,
+   "as_of": "2026-03-01",
+   "source_of_wealth": "SoftBank",
+   "sector": "finance/tech",
+   "query": "\"Masayoshi Son\"",
+   "match": [
+    "Masayoshi Son",
+    "SoftBank"
+   ],
+   "ai": true
+  },
+  {
+   "name": "Ken Griffin",
+   "tier": 4,
+   "net_worth_b": 49.8,
+   "as_of": "2026-03-01",
+   "source_of_wealth": "Citadel",
+   "sector": "finance",
+   "query": "\"Ken Griffin\"",
+   "match": [
+    "Ken Griffin"
+   ],
+   "ai": false
+  },
+  {
+   "name": "Stephen Schwarzman",
+   "tier": 4,
+   "net_worth_b": 38.3,
+   "as_of": "2026-03-01",
+   "source_of_wealth": "Blackstone",
+   "sector": "finance",
+   "query": "\"Stephen Schwarzman\"",
+   "match": [
+    "Stephen Schwarzman"
+   ],
+   "ai": false
+  },
+  {
+   "name": "Paolo Ardoino",
+   "tier": 4,
+   "net_worth_b": 38,
+   "as_of": "2026-03-01",
+   "source_of_wealth": "Tether",
+   "sector": "crypto",
+   "query": "\"Paolo Ardoino\"",
+   "match": [
+    "Paolo Ardoino"
+   ],
+   "ai": false
+  },
+  {
+   "name": "Miriam Adelson",
+   "tier": 4,
+   "net_worth_b": 37.5,
+   "as_of": "2026-03-01",
+   "source_of_wealth": "Las Vegas Sands",
+   "sector": "casinos",
+   "query": "\"Miriam Adelson\"",
+   "match": [
+    "Miriam Adelson"
+   ],
+   "ai": false
+  },
+  {
+   "name": "Eduardo Saverin",
+   "tier": 4,
+   "net_worth_b": 35.9,
+   "as_of": "2026-03-01",
+   "source_of_wealth": "Facebook",
+   "sector": "tech",
+   "query": "\"Eduardo Saverin\"",
+   "match": [
+    "Eduardo Saverin"
+   ],
+   "ai": false
+  },
+  {
+   "name": "Eric Schmidt",
+   "tier": 4,
+   "net_worth_b": 35.5,
+   "as_of": "2026-03-01",
+   "source_of_wealth": "Google",
+   "sector": "tech",
+   "query": "\"Eric Schmidt\"",
+   "match": [
+    "Eric Schmidt"
+   ],
+   "ai": false
+  },
+  {
+   "name": "Sam Altman",
+   "tier": 1,
+   "net_worth_b": null,
+   "as_of": null,
+   "source_of_wealth": "OpenAI",
+   "sector": "influence",
+   "query": "\"Sam Altman\"",
+   "match": [
+    "Altman"
+   ],
+   "ai": true,
+   "tier_note": "set by hand: influence over AI, not net worth"
+  },
+  {
+   "name": "Peter Thiel",
+   "tier": 5,
+   "net_worth_b": null,
+   "as_of": null,
+   "source_of_wealth": "Palantir, Founders Fund",
+   "sector": "influence",
+   "query": "\"Peter Thiel\"",
+   "match": [
+    "Thiel"
+   ],
+   "ai": true
+  },
+  {
+   "name": "Marc Andreessen",
+   "tier": 5,
+   "net_worth_b": null,
+   "as_of": null,
+   "source_of_wealth": "Andreessen Horowitz",
+   "sector": "influence",
+   "query": "\"Marc Andreessen\"",
+   "match": [
+    "Andreessen"
+   ],
+   "ai": true
+  },
+  {
+   "name": "David Sacks",
+   "tier": 5,
+   "net_worth_b": null,
+   "as_of": null,
+   "source_of_wealth": "Craft Ventures; White House AI czar role",
+   "sector": "influence",
+   "query": "\"David Sacks\"",
+   "match": [
+    "David Sacks"
+   ],
+   "ai": true
+  },
+  {
+   "name": "Alex Karp",
+   "tier": 5,
+   "net_worth_b": null,
+   "as_of": null,
+   "source_of_wealth": "Palantir",
+   "sector": "influence",
+   "query": "\"Alex Karp\"",
+   "match": [
+    "Alex Karp"
+   ],
+   "ai": true
+  },
+  {
+   "name": "Dario Amodei",
+   "tier": 1,
+   "net_worth_b": null,
+   "as_of": null,
+   "source_of_wealth": "Anthropic",
+   "sector": "influence",
+   "query": "\"Dario Amodei\"",
+   "match": [
+    "Amodei"
+   ],
+   "ai": true,
+   "tier_note": "set by hand: influence over AI, not net worth"
+  },
+  {
+   "name": "Rupert Murdoch",
+   "tier": 5,
+   "net_worth_b": null,
+   "as_of": null,
+   "source_of_wealth": "News Corp, Fox",
+   "sector": "influence",
+   "query": "\"Rupert Murdoch\"",
+   "match": [
+    "Murdoch"
+   ],
+   "ai": false
+  },
+  {
+   "name": "Jamie Dimon",
+   "tier": 5,
+   "net_worth_b": null,
+   "as_of": null,
+   "source_of_wealth": "JPMorgan Chase",
+   "sector": "influence",
+   "query": "\"Jamie Dimon\"",
+   "match": [
+    "Dimon"
+   ],
+   "ai": false
+  }
+ ]
+}
