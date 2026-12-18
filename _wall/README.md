@@ -20,6 +20,28 @@ and falls back to the snapshot built into the page if it can't.
   aren't in `oligarchs.json`. Review only; add the ones you want.
 - `failed` — sources that didn't load on the last run.
 
+## How it corrects itself (`autotune` in sources.yml)
+
+| When | It does |
+|---|---|
+| One outlet is more than 20% of the week's items | Down-weights it until it's back under |
+| A section is under quota 3 days running | Adds a broader search for that section for 14 days |
+| A source fails 5 runs in a row | Switches it off and lists it in `needs_attention` |
+| A term spikes against its 30-day average | Follows it with a search for 7 days |
+| More than 15% of what it fetches is repeats | Fetches more sources and wildcards until repeats drop |
+| A new billionaire/founder/CEO name appears in 3 outlets within 14 days | Adds them to the oligarch list at tier 4 |
+
+Every change is logged in `state.json` (`changes`) and summed up in a GitHub issue
+each Monday, along with how varied the wall was: outlets, a diversity score (1 = even),
+repeat rate, new outlets, and each oligarch's draws against what the sampler expected.
+Close the issue if it looks fine; comment with anything to undo.
+
+## What the page gets
+
+`feed.json` holds the last 7 days of items, each with its age in days as the last
+field. The page shuffles them and goes through every one before repeating;
+today's items go in twice, so they come up more often.
+
 ## Running it locally
 
     pip install -r _wall/requirements.txt
