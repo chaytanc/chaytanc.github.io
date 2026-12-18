@@ -180,12 +180,12 @@ PAGES = {
 def test_daily_run_end_to_end():
     feed, state = wall.build("2026-12-18", SOURCES, OLIG, {}, fake_fetch(PAGES))
     assert feed["fetched"] == "2026-12-18" and len(feed["drawn"]) == 3
-    for q in feed["quotes"]:
-        assert len(q) == 4 and q[0] and q[1] and q[2] and q[3]
-    for h in feed["headlines"]:
-        assert len(h) == 3 and all(h)
-    for n in feed["numbers"]:
-        assert len(n) == 4 and n[0] and n[2]
+    for q in feed["quotes"]:   # speaker, quote, date, context, age in days
+        assert len(q) == 5 and q[0] and q[1] and q[2] and q[3] and q[4] == 0
+    for h in feed["headlines"]:   # outlet, title, date, age
+        assert len(h) == 4 and all(h[:3]) and h[3] == 0
+    for n in feed["numbers"]:   # value, outlet, date, headline, age
+        assert len(n) == 5 and n[0] and n[2]
     speakers = {q[0] for q in feed["quotes"]}
     assert "JOE ROGAN" in speakers and "TUCKER CARLSON" in speakers
     assert any(h[0] == "Carbon Brief" for h in feed["headlines"])
@@ -226,4 +226,136 @@ def test_dedupe():
     day2, _ = wall.build("2026-12-18", SOURCES, OLIG, state, fake_fetch(PAGES))
     for kind in ("quotes", "headlines"):
         shown = {i[1] for i in day1[kind]}
-        assert shown and not shown & {i[1] for i in day2[kind]}
+        new_today = {i[1] for i in day2[kind] if i[-1] == 0}
+        assert shown and not shown & new_today
+
+
+# ---------- a fuller wall ----------
+
+def test_feed_carries_the_week():
+    _, st = wall.build("2026-12-16", SOURCES, OLIG, {}, fake_fetch(PAGES))
+    feed, _ = wall.build("2026-12-17", SOURCES, OLIG, st, fake_fetch(PAGES))
+    ages = {i[-1] for k in ("quotes", "headlines", "numbers") for i in feed[k]}
+    assert 1 in ages  # yesterday's items are still on the wall, marked a day old
+
+
+def test_old_items_leave_the_week():
+    _, st = wall.build("2026-12-01", SOURCES, OLIG, {}, fake_fetch(PAGES))
+    feed, _ = wall.build("2026-12-18", SOURCES, OLIG, st, fake_fetch({}))
+    assert all(i[-1] < 7 for k in ("quotes", "headlines", "numbers") for i in feed[k])
+
+
+def test_same_story_from_two_outlets_counts_once():
+    a = wall.tokens("Nvidia CEO Jensen Huang apologizes to Congress over chips reaching China")
+    b = wall.tokens("Jensen Huang apologizes to Congress over Nvidia chips reaching China")
+    c = wall.tokens("Copernicus: November first month above 2C")
+    assert wall.same_story(a, b) and not wall.same_story(a, c)
+    pages = {"Joe+Rogan": rss([("Nvidia CEO Jensen Huang apologizes to Congress over chips reaching China - AP", "", DAY),
+                               ("Jensen Huang apologizes to Congress over Nvidia chips reaching China - Reuters", "", DAY)])}
+    feed, _ = wall.build("2026-12-18", SOURCES, OLIG, {}, fake_fetch(pages))
+    assert sum("apologizes to Congress" in h[1] for h in feed["headlines"]) == 1
+
+
+def test_reddit_and_bluesky_sources():
+    assert wall.feed_url({"reddit": "politics"}) == "https://www.reddit.com/r/politics/.rss"
+    assert wall.feed_url({"bsky": "someone.bsky.social"}) == "https://bsky.app/profile/someone.bsky.social/rss"
+    assert wall.feed_name({"reddit": "politics"}) == "r/politics"
+
+
+# ---------- knowing it's working ----------
+
+def test_metrics_are_recorded():
+    _, st = wall.build("2026-12-18", SOURCES, OLIG, {}, fake_fetch(PAGES))
+    m = st["metrics"][-1]
+    assert m["date"] == "2026-12-18" and m["outlets"] >= 2 and 0 <= m["diversity"] <= 1
+    assert 0 <= m["repeat_rate"] <= 1 and m["top_outlets"]
+    # draws and their expected counts accumulate for the observed-vs-expected check
+    assert sum(st["draws"].values()) == 3
+    assert sum(st["expected"].values()) == pytest.approx(3, abs=0.01)
+
+
+def test_weekly_digest():
+    st = {"changes": [{"date": "2026-12-20", "what": "switched off X after 5 failed runs"}],
+          "metrics": [{"date": "2026-12-20", "outlets": 40, "diversity": 0.9, "top_outlets": [["NPR", 0.1]],
+                       "repeat_rate": 0.1, "new_outlets": ["a"]}],
+          "draws": {"Elon Musk": 5}, "expected": {"Elon Musk": 4.8}}
+    d = wall.digest(st, "2026-12-21")
+    assert "switched off X" in d and "Elon Musk: drawn 5, expected 4.8" in d
+
+
+# ---------- self-correcting ----------
+
+TUNE = {"outlet_share_max": 0.2, "section_short_days": 3, "fail_disable": 5, "repeat_rate_max": 0.15,
+        "trending": {"min_count": 3, "ratio": 3, "max_active": 5, "days": 7},
+        "candidate_outlets": 3, "candidate_days": 14, "broaden": {"climate": "climate change"},
+        "max_boost": {"fetch": 4, "wildcards": 2}}
+
+
+def tuned(**over):
+    s = json.loads(json.dumps(SOURCES))
+    s["autotune"] = {**TUNE, **over}
+    return s
+
+
+def test_flooding_outlet_is_down_weighted_then_restored():
+    words = ("apple river cobalt dune ember fjord garnet harbor iris juniper kestrel lagoon meadow nectar onyx prairie "
+             "quartz raven sable thistle umber violet willow yarrow zinnia").split()
+    many = rss([(f"{w} {w}s {w}ward chronicle - BigOutlet", "", DAY) for w in words])  # 25 distinct stories
+    big = tuned(); big["sections"]["right_manosphere"]["quota"]["headlines"] = 30
+    _, st = wall.build("2026-12-18", big, OLIG, {}, fake_fetch({"Joe+Rogan": many}))
+    assert st["outlet_penalty"].get("BigOutlet", 1) < 1
+    assert any("down-weighted BigOutlet" in c["what"] for c in st["changes"])
+    # a week later BigOutlet has aged out of the pool, so its weight comes back
+    for d in ("2026-12-26", "2026-12-27"):
+        _, st = wall.build(d, big, OLIG, st, fake_fetch(PAGES))
+    assert "BigOutlet" not in st["outlet_penalty"]
+
+
+def test_short_section_gets_a_broader_search():
+    st = {}
+    for d in ("2026-12-16", "2026-12-17", "2026-12-18"):
+        _, st = wall.build(d, tuned(), OLIG, st, fake_fetch({}, fail=("carbonbrief",)))
+    assert any(q["q"] == "climate change" for q in st["auto_queries"]["climate"])
+    feeds = []
+    wall.build("2026-12-19", tuned(), OLIG, st, lambda u: feeds.append(u) or rss([]))
+    assert any("climate+change" in u for u in feeds)
+
+
+def test_failing_source_is_switched_off():
+    st = {}
+    for i in range(5):
+        _, st = wall.build(f"2026-12-1{i}", tuned(), OLIG, st, fake_fetch(PAGES, fail=("carbonbrief",)))
+    assert "https://www.carbonbrief.org/feed" in st["needs_attention"]
+    urls = []
+    wall.build("2026-12-18", tuned(), OLIG, st, lambda u: urls.append(u) or rss([]))
+    assert not any("carbonbrief" in u for u in urls)
+
+
+def test_spiking_term_is_followed_for_a_week():
+    st = {}
+    quiet = rss([("Ordinary news about weather - NPR", "", DAY)])
+    for d in ("2026-12-14", "2026-12-15", "2026-12-16"):
+        _, st = wall.build(d, tuned(), OLIG, st, fake_fetch({"Joe+Rogan": quiet}))
+    loud = rss([(f"Lawmakers probe Megaspeed over chips, part {i} - Outlet{i}", "", DAY) for i in range(6)])
+    _, st = wall.build("2026-12-17", tuned(), OLIG, st, fake_fetch({"Joe+Rogan": loud}))
+    trend = st["auto_queries"].get("trending", [])
+    assert any(q["q"] == "Megaspeed" and q["until"] == "2026-12-24" for q in trend)
+    _, st = wall.build("2026-12-25", tuned(), OLIG, st, fake_fetch({}))
+    assert not any(q["q"] == "Megaspeed" for q in st["auto_queries"].get("trending", []))
+
+
+def test_repeats_widen_the_reach():
+    same = rss([(f"Same headline again {i % 2} here - NPR", "", DAY) for i in range(30)])
+    _, st = wall.build("2026-12-18", tuned(), OLIG, {}, fake_fetch({"Joe+Rogan": same, "Tucker+Carlson": same}))
+    assert st["boost"]["fetch"] == 2 and st["boost"]["wildcards"] == 1
+
+
+def test_name_covered_by_three_outlets_joins_the_list():
+    pages = {"Joe+Rogan": rss([("Billionaire Ray Dalio backs accounts - Fox", "", DAY),
+                               ("Billionaire Ray Dalio warns on debt - CNBC", "", DAY),
+                               ("Billionaire Ray Dalio interview - Bloomberg", "", DAY)])}
+    _, st = wall.build("2026-12-18", tuned(), OLIG, {}, fake_fetch(pages))
+    assert [a["name"] for a in st["auto_oligarchs"]] == ["Ray Dalio"]
+    feed, _ = wall.build("2026-12-19", tuned(), OLIG, st, fake_fetch(pages))  # now drawable
+    w = wall.weights({**OLIG, "people": OLIG["people"] + [{"name": "Ray Dalio", "tier": 4, "match": ["Ray Dalio"]}]}, {})
+    assert "Ray Dalio" in w
