@@ -46,7 +46,6 @@
    "query": "\"Jeff Bezos\"",
    "match": [
     "Bezos",
-    "Blue Origin"
    ],
    "ai": false
   },
@@ -82,7 +81,7 @@
    "tier": 1,
    "net_worth_b": 218,
    "as_of": "2026-12-01",
-   "source_of_wealth": "Meta",
+   "source_of_wealth": "Meta, Facebook, Instagram, WhatsApp",
    "sector": "tech",
    "query": "\"Mark Zuckerberg\"",
    "match": [
