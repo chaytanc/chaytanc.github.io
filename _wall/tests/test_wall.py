@@ -531,3 +531,19 @@ def test_gdelt_other_errors_are_not_retried():
     with pytest.raises(OSError):
         wall.gdelt_get(fetch, "https://api.gdeltproject.org/x")
     assert len(calls) == 1
+
+
+def test_reruns_on_one_day_do_not_add_to_a_short_streak():
+    st = {}
+    for _ in range(4):
+        _, st = wall.build("2026-12-18", tuned(), OLIG, st, fake_fetch({}, fail=("carbonbrief",)))
+    assert "climate" not in st["auto_queries"]
+    assert st["short"]["climate"]["n"] == 1
+    for d in ("2026-12-19", "2026-12-20"):
+        _, st = wall.build(d, tuned(), OLIG, st, fake_fetch({}, fail=("carbonbrief",)))
+    assert any(q["q"] == "climate change" for q in st["auto_queries"]["climate"])
+
+
+def test_old_count_format_starts_fresh():
+    _, st = wall.build("2026-12-18", tuned(), OLIG, {"short": {"climate": 3}}, fake_fetch({}, fail=("carbonbrief",)))
+    assert "climate" not in st["auto_queries"]

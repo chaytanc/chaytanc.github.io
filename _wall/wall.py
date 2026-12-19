@@ -733,17 +733,22 @@ def build(today, sources, olig, state, fetch, sims=1000):
                 nt_matches[sec_m] = (term, score)
 
     # 2. a section that keeps coming up short gets a broader search
-    short = dict(st.get("short", {}))
+    # (counted in days, not runs: a rerun replaces today's count instead of adding to it)
+    short, streak = {}, {}
     for sname, sec in sources["sections"].items():
         got = sum(1 for kind in chosen for _, _, s in chosen[kind] if s == sname)
-        short[sname] = short.get(sname, 0) + 1 if got < sum(sec["quota"].values()) else 0
+        prev = st.get("short", {}).get(sname)
+        prev = prev if isinstance(prev, dict) else {"n": 0, "day": None, "before": 0}
+        before = prev["before"] if prev["day"] == today else prev["n"]
+        streak[sname] = before + 1 if got < sum(sec["quota"].values()) else 0
+        short[sname] = {"n": streak[sname], "day": today, "before": before}
         broad, why = tune.get("broaden", {}).get(sname), "its fixed fallback"
         if sname in nt_matches:
             broad, why = nt_matches[sname][0], "today's news"
-        if broad and short[sname] >= tune.get("section_short_days", 3) and not any(q["q"] == broad for q in auto_q.get(sname, [])):
+        if broad and streak[sname] >= tune.get("section_short_days", 3) and not any(q["q"] == broad for q in auto_q.get(sname, [])):
             auto_q.setdefault(sname, []).append({"q": broad, "until": (today_d + dt.timedelta(days=14)).isoformat(), "since": today})
-            changes.append(f"{sec.get('label', sname)} came up short {short[sname]} days running; added a search for \"{broad}\" (from {why}) for 14 days")
-            short[sname] = 0
+            changes.append(f"{sec.get('label', sname)} came up short {streak[sname]} days running; added a search for \"{broad}\" (from {why}) for 14 days")
+            short[sname] = {"n": 0, "day": today, "before": 0}
 
     # 3. terms that suddenly spike in the news get followed for a week
     terms = st.get("terms", {})
@@ -823,7 +828,7 @@ def build(today, sources, olig, state, fetch, sims=1000):
         "fails": fails, "needs_attention": sorted(k for k, v in fails.items() if v >= tune.get("fail_disable", 5)),
         "boost": boost, "auto_queries": auto_q, "outlet_penalty": penalty, "person_penalty": ppen, "vocab": vocab, "short": short, "terms": terms,
         "run_days": [d for d in runs if d != today] + [today], "outlets_seen": known_out, "draws": draws, "expected": expected,
-        "cand_outlets": co, "auto_oligarchs": auto_olig, "metrics": metrics[-METRIC_DAYS:], "changes": log,
+        "cand_outlets": co, "auto_oligarchs": auto_olig, "metrics": metrics[-METRIC_DAYS:], "changes": log, "new_changes": len(changes),
         "last_run": today,
     })
     grow_watched(st, titles, set(people), today)
@@ -886,9 +891,8 @@ def main(argv=None):
     m = state["metrics"][-1]
     print(f"{a.date}: {today_n} new items, week pool {m['week_items']}, {m['outlets']} outlets, diversity {m['diversity']}, "
           f"repeat rate {m['repeat_rate']:.0%}, drawn {feed['drawn']}, failed {feed['failed']}")
-    for c in state["changes"]:
-        if c["date"] == a.date:
-            print("  changed:", c["what"])
+    for c in state["changes"][len(state["changes"]) - state["new_changes"]:]:
+        print("  changed:", c["what"])
 
 
 if __name__ == "__main__":
