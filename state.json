@@ -1,30 +1,33 @@
 {
  "scores": {
-  "Peter Thiel": 3.59,
-  "Elon Musk": 121.39999999999999,
-  "Sam Altman": 95.78999999999999,
-  "Jeff Bezos": 21.15,
-  "Michael Dell": 4.38,
-  "Jamie Dimon": 2.19,
-  "Dario Amodei": 9.25,
-  "Jensen Huang": 22.36,
-  "Sergey Brin": 66.41999999999999,
-  "Larry Page": 32.54,
-  "Mark Zuckerberg": 49.199999999999996,
-  "Eric Schmidt": 2.4499999999999997,
-  "David Sacks": 43.309999999999995,
-  "Masayoshi Son": 4.38,
-  "Bill Gates": 2.19,
-  "Larry Ellison": 2.7,
-  "Stephen Schwarzman": 5.1
+  "Peter Thiel": 3.513,
+  "Elon Musk": 137.98,
+  "Sam Altman": 114.053,
+  "Jeff Bezos": 25.805,
+  "Michael Dell": 5.066,
+  "Jamie Dimon": 2.533,
+  "Dario Amodei": 10.475,
+  "Jensen Huang": 25.652,
+  "Sergey Brin": 76.49399999999999,
+  "Larry Page": 40.778,
+  "Mark Zuckerberg": 52.44,
+  "Eric Schmidt": 1.7149999999999996,
+  "David Sacks": 50.31699999999999,
+  "Masayoshi Son": 5.066,
+  "Bill Gates": 2.533,
+  "Larry Ellison": 2.8899999999999997,
+  "Stephen Schwarzman": 3.5699999999999994,
+  "Ken Griffin": 8
  },
  "used": {
   "gnews:site:mediamatters.org": [
    "2026-12-19",
    "2026-12-19",
+   "2026-12-19",
    "2026-12-19"
   ],
   "gnews:Candace Owens": [
+   "2026-12-19",
    "2026-12-19"
   ],
   "gnews:Tucker Carlson": [
@@ -33,9 +36,11 @@
   ],
   "gnews:manosphere": [
    "2026-12-19",
+   "2026-12-19",
    "2026-12-19"
   ],
   "gnews:anti-trans bills": [
+   "2026-12-19",
    "2026-12-19",
    "2026-12-19",
    "2026-12-19"
@@ -43,9 +48,11 @@
   "gnews:site:mediamatters.org trans": [
    "2026-12-19",
    "2026-12-19",
+   "2026-12-19",
    "2026-12-19"
   ],
   "https://www.erininthemorning.com/feed": [
+   "2026-12-19",
    "2026-12-19",
    "2026-12-19",
    "2026-12-19"
@@ -53,9 +60,11 @@
   "gnews:site:mediamatters.org transgender": [
    "2026-12-19",
    "2026-12-19",
+   "2026-12-19",
    "2026-12-19"
   ],
   "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en": [
+   "2026-12-19",
    "2026-12-19",
    "2026-12-19",
    "2026-12-19"
@@ -63,9 +72,11 @@
   "https://www.federalreserve.gov/feeds/press_all.xml": [
    "2026-12-19",
    "2026-12-19",
+   "2026-12-19",
    "2026-12-19"
   ],
   "gnews:site:fortune.com finance": [
+   "2026-12-19",
    "2026-12-19",
    "2026-12-19",
    "2026-12-19"
@@ -73,9 +84,11 @@
   "gnews:site:insideclimatenews.org": [
    "2026-12-19",
    "2026-12-19",
+   "2026-12-19",
    "2026-12-19"
   ],
   "https://www.carbonbrief.org/feed": [
+   "2026-12-19",
    "2026-12-19",
    "2026-12-19",
    "2026-12-19"
@@ -83,9 +96,11 @@
   "gnews:EPA": [
    "2026-12-19",
    "2026-12-19",
+   "2026-12-19",
    "2026-12-19"
   ],
   "gnews:Copernicus climate": [
+   "2026-12-19",
    "2026-12-19",
    "2026-12-19",
    "2026-12-19"
@@ -93,9 +108,11 @@
   "gnews:site:thestranger.com Slog AM": [
    "2026-12-19",
    "2026-12-19",
+   "2026-12-19",
    "2026-12-19"
   ],
   "gnews:billionaires": [
+   "2026-12-19",
    "2026-12-19",
    "2026-12-19",
    "2026-12-19"
@@ -103,14 +120,17 @@
   "gnews:wealth inequality": [
    "2026-12-19",
    "2026-12-19",
+   "2026-12-19",
    "2026-12-19"
   ],
   "gnews:\"Sam Altman\"": [
    "2026-12-19",
    "2026-12-19",
+   "2026-12-19",
    "2026-12-19"
   ],
   "gnews:\"Sergey Brin\"": [
+   "2026-12-19",
    "2026-12-19",
    "2026-12-19",
    "2026-12-19"
@@ -124,9 +144,11 @@
   "gnews:\"David Sacks\"": [
    "2026-12-19",
    "2026-12-19",
+   "2026-12-19",
    "2026-12-19"
   ],
   "gnews:\"Elon Musk\"": [
+   "2026-12-19",
    "2026-12-19",
    "2026-12-19",
    "2026-12-19"
@@ -161,6 +183,7 @@
   ],
   "https://grist.org/feed/": [
    "2026-12-19",
+   "2026-12-19",
    "2026-12-19"
   ],
   "reddit:technology": [
@@ -169,6 +192,7 @@
   ],
   "gnews:\"Larry Page\"": [
    "2026-12-19",
+   "2026-12-19",
    "2026-12-19"
   ],
   "gnews:\"Stephen Schwarzman\"": [
@@ -176,21 +200,35 @@
    "2026-12-19"
   ],
   "gnews:Theo Von": [
+   "2026-12-19",
    "2026-12-19"
   ],
   "gnews:Joe Rogan -UFC -MMA": [
    "2026-12-19"
   ],
   "gnews:Capehart": [
+   "2026-12-19",
    "2026-12-19"
   ],
   "gnews:Cook": [
+   "2026-12-19",
    "2026-12-19"
   ],
   "gnews:Tree": [
+   "2026-12-19",
    "2026-12-19"
   ],
   "gnews:Taiwan": [
+   "2026-12-19",
+   "2026-12-19"
+  ],
+  "gnews:Trump \"Truth Social\" post": [
+   "2026-12-19"
+  ],
+  "https://www.thebulwark.com/feed": [
+   "2026-12-19"
+  ],
+  "gnews:\"Ken Griffin\"": [
    "2026-12-19"
   ]
  },
@@ -328,9 +366,104 @@
   "numbers|$3 millionwarren buffett’s secretary started when she was 17. he left her $3 million in his will, even more than his cfo": "2026-12-19",
   "numbers|$600,000epa awards north dakota over $600,000 for environmental oversight": "2026-12-19",
   "numbers|$20security startup cyera is now worth $20 billion, making its founders billionaires": "2026-12-19",
-  "numbers|$250,000the $250,000 habit runs in the family: jeff bezos' parents bet it on amazon in 1995, he bet it on google in 1998, and that stake would alone make him richer than melinda french gates'": "2026-12-19"
+  "numbers|$250,000the $250,000 habit runs in the family: jeff bezos' parents bet it on amazon in 1995, he bet it on google in 1998, and that stake would alone make him richer than melinda french gates'": "2026-12-19",
+  "quotes|signing a censorship law": "2026-12-19",
+  "quotes|the house of mouse.": "2026-12-19",
+  "quotes|fox's war cabinet": "2026-12-19",
+  "quotes|well, so i wouldn't run for those offices, but i would consider running for president.": "2026-12-19",
+  "quotes|female nipples": "2026-12-19",
+  "quotes|strict liability": "2026-12-19",
+  "quotes|inflationary mindset": "2026-12-19",
+  "quotes|of great concern": "2026-12-19",
+  "quotes|10-year plan": "2026-12-19",
+  "quotes|petroleum mafia": "2026-12-19",
+  "quotes|a win for everyone": "2026-12-19",
+  "quotes|the best.": "2026-12-19",
+  "quotes|that ballroom is going to last hundreds of years": "2026-12-19",
+  "headlines|sam altman imagined splitting 8 quintillion ai tokens among 8 billion people. his math was off": "2026-12-19",
+  "headlines|steve bannon and jeffrey epstein released image": "2026-12-19",
+  "headlines|'we'd be screwed': sophie cunningham does not think the fever would even score against an nba team": "2026-12-19",
+  "headlines|ninth circuit blocks trump attempt to defund hospitals over trans youth care": "2026-12-19",
+  "headlines|agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans": "2026-12-19",
+  "headlines|what to know about elizabeth holmes and her fight to get her fraud conviction thrown out": "2026-12-19",
+  "headlines|all kids want for christmas … is a dumpling-shaped squishy": "2026-12-19",
+  "headlines|pay attention, pennsylvania: epa plan would allow more air pollution from oil and gas wells": "2026-12-19",
+  "headlines|what’s happening with the epa’s guidance for pfas in biosolids?": "2026-12-19",
+  "headlines|epa responds to outgoing congresswoman victoria spartz’s letter, request for investigation into alexandria water": "2026-12-19",
+  "headlines|holiday drinks for haters": "2026-12-19",
+  "headlines|part-time booking / talent buyer needed for the rabbit box": "2026-12-19",
+  "headlines|how nvidia’s secretive, high-pressure influence campaign reshaped a.i. rules": "2026-12-19",
+  "headlines|csprofkgd jokes iclr 2027 papers are both accepted and rejected": "2026-12-19",
+  "headlines|david sacks’ hugging face hack claim, checked: 2 of 6 hold": "2026-12-19",
+  "headlines|sergey brin makes a comeback, while a host of talented individuals leave google.": "2026-12-19",
+  "headlines|tree falls onto passing vehicles in bel air, killing 2, injuring infant": "2026-12-19",
+  "headlines|buccaneers making two ps moves": "2026-12-19",
+  "headlines|neighbors frustated chicago wouldn't let them take down tree that struck child": "2026-12-19",
+  "headlines|christmas market to close earlier than expected and new year’s bash cancelled": "2026-12-19",
+  "headlines|zelensky accuses us president of 'taking russia's side'": "2026-12-19",
+  "headlines|man charged with illegal netting on river finn": "2026-12-19",
+  "headlines|otway named among uk and ireland’s top 100 nine-hole courses": "2026-12-19",
+  "numbers|$20optimum raised some cable bills by $20 before bankruptcy. could customers face more hikes?": "2026-12-19",
+  "numbers|$25how carl icahn’s $25 billion fortune practically vanished": "2026-12-19",
+  "numbers|20%rich get richer as top 20% claim 65.5% of wealth on rising real estate values": "2026-12-19",
+  "numbers|$100the $100 million homes on miami’s sinking waterfront": "2026-12-19",
+  "numbers|$232.7 billionmark zuckerberg passes larry page to become the world's third-richest person, worth $232.7 billion": "2026-12-19"
  },
  "pool": [
+  {
+   "date": "2026-12-19",
+   "kind": "quotes",
+   "item": [
+    "MEDIA MATTERS FOR AMERICA",
+    "I trust President Trump 117%",
+    "Dec 17, 2026",
+    "QAnon influencers defend Trump’s veto of Epstein files bill"
+   ],
+   "outlet": "Media Matters for America",
+   "section": "right_manosphere",
+   "people": []
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "quotes",
+   "item": [
+    "TUCKER CARLSON",
+    "signing a censorship law",
+    "Dec 18, 2026",
+    "says Ron DeSantis \"should have been impeached or removed from office\" for …"
+   ],
+   "outlet": "Media Matters for America",
+   "section": "right_manosphere",
+   "people": [
+    "Tucker Carlson"
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "quotes",
+   "item": [
+    "THE BULWARK",
+    "The House of Mouse.",
+    "Dec 18, 2026",
+    "Bob Iger’s Tumultuous Disney Reign"
+   ],
+   "outlet": "The Bulwark",
+   "section": "right_manosphere",
+   "people": []
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "quotes",
+   "item": [
+    "MEDIA MATTERS FOR AMERICA",
+    "Fox's war cabinet",
+    "Dec 18, 2026",
+    "On The Michelangelo Signorile Show, John Knefel dissects how … pushed for the Iran war"
+   ],
+   "outlet": "Media Matters for America",
+   "section": "right_manosphere",
+   "people": []
+  },
   {
    "date": "2026-12-19",
    "kind": "quotes",
@@ -363,27 +496,12 @@
    "date": "2026-12-19",
    "kind": "quotes",
    "item": [
-    "TUCKER CARLSON",
-    "This Is Not Working!",
-    "Dec 18, 2026",
-    "Tucker Carlson Calls for ‘People Around Trump’ to ‘Remove Him on Age Grounds’"
+    "HOWL.LINK",
+    "Well, so I wouldn't run for those offices, but I would consider running for president.",
+    "Dec 19, 2026",
+    "“Well, so I wouldn't run for those offices, but I would consider running for president.”"
    ],
-   "outlet": "Mediaite",
-   "section": "right_manosphere",
-   "people": [
-    "Tucker Carlson"
-   ]
-  },
-  {
-   "date": "2026-12-19",
-   "kind": "quotes",
-   "item": [
-    "PODCAST WARS",
-    "family can burn",
-    "Dec 18, 2026",
-    "A turning point for Turning Point USA and Fuentes says Carlson’s …"
-   ],
-   "outlet": "Media Matters for America",
+   "outlet": "Howl.link",
    "section": "right_manosphere",
    "people": []
   },
@@ -391,39 +509,13 @@
    "date": "2026-12-19",
    "kind": "quotes",
    "item": [
-    "MEDIA MATTERS FOR AMERICA",
-    "I trust President Trump 117%",
+    "ADVOCATE.COM",
+    "female nipples",
     "Dec 17, 2026",
-    "QAnon influencers defend Trump’s veto of Epstein files bill"
+    "What does Ohio’s ban on … mean for people who’ve had top surgery?"
    ],
-   "outlet": "Media Matters for America",
-   "section": "right_manosphere",
-   "people": []
-  },
-  {
-   "date": "2026-12-19",
-   "kind": "quotes",
-   "item": [
-    "MEDIA MATTERS FOR AMERICA",
-    "It's crazy. It's a hoax. President Trump is right.",
-    "Dec 18, 2026",
-    "Newsmax's Greg Kelly on the Epstein files: …"
-   ],
-   "outlet": "Media Matters for America",
-   "section": "right_manosphere",
-   "people": []
-  },
-  {
-   "date": "2026-12-19",
-   "kind": "quotes",
-   "item": [
-    "DAILY KOS",
-    "Chud fatigue",
-    "Dec 15, 2026",
-    "US is done with Trump and manosphere"
-   ],
-   "outlet": "Daily Kos",
-   "section": "right_manosphere",
+   "outlet": "Advocate.com",
+   "section": "anti_trans",
    "people": []
   },
   {
@@ -443,49 +535,10 @@
    "date": "2026-12-19",
    "kind": "quotes",
    "item": [
-    "ERIN IN THE MORNING",
-    "Teaching us about LGBTQ+ won't make us gay—it will make us kind",
-    "Dec 8, 2026",
-    "British Columbia Bans LGBTQ+, Anti-Bullying Program About Trans Kids"
-   ],
-   "outlet": "Erin in the Morning",
-   "section": "anti_trans",
-   "people": []
-  },
-  {
-   "date": "2026-12-19",
-   "kind": "quotes",
-   "item": [
-    "POLITICO",
-    "an ambush",
-    "Dec 19, 2026",
-    "Trump suggests he wants to try again to fire Fed’s Cook, citing interest rates"
-   ],
-   "outlet": "Politico",
-   "section": "finance",
-   "people": []
-  },
-  {
-   "date": "2026-12-19",
-   "kind": "quotes",
-   "item": [
-    "NEW YORK POST",
-    "You would rather sacrifice 5,000 jobs?",
-    "Dec 18, 2026",
-    "NYC’s Mamdani-backed Amazon delivery bill has contractors and their drivers worried about jobs"
-   ],
-   "outlet": "New York Post",
-   "section": "finance",
-   "people": []
-  },
-  {
-   "date": "2026-12-19",
-   "kind": "quotes",
-   "item": [
     "NPR",
-    "every month like Christmas",
+    "Strict liability",
     "Dec 19, 2026",
-    "All kids want for Christmas … is a dumpling-shaped squishy"
+    "Former employees say OpenAI and Anthropic prioritized winning over safety"
    ],
    "outlet": "NPR",
    "section": "finance",
@@ -495,23 +548,38 @@
    "date": "2026-12-19",
    "kind": "quotes",
    "item": [
-    "INSIDE CLIMATE NEWS",
-    "In Desperate Need of Protection",
-    "Dec 15, 2026",
-    "Groups Vie to Save Rare Oregon Plant …"
+    "CNBC",
+    "inflationary mindset",
+    "Dec 18, 2026",
+    "New York Fed President Williams says AI-driven inflation likely will require higher interest rates"
    ],
-   "outlet": "Inside Climate News",
-   "section": "climate",
+   "outlet": "CNBC",
+   "section": "finance",
    "people": []
   },
   {
    "date": "2026-12-19",
    "kind": "quotes",
    "item": [
+    "JENSEN HUANG",
+    "of great concern",
+    "Dec 18, 2026",
+    "Nvidia braces for a year of government investigations and courtroom drama"
+   ],
+   "outlet": "The Washington Post",
+   "section": "finance",
+   "people": [
+    "Jensen Huang"
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "quotes",
+   "item": [
     "CARBON BRIEF",
-    "grave and immediate threat",
-    "Dec 10, 2026",
-    "UN land report: Five key takeaways for climate, food, nature and people"
+    "10-year plan",
+    "Dec 17, 2026",
+    "Q&A: What Andy Burnham’s UK … means for climate, energy and nature"
    ],
    "outlet": "Carbon Brief",
    "section": "climate",
@@ -521,12 +589,25 @@
    "date": "2026-12-19",
    "kind": "quotes",
    "item": [
-    "ESA",
-    "super strong",
+    "CARBON BRIEF",
+    "national security",
     "Dec 17, 2026",
-    "What do we know about the … El Niño?"
+    "Q&A: What Andy Burnham’s UK ‘10-year plan’ means for climate, energy and nature"
    ],
-   "outlet": "ESA",
+   "outlet": "Carbon Brief",
+   "section": "climate",
+   "people": []
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "quotes",
+   "item": [
+    "CARBON BRIEF",
+    "Petroleum mafia",
+    "Dec 11, 2026",
+    "What drove Panama’s contrary positions at COP31 and shipping talks?"
+   ],
+   "outlet": "Carbon Brief",
    "section": "climate",
    "people": []
   },
@@ -547,10 +628,10 @@
    "date": "2026-12-19",
    "kind": "quotes",
    "item": [
-    "DONALD TRUMP",
-    "very angry at Dario",
+    "ELON MUSK",
+    "Google friends",
     "Dec 16, 2026",
-    "says he is …, thanks Elon Musk, ‘Google friends’ Sergey Brin and Sundar"
+    "Donald Trump says he is ‘very angry at Dario’, thanks Elon Musk, … Sergey Brin and Sundar"
    ],
    "outlet": "The Times of India",
    "section": "oligarchs",
@@ -558,6 +639,49 @@
     "Donald Trump",
     "Elon Musk",
     "Sergey Brin"
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "quotes",
+   "item": [
+    "HTTPS://WWW.OPENCAMPUS.ORG/",
+    "A win for everyone",
+    "Dec 17, 2026",
+    "How CMU got Gov. Shapiro to help pitch its $3 billion gift to Pittsburgh"
+   ],
+   "outlet": "https://www.opencampus.org/",
+   "section": "oligarchs",
+   "people": []
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "quotes",
+   "item": [
+    "SAM ALTMAN",
+    "If you can't figure out what kind of work you like, pay attention to…",
+    "Dec 15, 2026",
+    "Quote of the day by Sam Altman: … –"
+   ],
+   "outlet": "The Times of India",
+   "section": "oligarchs",
+   "people": [
+    "Sam Altman"
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "quotes",
+   "item": [
+    "ELON MUSK",
+    "the Best.",
+    "Dec 14, 2026",
+    "Calls Nvidia's Chips … So Why Is He Building His Own?"
+   ],
+   "outlet": "Yahoo Finance",
+   "section": "oligarchs",
+   "people": [
+    "Elon Musk"
    ]
   },
   {
@@ -580,36 +704,6 @@
    "date": "2026-12-19",
    "kind": "quotes",
    "item": [
-    "SAM ALTMAN",
-    "If you can't figure out what kind of work you like, pay attention to…",
-    "Dec 15, 2026",
-    "Quote of the day by Sam Altman: … –"
-   ],
-   "outlet": "The Times of India",
-   "section": "oligarchs",
-   "people": [
-    "Sam Altman"
-   ]
-  },
-  {
-   "date": "2026-12-19",
-   "kind": "quotes",
-   "item": [
-    "DAVID SACKS",
-    "an Endangered Species in Washington",
-    "Dec 13, 2026",
-    "Open Models Are … Says David Sacks. That’s a Problem for Nvidia"
-   ],
-   "outlet": "TIKR.com",
-   "section": "oligarchs",
-   "people": [
-    "David Sacks"
-   ]
-  },
-  {
-   "date": "2026-12-19",
-   "kind": "quotes",
-   "item": [
     "SOUTH CHINA MORNING POST",
     "stop crossing the line",
     "Dec 17, 2026",
@@ -621,61 +715,66 @@
   },
   {
    "date": "2026-12-19",
-   "kind": "headlines",
+   "kind": "quotes",
    "item": [
-    "Media Matters for America",
-    "Fox Business correspondent says Howard Lutnick’s testimony “reminds me of that last scene in Reservoir Dogs where everybody shoots each other”",
-    "Dec 18, 2026"
+    "MEDIAITE",
+    "That Ballroom Is Going to Last Hundreds of Years",
+    "Dec 12, 2026",
+    "GOP Rep Defends Trump’s White House Ballroom on MSNOW: …"
    ],
-   "outlet": "Media Matters for America",
-   "section": "right_manosphere",
+   "outlet": "Mediaite",
+   "section": "trending",
    "people": []
   },
   {
    "date": "2026-12-19",
    "kind": "headlines",
    "item": [
-    "Media Matters for America",
-    "Apple’s Siri AI partner Newsmax responded to mosque shooting with rampant Islamophobia",
-    "Dec 16, 2026"
+    "Creepy Catalog",
+    "Sam Altman Imagined Splitting 8 Quintillion AI Tokens Among 8 Billion People. His Math Was Off",
+    "Dec 19, 2026"
    ],
-   "outlet": "Media Matters for America",
+   "outlet": "Creepy Catalog",
    "section": "right_manosphere",
-   "people": []
+   "people": [
+    "Sam Altman"
+   ]
   },
   {
    "date": "2026-12-19",
    "kind": "headlines",
    "item": [
     "Media Matters for America",
-    "On Deadline: White House, Angelo Carusone describes how right-wing media is primed for a big reset",
-    "Dec 18, 2026"
-   ],
-   "outlet": "Media Matters for America",
-   "section": "right_manosphere",
-   "people": []
-  },
-  {
-   "date": "2026-12-19",
-   "kind": "headlines",
-   "item": [
-    "Los Angeles Blade",
-    "Ghanaian lawmakers once again approve anti-LGBTQ+ bill",
+    "Steve Bannon and Jeffrey Epstein released image",
     "Dec 14, 2026"
    ],
-   "outlet": "Los Angeles Blade",
-   "section": "anti_trans",
-   "people": []
+   "outlet": "Media Matters for America",
+   "section": "right_manosphere",
+   "people": [
+    "Steve Bannon"
+   ]
   },
   {
    "date": "2026-12-19",
    "kind": "headlines",
    "item": [
-    "KXAN Austin",
-    "1 anti-trans bill pre-filed for 2027 Texas legislative session; 200+ anti-LGBTQ bills filed in 2025",
-    "Dec 17, 2026"
+    "thecomeback.com",
+    "'We'd be screwed': Sophie Cunningham does not think the Fever would even score against an NBA team",
+    "Dec 19, 2026"
    ],
-   "outlet": "KXAN Austin",
+   "outlet": "thecomeback.com",
+   "section": "right_manosphere",
+   "people": []
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "headlines",
+   "item": [
+    "Metro Weekly",
+    "Why Democrats Let a Trans Sports Ban Stay in the Defense Bill",
+    "Dec 14, 2026"
+   ],
+   "outlet": "Metro Weekly",
    "section": "anti_trans",
    "people": []
   },
@@ -683,11 +782,35 @@
    "date": "2026-12-19",
    "kind": "headlines",
    "item": [
-    "Yahoo Finance",
-    "Anthropic market cap tops $2 trillion as stock soars to record high",
+    "Erin in the Morning",
+    "Ninth Circuit Blocks Trump Attempt To Defund Hospitals Over Trans Youth Care",
+    "Dec 11, 2026"
+   ],
+   "outlet": "Erin in the Morning",
+   "section": "anti_trans",
+   "people": []
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "headlines",
+   "item": [
+    "Federal Reserve",
+    "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
+    "Nov 25, 2026"
+   ],
+   "outlet": "Federal Reserve",
+   "section": "finance",
+   "people": []
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "headlines",
+   "item": [
+    "AP News",
+    "What to know about Elizabeth Holmes and her fight to get her fraud conviction thrown out",
     "Dec 18, 2026"
    ],
-   "outlet": "Yahoo Finance",
+   "outlet": "AP News",
    "section": "finance",
    "people": []
   },
@@ -696,7 +819,7 @@
    "kind": "headlines",
    "item": [
     "NPR",
-    "Former employees say OpenAI and Anthropic prioritized winning over safety",
+    "All kids want for Christmas … is a dumpling-shaped squishy",
     "Dec 19, 2026"
    ],
    "outlet": "NPR",
@@ -707,174 +830,159 @@
    "date": "2026-12-19",
    "kind": "headlines",
    "item": [
-    "Fortune",
-    "Warren Buffett’s $20 million emergency trust is the estate-planning move worth copying, billionaire or not",
-    "Dec 18, 2026"
+    "Bay Journal",
+    "Pay attention, Pennsylvania: EPA plan would allow more air pollution from oil and gas wells",
+    "Dec 14, 2026"
    ],
-   "outlet": "Fortune",
-   "section": "finance",
+   "outlet": "Bay Journal",
+   "section": "climate",
    "people": []
   },
   {
    "date": "2026-12-19",
    "kind": "headlines",
    "item": [
-    "Reuters",
-    "How we determined that heat waves have let America off easy",
+    "Waste Dive",
+    "What’s happening with the EPA’s guidance for PFAS in biosolids?",
+    "Dec 15, 2026"
+   ],
+   "outlet": "Waste Dive",
+   "section": "climate",
+   "people": []
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "headlines",
+   "item": [
+    "Fox 59",
+    "EPA responds to outgoing Congresswoman Victoria Spartz’s letter, request for investigation into Alexandria water",
+    "Dec 15, 2026"
+   ],
+   "outlet": "Fox 59",
+   "section": "climate",
+   "people": []
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "headlines",
+   "item": [
+    "TheStranger.com",
+    "Holiday Drinks for Haters",
     "Dec 16, 2026"
    ],
-   "outlet": "Reuters",
-   "section": "climate",
+   "outlet": "TheStranger.com",
+   "section": "wealth",
    "people": []
   },
   {
    "date": "2026-12-19",
    "kind": "headlines",
    "item": [
-    "Met Éireann",
-    "Met Éireann to host ECMWF workshop in January - Met Éireann - The Irish Meteorological Service",
-    "Dec 18, 2026"
+    "thestranger.com",
+    "Part-Time Booking / Talent Buyer needed for The Rabbit Box",
+    "Dec 15, 2026"
    ],
-   "outlet": "Met Éireann",
-   "section": "climate",
+   "outlet": "thestranger.com",
+   "section": "wealth",
    "people": []
   },
   {
    "date": "2026-12-19",
    "kind": "headlines",
    "item": [
-    "Carbon Brief",
-    "Sea level rise: At least one-third of land on tropical atolls to ‘become unsafe’ by 2100",
-    "Dec 7, 2026"
-   ],
-   "outlet": "Carbon Brief",
-   "section": "climate",
-   "people": []
-  },
-  {
-   "date": "2026-12-19",
-   "kind": "headlines",
-   "item": [
-    "Modern Ghana",
-    "Vice President JD Vance urges Republicans to address wealth inequality",
+    "The New York Times",
+    "How Nvidia’s Secretive, High-Pressure Influence Campaign Reshaped A.I. Rules",
     "Dec 17, 2026"
    ],
-   "outlet": "Modern Ghana",
-   "section": "wealth",
-   "people": [
-    "Jd Vance"
-   ]
-  },
-  {
-   "date": "2026-12-19",
-   "kind": "headlines",
-   "item": [
-    "Democracy Now!",
-    "The “Comfort Class,” Rising Wealth Inequality and Mamdani’s “Tax the Rich” Plan: Xochitl Gonzalez",
-    "Dec 15, 2026"
-   ],
-   "outlet": "Democracy Now!",
-   "section": "wealth",
+   "outlet": "The New York Times",
+   "section": "oligarchs",
    "people": []
   },
   {
    "date": "2026-12-19",
    "kind": "headlines",
    "item": [
-    "BroadwayWorld",
-    "Andrew Garfield, Luca Guadagnino Discuss Playing Sam Altman in ARTIFICIAL",
+    "Digg",
+    "CSProfKGD jokes ICLR 2027 papers are both accepted and rejected",
+    "Dec 17, 2026"
+   ],
+   "outlet": "Digg",
+   "section": "oligarchs",
+   "people": []
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "headlines",
+   "item": [
+    "FourWeekMBA",
+    "David Sacks’ Hugging Face Hack Claim, Checked: 2 of 6 Hold",
+    "Dec 12, 2026"
+   ],
+   "outlet": "FourWeekMBA",
+   "section": "oligarchs",
+   "people": [
+    "David Sacks"
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "headlines",
+   "item": [
+    "Vietnam.vn",
+    "Sergey Brin makes a comeback, while a host of talented individuals leave Google.",
+    "Dec 19, 2026"
+   ],
+   "outlet": "Vietnam.vn",
+   "section": "oligarchs",
+   "people": [
+    "Sergey Brin"
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "headlines",
+   "item": [
+    "WBAL-TV",
+    "Tree falls onto passing vehicles in Bel Air, killing 2, injuring infant",
     "Dec 16, 2026"
    ],
-   "outlet": "BroadwayWorld",
-   "section": "oligarchs",
-   "people": [
-    "Sam Altman"
-   ]
+   "outlet": "WBAL-TV",
+   "section": "trending",
+   "people": []
   },
   {
    "date": "2026-12-19",
    "kind": "headlines",
    "item": [
-    "Stacker",
-    "Richest Billionaires in Virginia",
+    "NFLTradeRumors.co",
+    "Buccaneers Making Two PS Moves",
+    "Dec 17, 2026"
+   ],
+   "outlet": "NFLTradeRumors.co",
+   "section": "trending",
+   "people": []
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "headlines",
+   "item": [
+    "NBC 5 Chicago",
+    "Neighbors frustated Chicago wouldn't let them take down tree that struck child",
     "Dec 15, 2026"
    ],
-   "outlet": "Stacker",
-   "section": "oligarchs",
+   "outlet": "NBC 5 Chicago",
+   "section": "trending",
    "people": []
   },
   {
    "date": "2026-12-19",
    "kind": "headlines",
    "item": [
-    "Pluang",
-    "Blackstone reported a $34.7 billion 13F portfol...",
-    "Dec 13, 2026"
-   ],
-   "outlet": "Pluang",
-   "section": "oligarchs",
-   "people": []
-  },
-  {
-   "date": "2026-12-19",
-   "kind": "headlines",
-   "item": [
-    "The Times of India",
-    "Mark Zuckerberg becomes world’s third-richest person, replaces Larry Page; here are two things 'troubling",
+    "The Irish News",
+    "Christmas market to close earlier than expected and New Year’s bash cancelled",
     "Dec 18, 2026"
    ],
-   "outlet": "The Times of India",
-   "section": "oligarchs",
-   "people": [
-    "Larry Page",
-    "Mark Zuckerberg"
-   ]
-  },
-  {
-   "date": "2026-12-19",
-   "kind": "headlines",
-   "item": [
-    "Bloomberg",
-    "Luckey’s Erebor Bank Strikes Taiwan Fund Deal to Counter China",
-    "Dec 16, 2026"
-   ],
-   "outlet": "Bloomberg",
-   "section": "trending",
-   "people": []
-  },
-  {
-   "date": "2026-12-19",
-   "kind": "headlines",
-   "item": [
-    "appeal-democrat.com",
-    "Paper Mache by David Read",
-    "Dec 19, 2026"
-   ],
-   "outlet": "appeal-democrat.com",
-   "section": "trending",
-   "people": []
-  },
-  {
-   "date": "2026-12-19",
-   "kind": "headlines",
-   "item": [
-    "Yahoo Sports",
-    "Buccaneers Surprisingly Waive Talented Rookie",
-    "Dec 15, 2026"
-   ],
-   "outlet": "Yahoo Sports",
-   "section": "trending",
-   "people": []
-  },
-  {
-   "date": "2026-12-19",
-   "kind": "headlines",
-   "item": [
-    "BBC",
-    "Japan approves major defence spending boost in response to 'strong sense of crisis'",
-    "Dec 19, 2026"
-   ],
-   "outlet": "BBC",
+   "outlet": "The Irish News",
    "section": "wildcard",
    "people": []
   },
@@ -882,11 +990,11 @@
    "date": "2026-12-19",
    "kind": "headlines",
    "item": [
-    "The Guardian",
-    "Trump administration reportedly moves to send Israel $7bn in offensive weapons",
-    "Dec 19, 2026"
+    "RTE.ie",
+    "Zelensky accuses US President of 'taking Russia's side'",
+    "Dec 17, 2026"
    ],
-   "outlet": "The Guardian",
+   "outlet": "RTE.ie",
    "section": "wildcard",
    "people": []
   },
@@ -894,11 +1002,11 @@
    "date": "2026-12-19",
    "kind": "headlines",
    "item": [
-    "The Telegraph",
-    "Netanyahu deploys his ‘Little Bear’ to bring down Eisenkot",
-    "Dec 19, 2026"
+    "Donegal Daily",
+    "Man charged with illegal netting on River Finn",
+    "Dec 18, 2026"
    ],
-   "outlet": "The Telegraph",
+   "outlet": "Donegal Daily",
    "section": "wildcard",
    "people": []
   },
@@ -906,11 +1014,11 @@
    "date": "2026-12-19",
    "kind": "headlines",
    "item": [
-    "The Guardian",
-    "‘The goal is to survive’: one man’s bid to climb Everest alone in the depths of winter",
-    "Dec 19, 2026"
+    "Donegal Daily",
+    "Otway named among UK and Ireland’s Top 100 nine-hole courses",
+    "Dec 17, 2026"
    ],
-   "outlet": "The Guardian",
+   "outlet": "Donegal Daily",
    "section": "wildcard",
    "people": []
   },
@@ -957,38 +1065,38 @@
    "date": "2026-12-19",
    "kind": "numbers",
    "item": [
-    "50%",
-    "Fortune",
-    "Dec 14, 2026",
-    "Russia expects to spend 50% more on prosthetics and other rehab equipment for Ukraine war veterans"
-   ],
-   "outlet": "Fortune",
-   "section": "finance",
-   "people": []
-  },
-  {
-   "date": "2026-12-19",
-   "kind": "numbers",
-   "item": [
-    "$3 million",
-    "Fortune",
-    "Dec 15, 2026",
-    "Warren Buffett’s secretary started when she was 17. He left her $3 million in his will, even more than his CFO"
-   ],
-   "outlet": "Fortune",
-   "section": "finance",
-   "people": []
-  },
-  {
-   "date": "2026-12-19",
-   "kind": "numbers",
-   "item": [
     "$20",
-    "House.gov",
-    "Dec 16, 2026",
-    "Chairmen Guthrie and Joyce Release Report Exposing Biden-Harris EPA’s Mismanagement of $20 Billion Greenhouse Gas Reduction Fund"
+    "New York Post",
+    "Dec 18, 2026",
+    "Optimum raised some cable bills by $20 before bankruptcy. Could customers face more hikes?"
    ],
-   "outlet": "House.gov",
+   "outlet": "New York Post",
+   "section": "finance",
+   "people": []
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "numbers",
+   "item": [
+    "$25",
+    "The New York Times",
+    "Dec 18, 2026",
+    "How Carl Icahn’s $25 Billion Fortune Practically Vanished"
+   ],
+   "outlet": "The New York Times",
+   "section": "finance",
+   "people": []
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "numbers",
+   "item": [
+    "$13M",
+    "Waste Dive",
+    "Dec 14, 2026",
+    "EPA announces more than $13M in grants for PFAS, critical minerals recycling"
+   ],
+   "outlet": "Waste Dive",
    "section": "climate",
    "people": []
   },
@@ -1009,6 +1117,19 @@
    "date": "2026-12-19",
    "kind": "numbers",
    "item": [
+    "20%",
+    "Korea JoongAng Daily",
+    "Dec 13, 2026",
+    "Rich get richer as top 20% claim 65.5% of wealth on rising real estate values"
+   ],
+   "outlet": "Korea JoongAng Daily",
+   "section": "wealth",
+   "people": []
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "numbers",
+   "item": [
     "40%",
     "TheStranger.com",
     "Dec 19, 2026",
@@ -1022,29 +1143,12 @@
    "date": "2026-12-19",
    "kind": "numbers",
    "item": [
-    "$19.7 trillion",
-    "Fortune",
-    "Dec 16, 2026",
-    "Billionaire wealth hit a record $19.7 trillion this year. Elon Musk, Jeff Bezos, and Michael Dell gained the most"
+    "$100",
+    "Bloomberg.com",
+    "Dec 17, 2026",
+    "The $100 Million Homes on Miami’s Sinking Waterfront"
    ],
-   "outlet": "Fortune",
-   "section": "wealth",
-   "people": [
-    "Elon Musk",
-    "Jeff Bezos",
-    "Michael Dell"
-   ]
-  },
-  {
-   "date": "2026-12-19",
-   "kind": "numbers",
-   "item": [
-    "$20",
-    "Forbes",
-    "Dec 16, 2026",
-    "Security Startup Cyera Is Now Worth $20 Billion, Making Its Founders Billionaires"
-   ],
-   "outlet": "Forbes",
+   "outlet": "Bloomberg.com",
    "section": "wealth",
    "people": []
   },
@@ -1052,15 +1156,16 @@
    "date": "2026-12-19",
    "kind": "numbers",
    "item": [
-    "$250,000",
-    "Luxurylaunches",
+    "$232.7 billion",
+    "Fortune",
     "Dec 17, 2026",
-    "The $250,000 habit runs in the family: Jeff Bezos' parents bet it on Amazon in 1995, he bet it on Google in 1998, and that stake would alone make him richer than Melinda French Gates'"
+    "Mark Zuckerberg passes Larry Page to become the world's third-richest person, worth $232.7 billion"
    ],
-   "outlet": "Luxurylaunches",
+   "outlet": "Fortune",
    "section": "oligarchs",
    "people": [
-    "Jeff Bezos"
+    "Larry Page",
+    "Mark Zuckerberg"
    ]
   }
  ],
@@ -1073,43 +1178,76 @@
   "Tim Cook": "2026-12-19"
  },
  "failed": [
-  "Truth Social (HTTPError: HTTP Error 403: Forbidden)",
-  "r/transgender (HTTPError: HTTP Error 404: Not Found)",
-  "r/Economics (HTTPError: HTTP Error 429: Too Many Requests)",
-  "r/climate (HTTPError: HTTP Error 429: Too Many Requests)",
-  "r/technology (HTTPError: HTTP Error 429: Too Many Requests)",
+  "gnews:site:fortune.com finance (HTTPError: HTTP Error 429: Too Many Requests)",
   "news-tab:gdelt:china (HTTPError: HTTP Error 429: Too Many Requests)",
   "news-tab:gdelt:germany (HTTPError: HTTP Error 429: Too Many Requests)",
   "news-tab:gdelt:france (HTTPError: HTTP Error 429: Too Many Requests)",
-  "gdelt:sourcecountry:philippines (HTTPError: HTTP Error 429: Too Many Requests)"
+  "gdelt:theme:MEDIA_SOCIAL (HTTPError: HTTP Error 429: Too Many Requests)"
  ],
  "last_run": "2026-12-19",
  "speakers": {
-  "Tucker Carlson": 12.880000000000003,
-  "Tim Pool": 2.4400000000000004,
-  "Mark Levin": 2.4400000000000004,
-  "Greg Bovino": 2.4400000000000004,
-  "Joe Kent": 1.6400000000000001,
-  "President Williams": 2.4400000000000004,
-  "Dave Ramsey": 4.880000000000001,
-  "Lindsey Vonn": 0.6400000000000001,
-  "Andrew Garfield": 2.4400000000000004,
-  "Sam Altman": 4.880000000000001,
-  "Donald Trump": 2.4400000000000004,
-  "David Sacks": 9.120000000000001,
-  "Elon Musk": 2.4400000000000004,
-  "Nick Fuentes": 0.8,
-  "Joe Rogan": 1.6,
-  "Mike Tyson": 1,
-  "Thomas Massie": 1,
-  "Chris Jansing": 1,
-  "White House": 1,
-  "What China": 1
+  "Tucker Carlson": 13.304000000000002,
+  "Tim Pool": 2.9520000000000004,
+  "Mark Levin": 2.9520000000000004,
+  "Greg Bovino": 2.9520000000000004,
+  "Joe Kent": 1.3120000000000003,
+  "President Williams": 2.9520000000000004,
+  "Dave Ramsey": 3.904000000000001,
+  "Lindsey Vonn": 0.5120000000000001,
+  "Andrew Garfield": 2.9520000000000004,
+  "Sam Altman": 5.904000000000001,
+  "Donald Trump": 3.9520000000000004,
+  "David Sacks": 11.296000000000001,
+  "Elon Musk": 2.9520000000000004,
+  "Nick Fuentes": 0.6400000000000001,
+  "Joe Rogan": 1.2800000000000002,
+  "Mike Tyson": 1.8,
+  "Thomas Massie": 1.8,
+  "Chris Jansing": 0.8,
+  "White House": 1.8,
+  "What China": 1.8,
+  "Why Trump": 1
  },
  "watched_auto": {
   "Dave Ramsey": "2026-12-19"
  },
  "seen_tok": [
+  [
+   "2026-12-19",
+   "quotes",
+   [
+    "117%",
+    "president",
+    "trump",
+    "trust"
+   ]
+  ],
+  [
+   "2026-12-19",
+   "quotes",
+   [
+    "censorship",
+    "law",
+    "signing"
+   ]
+  ],
+  [
+   "2026-12-19",
+   "quotes",
+   [
+    "house",
+    "mouse"
+   ]
+  ],
+  [
+   "2026-12-19",
+   "quotes",
+   [
+    "cabinet",
+    "fox",
+    "war"
+   ]
+  ],
   [
    "2026-12-19",
    "quotes",
@@ -1141,44 +1279,22 @@
    "2026-12-19",
    "quotes",
    [
-    "working"
-   ]
-  ],
-  [
-   "2026-12-19",
-   "quotes",
-   [
-    "burn",
-    "family"
-   ]
-  ],
-  [
-   "2026-12-19",
-   "quotes",
-   [
-    "117%",
+    "consider",
+    "offices",
     "president",
-    "trump",
-    "trust"
+    "run",
+    "running",
+    "those",
+    "well",
+    "wouldn"
    ]
   ],
   [
    "2026-12-19",
    "quotes",
    [
-    "crazy",
-    "hoax",
-    "president",
-    "right",
-    "trump"
-   ]
-  ],
-  [
-   "2026-12-19",
-   "quotes",
-   [
-    "chud",
-    "fatigue"
+    "female",
+    "nipples"
    ]
   ],
   [
@@ -1196,65 +1312,48 @@
    "2026-12-19",
    "quotes",
    [
-    "gay",
-    "kind",
-    "lgbtq",
-    "make",
-    "teaching",
-    "won"
+    "liability",
+    "strict"
    ]
   ],
   [
    "2026-12-19",
    "quotes",
    [
-    "ambush"
+    "inflationary",
+    "mindset"
    ]
   ],
   [
    "2026-12-19",
    "quotes",
    [
-    "000",
-    "jobs",
-    "rather",
-    "sacrifice"
+    "concern",
+    "great"
    ]
   ],
   [
    "2026-12-19",
    "quotes",
    [
-    "christmas",
-    "every",
-    "like",
-    "month"
+    "plan",
+    "year"
    ]
   ],
   [
    "2026-12-19",
    "quotes",
    [
-    "desperate",
-    "need",
-    "protection"
+    "national",
+    "security"
    ]
   ],
   [
    "2026-12-19",
    "quotes",
    [
-    "grave",
-    "immediate",
-    "threat"
-   ]
-  ],
-  [
-   "2026-12-19",
-   "quotes",
-   [
-    "strong",
-    "super"
+    "mafia",
+    "petroleum"
    ]
   ],
   [
@@ -1268,19 +1367,16 @@
    "2026-12-19",
    "quotes",
    [
-    "angry",
-    "dario",
-    "very"
+    "friends",
+    "google"
    ]
   ],
   [
    "2026-12-19",
    "quotes",
    [
-    "achieved",
-    "capture",
-    "regulatory",
-    "washington"
+    "everyone",
+    "win"
    ]
   ],
   [
@@ -1299,8 +1395,16 @@
    "2026-12-19",
    "quotes",
    [
-    "endangered",
-    "species",
+    "best"
+   ]
+  ],
+  [
+   "2026-12-19",
+   "quotes",
+   [
+    "achieved",
+    "capture",
+    "regulatory",
     "washington"
    ]
   ],
@@ -1317,218 +1421,11 @@
    "2026-12-19",
    "quotes",
    [
-    "ambush"
-   ]
-  ],
-  [
-   "2026-12-19",
-   "headlines",
-   [
-    "business",
-    "correspondent",
-    "dogs",
-    "each",
-    "everybody",
-    "fox",
-    "howard",
+    "ballroom",
+    "going",
+    "hundreds",
     "last",
-    "lutnick",
-    "other",
-    "reminds",
-    "reservoir",
-    "scene",
-    "shoots",
-    "testimony",
-    "where"
-   ]
-  ],
-  [
-   "2026-12-19",
-   "headlines",
-   [
-    "apple",
-    "islamophobia",
-    "mosque",
-    "newsmax",
-    "partner",
-    "rampant",
-    "responded",
-    "shooting",
-    "siri"
-   ]
-  ],
-  [
-   "2026-12-19",
-   "headlines",
-   [
-    "angelo",
-    "big",
-    "carusone",
-    "deadline",
-    "describes",
-    "house",
-    "media",
-    "primed",
-    "reset",
-    "right",
-    "white",
-    "wing"
-   ]
-  ],
-  [
-   "2026-12-19",
-   "headlines",
-   [
-    "anti",
-    "approve",
-    "bill",
-    "ghanaian",
-    "lawmakers",
-    "lgbtq",
-    "once"
-   ]
-  ],
-  [
-   "2026-12-19",
-   "headlines",
-   [
-    "200",
-    "2025",
-    "2027",
-    "anti",
-    "bill",
-    "bills",
-    "filed",
-    "legislative",
-    "lgbtq",
-    "pre",
-    "session",
-    "texas",
-    "trans"
-   ]
-  ],
-  [
-   "2026-12-19",
-   "headlines",
-   [
-    "anthropic",
-    "cap",
-    "high",
-    "market",
-    "record",
-    "soars",
-    "stock",
-    "tops",
-    "trillion"
-   ]
-  ],
-  [
-   "2026-12-19",
-   "headlines",
-   [
-    "anthropic",
-    "employees",
-    "former",
-    "openai",
-    "prioritized",
-    "safety",
-    "say",
-    "winning"
-   ]
-  ],
-  [
-   "2026-12-19",
-   "headlines",
-   [
-    "$20",
-    "billionaire",
-    "buffett",
-    "copying",
-    "emergency",
-    "estate",
-    "million",
-    "move",
-    "planning",
-    "trust",
-    "warren",
-    "worth"
-   ]
-  ],
-  [
-   "2026-12-19",
-   "headlines",
-   [
-    "america",
-    "determined",
-    "easy",
-    "heat",
-    "let",
-    "off",
-    "waves"
-   ]
-  ],
-  [
-   "2026-12-19",
-   "headlines",
-   [
-    "ecmwf",
-    "host",
-    "ireann",
-    "irish",
-    "january",
-    "met",
-    "meteorological",
-    "service",
-    "workshop"
-   ]
-  ],
-  [
-   "2026-12-19",
-   "headlines",
-   [
-    "2100",
-    "atolls",
-    "become",
-    "land",
-    "least",
-    "level",
-    "one",
-    "rise",
-    "sea",
-    "third",
-    "tropical",
-    "unsafe"
-   ]
-  ],
-  [
-   "2026-12-19",
-   "headlines",
-   [
-    "address",
-    "inequality",
-    "president",
-    "republicans",
-    "urges",
-    "vance",
-    "vice",
-    "wealth"
-   ]
-  ],
-  [
-   "2026-12-19",
-   "headlines",
-   [
-    "class",
-    "comfort",
-    "gonzalez",
-    "inequality",
-    "mamdani",
-    "plan",
-    "rich",
-    "rising",
-    "tax",
-    "wealth",
-    "xochitl"
+    "years"
    ]
   ],
   [
@@ -1536,80 +1433,263 @@
    "headlines",
    [
     "altman",
-    "andrew",
-    "artificial",
-    "discuss",
-    "garfield",
-    "guadagnino",
-    "luca",
-    "playing",
-    "sam"
-   ]
-  ],
-  [
-   "2026-12-19",
-   "headlines",
-   [
-    "billionaires",
-    "richest",
-    "virginia"
-   ]
-  ],
-  [
-   "2026-12-19",
-   "headlines",
-   [
-    "$34",
-    "13f",
+    "among",
     "billion",
-    "blackstone",
-    "portfol",
-    "reported"
+    "imagined",
+    "math",
+    "off",
+    "people",
+    "quintillion",
+    "sam",
+    "splitting",
+    "tokens"
    ]
   ],
   [
    "2026-12-19",
    "headlines",
    [
-    "becomes",
-    "here",
-    "larry",
-    "mark",
-    "page",
-    "person",
-    "replaces",
-    "richest",
-    "things",
-    "third",
-    "troubling",
-    "two",
-    "world",
-    "zuckerberg"
+    "bannon",
+    "epstein",
+    "image",
+    "jeffrey",
+    "released",
+    "steve"
    ]
   ],
   [
    "2026-12-19",
    "headlines",
    [
-    "bank",
-    "china",
-    "counter",
-    "deal",
-    "erebor",
-    "fund",
-    "luckey",
-    "strikes",
-    "taiwan"
+    "against",
+    "cunningham",
+    "does",
+    "even",
+    "fever",
+    "nba",
+    "score",
+    "screwed",
+    "sophie",
+    "team",
+    "think"
    ]
   ],
   [
    "2026-12-19",
    "headlines",
    [
+    "ban",
+    "bill",
+    "defense",
+    "democrats",
+    "let",
+    "sports",
+    "stay",
+    "trans"
+   ]
+  ],
+  [
+   "2026-12-19",
+   "headlines",
+   [
+    "attempt",
+    "blocks",
+    "care",
+    "circuit",
+    "defund",
+    "hospitals",
+    "ninth",
+    "trans",
+    "trump",
+    "youth"
+   ]
+  ],
+  [
+   "2026-12-19",
+   "headlines",
+   [
+    "agencies",
+    "announce",
+    "appraisal",
+    "dollar",
+    "exemption",
+    "higher",
+    "loan",
+    "loans",
+    "mortgage",
+    "priced",
+    "requirements",
+    "smaller",
+    "thresholds"
+   ]
+  ],
+  [
+   "2026-12-19",
+   "headlines",
+   [
+    "conviction",
+    "elizabeth",
+    "fight",
+    "fraud",
+    "get",
+    "holmes",
+    "know",
+    "thrown"
+   ]
+  ],
+  [
+   "2026-12-19",
+   "headlines",
+   [
+    "all",
+    "christmas",
+    "dumpling",
+    "kids",
+    "shaped",
+    "squishy",
+    "want"
+   ]
+  ],
+  [
+   "2026-12-19",
+   "headlines",
+   [
+    "air",
+    "allow",
+    "attention",
+    "epa",
+    "gas",
+    "oil",
+    "pay",
+    "pennsylvania",
+    "plan",
+    "pollution",
+    "wells"
+   ]
+  ],
+  [
+   "2026-12-19",
+   "headlines",
+   [
+    "biosolids",
+    "epa",
+    "guidance",
+    "happening",
+    "pfas"
+   ]
+  ],
+  [
+   "2026-12-19",
+   "headlines",
+   [
+    "alexandria",
+    "congresswoman",
+    "epa",
+    "investigation",
+    "letter",
+    "outgoing",
+    "request",
+    "responds",
+    "spartz",
+    "victoria",
+    "water"
+   ]
+  ],
+  [
+   "2026-12-19",
+   "headlines",
+   [
+    "drinks",
+    "haters",
+    "holiday"
+   ]
+  ],
+  [
+   "2026-12-19",
+   "headlines",
+   [
+    "booking",
+    "box",
+    "buyer",
+    "needed",
+    "part",
+    "rabbit",
+    "talent",
+    "time"
+   ]
+  ],
+  [
+   "2026-12-19",
+   "headlines",
+   [
+    "campaign",
+    "high",
+    "influence",
+    "nvidia",
+    "pressure",
+    "reshaped",
+    "rules",
+    "secretive"
+   ]
+  ],
+  [
+   "2026-12-19",
+   "headlines",
+   [
+    "2027",
+    "accepted",
+    "both",
+    "csprofkgd",
+    "iclr",
+    "jokes",
+    "papers",
+    "rejected"
+   ]
+  ],
+  [
+   "2026-12-19",
+   "headlines",
+   [
+    "checked",
+    "claim",
     "david",
-    "mache",
-    "paper",
-    "read"
+    "face",
+    "hack",
+    "hold",
+    "hugging",
+    "sacks"
+   ]
+  ],
+  [
+   "2026-12-19",
+   "headlines",
+   [
+    "brin",
+    "comeback",
+    "google",
+    "host",
+    "individuals",
+    "leave",
+    "makes",
+    "sergey",
+    "talented",
+    "while"
+   ]
+  ],
+  [
+   "2026-12-19",
+   "headlines",
+   [
+    "air",
+    "bel",
+    "falls",
+    "infant",
+    "injuring",
+    "killing",
+    "onto",
+    "passing",
+    "tree",
+    "vehicles"
    ]
   ],
   [
@@ -1617,70 +1697,78 @@
    "headlines",
    [
     "buccaneers",
-    "rookie",
-    "surprisingly",
-    "talented",
-    "waive"
-   ]
-  ],
-  [
-   "2026-12-19",
-   "headlines",
-   [
-    "approves",
-    "boost",
-    "crisis",
-    "defence",
-    "japan",
-    "major",
-    "response",
-    "sense",
-    "spending",
-    "strong"
-   ]
-  ],
-  [
-   "2026-12-19",
-   "headlines",
-   [
-    "$7bn",
-    "administration",
-    "israel",
+    "making",
     "moves",
-    "offensive",
-    "reportedly",
-    "send",
-    "trump",
-    "weapons"
+    "two"
    ]
   ],
   [
    "2026-12-19",
    "headlines",
    [
-    "bear",
-    "bring",
-    "deploys",
+    "chicago",
+    "child",
     "down",
-    "eisenkot",
-    "little",
-    "netanyahu"
+    "frustated",
+    "let",
+    "neighbors",
+    "struck",
+    "take",
+    "tree",
+    "wouldn"
    ]
   ],
   [
    "2026-12-19",
    "headlines",
    [
-    "alone",
-    "bid",
-    "climb",
-    "depths",
-    "everest",
-    "goal",
+    "bash",
+    "cancelled",
+    "christmas",
+    "close",
+    "earlier",
+    "expected",
+    "market",
+    "year"
+   ]
+  ],
+  [
+   "2026-12-19",
+   "headlines",
+   [
+    "accuses",
+    "president",
+    "russia",
+    "side",
+    "taking",
+    "zelensky"
+   ]
+  ],
+  [
+   "2026-12-19",
+   "headlines",
+   [
+    "charged",
+    "finn",
+    "illegal",
     "man",
-    "one",
-    "survive",
-    "winter"
+    "netting",
+    "river"
+   ]
+  ],
+  [
+   "2026-12-19",
+   "headlines",
+   [
+    "100",
+    "among",
+    "courses",
+    "hole",
+    "ireland",
+    "named",
+    "nine",
+    "otway",
+    "top"
    ]
   ],
   [
@@ -1738,53 +1826,43 @@
    "2026-12-19",
    "numbers",
    [
-    "50%",
-    "equipment",
-    "expects",
-    "other",
-    "prosthetics",
-    "rehab",
-    "russia",
-    "spend",
-    "ukraine",
-    "veterans",
-    "war"
-   ]
-  ],
-  [
-   "2026-12-19",
-   "numbers",
-   [
-    "buffett",
-    "cfo",
-    "even",
-    "left",
-    "million",
-    "secretary",
-    "started",
-    "warren"
-   ]
-  ],
-  [
-   "2026-12-19",
-   "numbers",
-   [
     "$20",
-    "biden",
+    "bankruptcy",
+    "bills",
+    "cable",
+    "customers",
+    "face",
+    "hikes",
+    "optimum",
+    "raised",
+    "some"
+   ]
+  ],
+  [
+   "2026-12-19",
+   "numbers",
+   [
+    "$25",
     "billion",
-    "chairmen",
+    "carl",
+    "fortune",
+    "icahn",
+    "practically",
+    "vanished"
+   ]
+  ],
+  [
+   "2026-12-19",
+   "numbers",
+   [
+    "$13m",
+    "announces",
+    "critical",
     "epa",
-    "exposing",
-    "fund",
-    "gas",
-    "greenhouse",
-    "guthrie",
-    "harris",
-    "joyce",
-    "mismanagement",
-    "reduction",
-    "release",
-    "report"
+    "grants",
+    "minerals",
+    "pfas",
+    "recycling"
    ]
   ],
   [
@@ -1805,6 +1883,23 @@
    "2026-12-19",
    "numbers",
    [
+    "20%",
+    "claim",
+    "estate",
+    "get",
+    "real",
+    "rich",
+    "richer",
+    "rising",
+    "top",
+    "values",
+    "wealth"
+   ]
+  ],
+  [
+   "2026-12-19",
+   "numbers",
+   [
     "40%",
     "american",
     "eat",
@@ -1818,63 +1913,31 @@
    "2026-12-19",
    "numbers",
    [
-    "$19",
-    "bezos",
-    "billionaire",
-    "dell",
-    "elon",
-    "gained",
-    "hit",
-    "jeff",
-    "michael",
-    "musk",
-    "record",
-    "trillion",
-    "wealth",
-    "year"
+    "$100",
+    "homes",
+    "miami",
+    "million",
+    "sinking",
+    "waterfront"
    ]
   ],
   [
    "2026-12-19",
    "numbers",
    [
-    "$20",
+    "$232",
+    "become",
     "billion",
-    "billionaires",
-    "cyera",
-    "founders",
-    "making",
-    "now",
-    "security",
-    "startup",
-    "worth"
-   ]
-  ],
-  [
-   "2026-12-19",
-   "numbers",
-   [
-    "$250",
-    "000",
-    "1995",
-    "1998",
-    "alone",
-    "amazon",
-    "bet",
-    "bezos",
-    "family",
-    "french",
-    "gates",
-    "google",
-    "habit",
-    "him",
-    "jeff",
-    "make",
-    "melinda",
-    "parents",
-    "richer",
-    "runs",
-    "stake"
+    "larry",
+    "mark",
+    "page",
+    "passes",
+    "person",
+    "richest",
+    "third",
+    "world",
+    "worth",
+    "zuckerberg"
    ]
   ]
  ],
@@ -1890,7 +1953,7 @@
   "gnews:site:mediamatters.org transgender": 0,
   "https://www.erininthemorning.com/feed": 0,
   "gnews:anti-trans bills": 0,
-  "gnews:site:fortune.com finance": 0,
+  "gnews:site:fortune.com finance": 1,
   "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en": 0,
   "reddit:Economics": 2,
   "https://www.federalreserve.gov/feeds/press_all.xml": 0,
@@ -1917,7 +1980,11 @@
   "gnews:Capehart": 0,
   "gnews:Cook": 0,
   "gnews:Tree": 0,
-  "gnews:Taiwan": 0
+  "gnews:Taiwan": 0,
+  "gnews:Candace Owens": 0,
+  "gnews:Trump \"Truth Social\" post": 0,
+  "https://www.thebulwark.com/feed": 0,
+  "gnews:\"Ken Griffin\"": 0
  },
  "needs_attention": [],
  "boost": {
@@ -1946,1481 +2013,1479 @@
     "until": "2026-12-26",
     "since": "2026-12-19"
    }
+  ],
+  "anti_trans": [
+   {
+    "q": "transgender rights",
+    "until": "2027-01-02",
+    "since": "2026-12-19"
+   }
   ]
  },
  "outlet_penalty": {},
  "person_penalty": {},
  "vocab": {
-  "trending": {
-   "taiwan": 40,
-   "cook": 39,
-   "tree": 38,
-   "trump": 27,
-   "china": 19,
-   "capehart": 15,
-   "off": 14,
-   "buccaneers": 13,
-   "titans": 13,
-   "house": 13,
-   "white": 12,
-   "lisa": 12,
-   "waivers": 11,
-   "girl": 10,
-   "christmas": 10,
-   "demonte": 9,
-   "county": 8,
-   "year": 8,
-   "chicago": 8,
-   "draft": 7,
-   "old": 7,
-   "fed": 7,
-   "falls": 7,
-   "chips": 7,
-   "claim": 6,
-   "pick": 6,
-   "against": 6,
-   "hearing": 6,
-   "governor": 6,
-   "forest": 6,
-   "injured": 6,
-   "city": 6,
-   "say": 6,
-   "dinner": 6,
-   "news": 5,
-   "bucs": 5,
-   "nfl": 5,
-   "active": 5,
-   "former": 5,
-   "case": 5,
-   "down": 5,
-   "falling": 5,
-   "killed": 5,
-   "economic": 5,
-   "claimed": 4,
-   "rookie": 4,
-   "move": 4,
-   "week": 4,
-   "last": 4,
-   "signs": 4,
-   "criminal": 4,
-   "investigation": 4,
-   "there": 4,
-   "police": 4,
-   "onto": 4,
-   "hurt": 4,
-   "seriously": 4,
-   "agreement": 4,
-   "japan": 4,
-   "inaccurately": 4,
-   "quoted": 4,
-   "day": 3,
-   "tennessee": 3,
-   "roberts": 3,
-   "roster": 3,
-   "clemson": 3,
-   "add": 3,
-   "chris": 3,
-   "chip": 3,
-   "now": 3,
-   "ahead": 3,
-   "moves": 3,
-   "round": 3,
-   "ways": 3,
-   "two": 3,
-   "charges": 3,
-   "car": 3,
-   "lure": 3,
-   "officer": 3,
-   "obituary": 3,
-   "holds": 3,
-   "much": 3,
-   "abc": 3,
-   "james": 3,
-   "officials": 3,
-   "trying": 3,
-   "across": 3,
-   "mayor": 3,
-   "adults": 3,
-   "glen": 3,
-   "north": 3,
-   "trees": 3,
-   "beijing": 3,
-   "made": 3,
-   "remarks": 3,
-   "awarded": 2,
-   "monte": 2,
-   "dec": 2,
-   "people": 2,
-   "scatchard": 2,
-   "defensive": 2,
-   "waive": 2,
-   "surprisingly": 2,
-   "back": 2,
-   "promote": 2,
-   "football": 2,
-   "open": 2,
-   "practice": 2,
-   "three": 2,
-   "team": 2,
-   "going": 2,
-   "gop": 2,
-   "hundreds": 2,
-   "years": 2,
-   "climate": 2,
-   "nvidia": 2,
-   "5th": 2,
-   "highlights": 2,
-   "local": 2,
-   "jansing": 2,
-   "safety": 2,
-   "without": 2,
-   "foot": 2,
-   "part": 2,
-   "squad": 2,
-   "federal": 2,
-   "reserve": 2,
-   "minute": 2,
-   "accused": 2,
-   "preserves": 2,
-   "bryan": 2,
-   "int": 2,
-   "snags": 2,
-   "bank": 2,
-   "calls": 2,
-   "panel": 2,
-   "wants": 2,
-   "fire": 2,
-   "under": 2,
-   "created": 2,
-   "jim": 2,
-   "circuit": 2,
-   "clerk": 2,
-   "court": 2,
-   "management": 2,
-   "system": 2,
-   "top": 2,
-   "free": 2,
-   "world": 2,
-   "directive": 2,
-   "raman": 2,
-   "rooted": 2,
-   "critically": 2,
-   "beyond": 2,
-   "garden": 2,
-   "infant": 2,
-   "killing": 2,
-   "maryland": 2,
-   "survives": 2,
-   "air": 2,
-   "bel": 2,
-   "vehicles": 2,
-   "child": 2,
-   "avenue": 2,
-   "reported": 2,
-   "wildwood": 2,
-   "high": 2,
-   "hit": 2,
-   "service": 2,
-   "worker": 2,
-   "struck": 2,
-   "let": 2,
-   "neighbors": 2,
-   "dangerous": 2,
-   "residents": 2,
-   "warned": 2,
-   "side": 2,
-   "shows": 2,
-   "fallen": 2,
-   "road": 2,
-   "strikes": 2,
-   "baby": 2,
-   "airport": 2,
-   "meeting": 2,
-   "taipei": 2,
-   "g20": 2,
-   "framework": 2,
-   "account": 2,
-   "department": 2,
-   "state": 2,
-   "foxconn": 2,
-   "american": 2,
-   "december": 2,
-   "enterprise": 2,
-   "institute": 2,
-   "update": 2,
-   "deal": 2,
-   "brooks": 1,
-   "consequences": 1,
-   "epstein": 1
-  },
-  "anti_trans": {
-   "trans": 33.3,
-   "ban": 21.9,
-   "bill": 19.0,
-   "ohio": 18.1,
-   "lgbtq": 17.1,
-   "anti": 17.1,
-   "drag": 13.3,
-   "signs": 10.5,
-   "sports": 9.5,
-   "trump": 9.5,
-   "law": 9.5,
-   "dewine": 8.6,
-   "one": 7.6,
-   "care": 7.6,
-   "bans": 5.7,
-   "judge": 5.7,
-   "blocks": 5.7,
-   "sex": 5.7,
-   "washington": 5.7,
-   "parents": 5.7,
-   "rights": 5.7,
-   "republicans": 5.7,
-   "time": 3.8,
-   "felony": 3.8,
-   "gov": 3.8,
-   "mike": 3.8,
-   "pride": 3.8,
-   "scotus": 3.8,
-   "bathroom": 3.8,
-   "montana": 3.8,
-   "unconstitutional": 3.8,
-   "affirming": 3.8,
-   "gender": 3.8,
-   "government": 3.8,
-   "colorado": 3.8,
-   "filed": 3.8,
-   "sign": 3.8,
-   "tennessee": 3.8,
-   "kids": 3.8,
-   "governor": 3.8,
-   "biological": 3.8,
-   "exams": 3.8,
-   "world": 3.8,
-   "won": 3.8,
-   "book": 3.8,
-   "restrictions": 3.8,
-   "children": 3.8,
-   "reject": 3.8,
-   "transgender": 3.8,
-   "public": 3.8,
-   "democrats": 3.8,
-   "performers": 3.8,
-   "signed": 3.8,
-   "people": 2.9,
-   "does": 2.9,
-   "bills": 2.9,
-   "limits": 2,
-   "attack": 1.9,
-   "final": 1.9,
-   "floor": 1.9,
-   "last": 1.9,
-   "mace": 1.9,
-   "mcbride": 1.9,
-   "nancy": 1.9,
-   "sarah": 1.9,
-   "speech": 1.9,
-   "uses": 1.9,
-   "target": 1.9,
-   "alito": 1.9,
-   "blue": 1.9,
-   "force": 1.9,
-   "rants": 1.9,
-   "refuses": 1.9,
-   "sexual": 1.9,
-   "states": 1.9,
-   "urges": 1.9,
-   "down": 1.9,
-   "permanently": 1.9,
-   "strikes": 1.9,
-   "bar": 1.9,
-   "executive": 1.9,
-   "order": 1.9,
-   "support": 1.9,
-   "those": 1.9,
-   "visas": 1.9,
-   "allows": 1.9,
-   "books": 1.9,
-   "classroom": 1.9,
-   "commandments": 1.9,
-   "every": 1.9,
-   "ten": 1.9,
-   "check": 1.9,
-   "fact": 1.9,
-   "men": 1.9,
-   "quit": 1.9,
-   "show": 1.9,
-   "study": 1.9,
-   "testosterone": 1.9,
-   "attempt": 1.9,
-   "circuit": 1.9,
-   "defund": 1.9,
-   "hospitals": 1.9,
-   "ninth": 1.9,
-   "youth": 1.9,
-   "conservative": 1.9,
-   "determination": 1.9,
-   "end": 1.9,
-   "far": 1.9,
-   "legal": 1.9,
-   "resurgence": 1.9,
-   "right": 1.9,
-   "self": 1.9,
-   "spain": 1.9,
-   "lawsuit": 1.9,
-   "overturn": 1.9,
-   "referendum": 1.9,
-   "equal": 1.9,
-   "even": 1.9,
-   "latest": 1.9,
-   "outlaw": 1.9,
-   "property": 1.9,
-   "british": 1.9,
-   "bullying": 1.9,
-   "columbia": 1.9,
-   "program": 1.9,
-   "mistake": 1.9,
-   "unchallenged": 1.9,
-   "desk": 1.9,
-   "sends": 1.9,
-   "appears": 1.9,
-   "cave": 1.9,
-   "journal": 1.9,
-   "medical": 1.9,
-   "opinion": 1.9,
-   "piece": 1.9,
-   "prestigious": 1.9,
-   "publishes": 1.9,
-   "activists": 1.9,
-   "baystate": 1.9,
-   "major": 1.9,
-   "massachusetts": 1.9,
-   "resume": 1.9,
-   "victory": 1.9,
-   "challenge": 1.9,
-   "court": 1.9,
-   "day": 1.9,
-   "effect": 1.9,
-   "hear": 1.9,
-   "takes": 1.9,
-   "until": 1.9,
-   "verification": 1.9,
-   "17th": 1.9,
-   "claims": 1.9,
-   "finished": 1.9,
-   "girl": 1.9,
-   "group": 1.9,
-   "race": 1.9,
-   "runner": 1.9,
-   "stole": 1.9,
-   "chaos": 1.9,
-   "complete": 1.9,
-   "doctors": 1.9,
-   "find": 1.9,
-   "struggle": 1.9,
-   "attacks": 1.9,
-   "legislatures": 1.9,
-   "mapping": 1.9,
-   "state": 1.9,
-   "act": 1.9,
-   "fail": 1.9,
-   "families": 1.9,
-   "first": 1.9,
-   "library": 1.9,
-   "passes": 1.9,
-   "year": 1.9,
-   "legislative": 1.9,
-   "pre": 1.9,
-   "session": 1.9,
-   "texas": 1.9,
-   "fall": 1.9,
-   "protect": 1.9,
-   "short": 1.9,
-   "vote": 1.9,
-   "congress": 1.9,
-   "sponsor": 1.9,
-   "tell": 1.9,
-   "language": 1.9,
-   "protecting": 1.9,
-   "slip": 1.9,
-   "unrelated": 1.9,
-   "defense": 1.9,
-   "let": 1.9,
-   "stay": 1.9,
-   "discrimination": 1.9,
-   "gets": 1.9,
-   "hearing": 1.9,
-   "house": 1.9,
-   "required": 1.9,
-   "america": 1.9,
-   "rules": 1.9
-  },
   "oligarchs": {
-   "musk": 95.0,
-   "elon": 83.6,
-   "altman": 76.0,
-   "sam": 72.2,
-   "brin": 58.900000000000006,
-   "google": 53.2,
-   "richest": 51.3,
-   "sacks": 41.8,
-   "david": 39.900000000000006,
-   "sergey": 38.0,
-   "larry": 38.0,
-   "page": 37.0,
-   "billionaires": 36.1,
-   "trump": 36.1,
-   "world": 33.2,
-   "zuckerberg": 33.2,
-   "openai": 28.5,
-   "jeff": 24.700000000000003,
-   "worth": 24.700000000000003,
-   "mark": 24.700000000000003,
-   "billion": 24.700000000000003,
-   "anthropic": 22.8,
-   "spacex": 22.8,
-   "bezos": 19.0,
-   "shares": 19.0,
-   "washington": 17.1,
-   "tech": 17.1,
-   "billionaire": 16.2,
-   "third": 16.1,
-   "ceo": 15.2,
-   "founder": 15.2,
-   "dinner": 15.2,
-   "g20": 15.2,
-   "open": 15.2,
-   "huang": 15.2,
-   "person": 14.2,
-   "models": 13.3,
-   "andrew": 13.3,
-   "garfield": 13.3,
-   "stock": 13.3,
-   "tesla": 13.3,
-   "federal": 11.4,
-   "here": 11.4,
-   "lago": 11.4,
-   "mar": 11.4,
-   "jensen": 11.4,
-   "people": 11.4,
-   "nvidia": 11.4,
-   "warns": 11.4,
-   "overtakes": 10.4,
-   "rules": 9.5,
-   "dario": 9.5,
-   "trillion": 9.5,
-   "chips": 9.5,
-   "report": 9.5,
-   "net": 9.5,
-   "blackstone": 9.5,
-   "chamath": 9.5,
-   "become": 8.5,
-   "iphone": 7.6,
-   "like": 7.6,
-   "next": 7.6,
-   "news": 7.6,
-   "artificial": 7.6,
-   "stephen": 7.6,
-   "amodei": 7.6,
-   "two": 7.6,
-   "former": 7.6,
-   "faces": 7.6,
-   "control": 7.6,
-   "get": 7.6,
-   "power": 7.6,
-   "sundar": 7.6,
-   "dean": 7.6,
-   "top": 7.6,
-   "million": 7.6,
-   "stanford": 7.6,
-   "wrote": 7.6,
-   "one": 7.6,
-   "longer": 7.6,
-   "trillionaire": 7.6,
-   "$34": 7.6,
-   "accuses": 7.6,
-   "hypocrisy": 7.6,
-   "high": 7.6,
-   "house": 7.6,
-   "white": 7.6,
-   "china": 7.6,
-   "czar": 7.6,
-   "palihapitiya": 7.6,
-   "buffett": 7.6,
-   "accounts": 7.6,
-   "safety": 5.7,
-   "students": 5.7,
-   "everyone": 5.7,
-   "idea": 5.7,
-   "instead": 5.7,
-   "say": 5.7,
-   "warren": 5.7,
-   "attend": 5.7,
-   "other": 5.7,
-   "role": 5.7,
-   "cheque": 5.7,
-   "inside": 5.7,
-   "make": 5.7,
-   "day": 5.7,
-   "quote": 5.7,
-   "there": 5.7,
-   "bypass": 5.7,
-   "employees": 5.7,
-   "pichai": 5.7,
-   "shazeer": 5.7,
-   "$250": 5.7,
-   "names": 5.7,
-   "chip": 5.7,
-   "some": 5.7,
-   "both": 5.7,
-   "very": 5.7,
-   "influence": 5.7,
-   "passes": 5.7,
-   "meta": 5.7,
-   "becomes": 5.7,
-   "combined": 5.7,
-   "jersey": 5.7,
-   "13f": 5.7,
-   "portfolio": 5.7,
-   "reported": 5.7,
-   "schwarzman": 5.7,
-   "improving": 5.7,
-   "investors": 5.7,
-   "self": 5.7,
-   "structural": 5.7,
-   "trade": 5.7,
-   "war": 5.7,
-   "debt": 5.7,
-   "released": 3.8,
-   "had": 3.8,
-   "moment": 3.8,
-   "wants": 3.8,
-   "build": 3.8,
-   "plan": 3.8,
-   "target": 3.8,
-   "duo": 3.8,
-   "skydive": 3.8,
-   "tried": 3.8,
-   "compute": 3.8,
-   "giving": 3.8,
-   "isn": 3.8,
-   "tokens": 3.8,
-   "abc": 3.8,
-   "home": 3.8,
-   "lawmakers": 3.8,
-   "limits": 3.8,
-   "details": 3.8,
-   "leaked": 3.8,
-   "online": 3.8,
-   "researcher": 3.8,
-   "among": 3.8,
-   "market": 3.8,
-   "chief": 3.8,
-   "company": 3.8,
-   "going": 3.8,
-   "life": 3.8,
-   "public": 3.8,
-   "own": 3.8,
-   "got": 3.8,
-   "take": 3.8,
-   "playing": 3.8,
-   "where": 3.8,
-   "makes": 3.8,
-   "agency": 3.8,
-   "industry": 3.8,
-   "pressure": 3.8,
-   "monthly": 3.8,
-   "guadagnino": 3.8,
-   "luca": 3.8,
-   "ahead": 3.8,
-   "micron": 3.8,
-   "potential": 3.8,
-   "did": 3.8,
-   "michael": 3.8,
-   "takes": 3.8,
-   "live": 3.8,
-   "projects": 3.8,
-   "drove": 3.8,
-   "noam": 3.8,
-   "called": 3.8,
-   "exits": 3.8,
-   "mode": 3.8,
-   "spending": 3.8,
-   "steps": 3.8,
-   "year": 3.8,
-   "$280": 3.8,
-   "check": 3.8,
-   "strategy": 3.8,
-   "see": 3.8,
-   "cofounder": 3.8,
-   "commercial": 3.8,
-   "seen": 3.8,
-   "ask": 3.8
-  },
-  "right_manosphere": {
-   "rogan": 75.80000000000001,
-   "joe": 73.1,
-   "trump": 56.5,
-   "carlson": 52.0,
-   "tucker": 51.1,
-   "epstein": 31.9,
-   "fuentes": 31.8,
-   "nick": 29.0,
-   "files": 19.3,
-   "andrew": 19.0,
-   "tate": 18.1,
-   "right": 15.0,
-   "president": 13.6,
-   "fox": 13.3,
-   "media": 13.3,
-   "manosphere": 12.8,
-   "shatner": 12.4,
-   "william": 12.4,
-   "alex": 12.0,
-   "rubio": 11.8,
-   "him": 11.6,
-   "one": 11.4,
-   "newsmax": 11.4,
-   "melania": 10,
-   "maga": 9.6,
-   "bannon": 9.5,
-   "wing": 9.4,
-   "back": 9,
-   "iran": 8.7,
-   "host": 8.6,
-   "elon": 8.6,
-   "musk": 8.6,
-   "administration": 8.5,
-   "massie": 8,
-   "news": 7.8,
-   "war": 7.7,
-   "vance": 7.6,
-   "bill": 7.6,
-   "house": 7.6,
-   "steve": 7.6,
-   "white": 7.5,
-   "podcast": 7.5,
-   "ufc": 7.2,
-   "speaking": 7,
-   "donald": 6.8,
-   "reacts": 6.8,
-   "veto": 6.7,
-   "crazy": 6.7,
-   "claims": 6.7,
-   "point": 6.6,
-   "turning": 6.6,
-   "latest": 6.6,
-   "terms": 6,
-   "thomas": 6,
-   "altman": 6,
-   "running": 5.8,
-   "against": 5.8,
-   "people": 5.8,
-   "film": 5.8,
-   "claim": 5.7,
-   "mosque": 5.6,
-   "ever": 5.6,
-   "jones": 5.6,
-   "like": 5.6,
-   "rally": 5.5,
-   "run": 5,
-   "theo": 5,
-   "embarrassing": 5,
-   "sam": 5,
-   "brian": 4.8,
-   "never": 4.8,
-   "spent": 4.8,
-   "stephen": 4.8,
-   "report": 4.8,
-   "even": 4.8,
-   "shooting": 4.7,
-   "did": 4.7,
-   "year": 4.7,
-   "thing": 4.7,
-   "usa": 4.7,
-   "where": 4.7,
-   "let": 4.7,
-   "reveals": 4.7,
-   "hopes": 4.7,
-   "chicago": 4.5,
-   "marco": 4,
-   "mike": 4,
-   "national": 4,
-   "isis": 4,
-   "republicans": 4,
-   "presidential": 4,
-   "rising": 4,
-   "von": 4,
-   "legend": 4,
-   "kilmeade": 3.8,
-   "states": 3.8,
-   "united": 3.8,
-   "gives": 3.8,
-   "dead": 3.8,
-   "hawks": 3.8,
-   "wrong": 3.8,
-   "declaring": 3.8,
-   "hoax": 3.8,
-   "era": 3.8,
-   "greg": 3.8,
-   "kelly": 3.8,
-   "howard": 3.8,
-   "lutnick": 3.8,
-   "such": 3.8,
-   "angelo": 3.8,
-   "carusone": 3.8,
-   "documents": 3.8,
-   "don": 3.8,
-   "there": 3.8,
-   "months": 3.8,
-   "pal": 3.8,
-   "fact": 3.8,
-   "first": 3.8,
-   "filmmaker": 3.8,
-   "help": 3.8,
-   "led": 3.8,
-   "russell": 3.8,
-   "tackle": 3.8,
-   "tovey": 3.8,
-   "milwaukee": 3.7,
-   "down": 3.7,
-   "stick": 3.7,
-   "violence": 3.7,
-   "far": 3.7,
-   "peter": 3.7,
-   "thiel": 3.7,
-   "fans": 3.7,
-   "something": 3.7,
-   "smith": 3.7,
-   "stop": 3.7,
-   "involving": 3.7,
-   "experience": 3.7,
-   "bar": 3.6,
-   "daniel": 3.6,
-   "kicked": 3.6,
-   "charged": 3.6,
-   "pereira": 3.6,
-   "apple": 3,
-   "all": 3,
-   "miller": 3,
-   "career": 3,
-   "bid": 3,
-   "abc": 3,
-   "prospects": 3,
-   "dignified": 3,
-   "israel": 3,
-   "party": 3,
-   "stunned": 3,
-   "low": 3,
-   "man": 3,
-   "contain": 3,
-   "gop": 3,
-   "tokens": 3,
-   "capacity": 3,
-   "global": 3,
-   "proposes": 3,
-   "past": 3,
-   "toofunnytoscroll": 3,
-   "completely": 3,
-   "suggests": 3,
-   "politics": 3,
-   "billionaire": 3,
-   "used": 2.8,
-   "pretti": 2.8,
-   "remember": 2.8,
-   "whole": 2.8,
-   "end": 2.8,
-   "very": 2.8,
-   "door": 2.8,
-   "business": 2.8,
-   "seen": 2.8,
-   "backlash": 2.8,
-   "telling": 2.8,
-   "bringing": 2.8,
-   "speakers": 2.8,
-   "ice": 2.8,
-   "between": 2.8,
-   "image": 2.8,
-   "aligned": 2.8,
-   "clearly": 2.8,
-   "bet": 2.8,
-   "truth": 2.8,
-   "still": 2.8,
-   "support": 2.8,
-   "talking": 2.8,
-   "explains": 2.8,
-   "during": 2.8,
-   "years": 2.8,
-   "shut": 2.8,
-   "miami": 2.8,
-   "brutal": 2.8,
-   "women": 2.8,
-   "clash": 2.8,
-   "penny": 2.7,
-   "got": 2.7
-  },
-  "finance": {
-   "federal": 31.3,
-   "reserve": 27.5,
-   "board": 24.700000000000003,
-   "current": 19.0,
-   "price": 19.0,
-   "december": 19.0,
-   "dec": 12.3,
-   "rates": 10.5,
-   "stock": 10.5,
-   "market": 10.4,
-   "bank": 9.5,
-   "bitcoin": 9.5,
-   "million": 9.5,
-   "former": 9.5,
-   "enforcement": 9.5,
-   "issues": 9.5,
-   "announces": 9.5,
-   "financial": 7.6,
-   "oil": 7.6,
-   "banks": 7.6,
-   "dollar": 7.6,
-   "action": 7.6,
-   "employee": 7.6,
-   "agencies": 7.6,
-   "billion": 6.7,
-   "openai": 5.7,
-   "outage": 5.7,
-   "build": 5.7,
-   "cfo": 5.7,
-   "first": 5.7,
-   "giants": 5.7,
-   "yield": 5.7,
-   "mortgage": 5.7,
-   "now": 5.7,
-   "$20": 5.7,
-   "buffett": 5.7,
-   "warren": 5.7,
-   "security": 5.7,
-   "nvidia": 5.7,
-   "anthropic": 5.7,
-   "thresholds": 5.7,
-   "bancorp": 5.7,
-   "committee": 5.7,
-   "open": 5.7,
-   "credit": 5.7,
-   "fortune": 4.8,
-   "high": 4.8,
-   "year": 4.8,
-   "today": 4.8,
-   "fed": 4.8,
-   "higher": 4.8,
-   "since": 4.7,
-   "safety": 4.7,
-   "deals": 3.8,
-   "risks": 3.8,
-   "tax": 3.8,
-   "companies": 3.8,
-   "customers": 3.8,
-   "principal": 3.8,
-   "agents": 3.8,
-   "exclusive": 3.8,
-   "startup": 3.8,
-   "crisis": 3.8,
-   "network": 3.8,
-   "70%": 3.8,
-   "savings": 3.8,
-   "top": 3.8,
-   "abu": 3.8,
-   "accelerates": 3.8,
-   "ambitions": 3.8,
-   "dhabi": 3.8,
-   "digital": 3.8,
-   "finance": 3.8,
-   "dave": 3.8,
-   "getting": 3.8,
-   "ramsey": 3.8,
-   "through": 3.8,
-   "add": 3.8,
-   "ethereum": 3.8,
-   "dozens": 3.8,
-   "series": 3.8,
-   "spend": 3.8,
-   "challenge": 3.8,
-   "quantum": 3.8,
-   "left": 3.8,
-   "gold": 3.8,
-   "kids": 3.8,
-   "less": 3.8,
-   "raises": 3.8,
-   "speed": 3.8,
-   "christmas": 3.8,
-   "say": 3.8,
-   "amazon": 3.8,
-   "consumer": 3.8,
-   "corner": 3.8,
-   "inflation": 3.8,
-   "expected": 3.8,
-   "ban": 3.8,
-   "fight": 3.8,
-   "cars": 3.8,
-   "big": 3.8,
-   "micron": 3.8,
-   "airport": 3.8,
-   "issue": 3.8,
-   "rule": 3.8,
-   "banking": 3.8,
-   "changes": 3.8,
-   "comment": 3.8,
-   "rules": 3.8,
-   "fomc": 3.8,
-   "unions": 3.8,
-   "announce": 3.8,
-   "meetings": 3.8,
-   "minutes": 3.8,
-   "october": 3.8,
-   "like": 3.7,
-   "years": 3,
-   "house": 2.8,
-   "flight": 2.8,
-   "news": 2.8,
-   "best": 2.8,
-   "faa": 2.8,
-   "chip": 2.8,
-   "worth": 2,
-   "america": 2,
-   "officials": 2,
-   "end": 2,
-   "air": 2,
-   "some": 2,
-   "traffic": 2,
-   "try": 2,
-   "interest": 2,
-   "auto": 2,
-   "analysis": 1.9,
-   "itself": 1.9,
-   "pitchbook": 1.9,
-   "questions": 1.9,
-   "sustain": 1.9,
-   "whether": 1.9,
-   "$200": 1.9,
-   "enclave": 1.9,
-   "growing": 1.9,
-   "keep": 1.9,
-   "needs": 1.9,
-   "unlock": 1.9,
-   "vietnam": 1.9,
-   "built": 1.9,
-   "exec": 1.9,
-   "platform": 1.9,
-   "signed": 1.9,
-   "spot": 1.9,
-   "days": 1.9,
-   "finally": 1.9,
-   "five": 1.9,
-   "hit": 1.9,
-   "least": 1.9,
-   "log": 1.9,
-   "catena": 1.9,
-   "circle": 1.9,
-   "cofounder": 1.9,
-   "help": 1.9,
-   "hires": 1.9,
-   "ceo": 1.9,
-   "deanna": 1.9,
-   "early": 1.9,
-   "strable": 1.9,
-   "test": 1.9,
-   "data": 1.9,
-   "plaid": 1.9,
-   "turning": 1.9,
-   "crypto": 1.9,
-   "expand": 1.9,
-   "presence": 1.9,
-   "uae": 1.9,
-   "betting": 1.9,
-   "coming": 1.9,
-   "destroyed": 1.9,
-   "gen": 1.9,
-   "men": 1.9,
-   "sports": 1.9,
-   "straight": 1.9,
-   "tiktok": 1.9,
-   "3iq": 1.9,
-   "binance": 1.9,
-   "institutional": 1.9,
-   "momentum": 1.9,
-   "attacks": 1.9,
-   "cyber": 1.9,
-   "environment": 1.9,
-   "massive": 1.9,
-   "never": 1.9,
-   "publicly": 1.9,
-   "seen": 1.9,
-   "targeted": 1.9,
-   "threat": 1.9,
-   "traded": 1.9,
-   "50%": 1.9,
-   "equipment": 1.9,
-   "expects": 1.9,
-   "other": 1.9
+   "musk": 135.5,
+   "elon": 118.24,
+   "altman": 108.4,
+   "sam": 102.98,
+   "brin": 83.01,
+   "google": 74.88,
+   "richest": 74.17,
+   "sacks": 59.62,
+   "david": 56.910000000000004,
+   "page": 53.300000000000004,
+   "sergey": 53.2,
+   "larry": 53.2,
+   "billionaires": 52.49,
+   "trump": 51.49,
+   "world": 48.88,
+   "zuckerberg": 47.88,
+   "openai": 40.650000000000006,
+   "billion": 37.230000000000004,
+   "jeff": 35.230000000000004,
+   "worth": 35.230000000000004,
+   "mark": 35.230000000000004,
+   "anthropic": 32.519999999999996,
+   "spacex": 31.52,
+   "bezos": 27.1,
+   "shares": 26.1,
+   "washington": 24.39,
+   "tech": 24.39,
+   "third": 23.490000000000002,
+   "g20": 22.68,
+   "billionaire": 22.58,
+   "ceo": 21.68,
+   "dinner": 21.68,
+   "open": 21.68,
+   "person": 20.78,
+   "founder": 20.68,
+   "huang": 19.68,
+   "andrew": 18.97,
+   "garfield": 18.97,
+   "tesla": 18.97,
+   "models": 17.97,
+   "stock": 17.97,
+   "here": 16.259999999999998,
+   "lago": 16.259999999999998,
+   "mar": 16.259999999999998,
+   "jensen": 16.259999999999998,
+   "people": 16.259999999999998,
+   "warns": 16.259999999999998,
+   "overtakes": 15.360000000000001,
+   "federal": 15.26,
+   "nvidia": 14.26,
+   "rules": 13.55,
+   "dario": 13.55,
+   "trillion": 13.55,
+   "chips": 13.55,
+   "report": 13.55,
+   "net": 13.55,
+   "chamath": 13.55,
+   "become": 12.65,
+   "one": 11.84,
+   "buffett": 11.84,
+   "iphone": 10.84,
+   "like": 10.84,
+   "next": 10.84,
+   "news": 10.84,
+   "artificial": 10.84,
+   "amodei": 10.84,
+   "two": 10.84,
+   "former": 10.84,
+   "faces": 10.84,
+   "control": 10.84,
+   "get": 10.84,
+   "power": 10.84,
+   "sundar": 10.84,
+   "dean": 10.84,
+   "top": 10.84,
+   "million": 10.84,
+   "stanford": 10.84,
+   "wrote": 10.84,
+   "longer": 10.84,
+   "trillionaire": 10.84,
+   "accuses": 10.84,
+   "hypocrisy": 10.84,
+   "high": 10.84,
+   "house": 10.84,
+   "white": 10.84,
+   "china": 10.84,
+   "czar": 10.84,
+   "palihapitiya": 10.84,
+   "accounts": 10.84,
+   "everyone": 9.129999999999999,
+   "warren": 9.129999999999999,
+   "inside": 9.129999999999999,
+   "blackstone": 8.55,
+   "safety": 8.129999999999999,
+   "students": 8.129999999999999,
+   "idea": 8.129999999999999,
+   "instead": 8.129999999999999,
+   "say": 8.129999999999999,
+   "attend": 8.129999999999999,
+   "other": 8.129999999999999,
+   "role": 8.129999999999999,
+   "cheque": 8.129999999999999,
+   "make": 8.129999999999999,
+   "day": 8.129999999999999,
+   "quote": 8.129999999999999,
+   "there": 8.129999999999999,
+   "bypass": 8.129999999999999,
+   "employees": 8.129999999999999,
+   "pichai": 8.129999999999999,
+   "shazeer": 8.129999999999999,
+   "$250": 8.129999999999999,
+   "names": 8.129999999999999,
+   "chip": 8.129999999999999,
+   "some": 8.129999999999999,
+   "both": 8.129999999999999,
+   "very": 8.129999999999999,
+   "influence": 8.129999999999999,
+   "passes": 8.129999999999999,
+   "meta": 8.129999999999999,
+   "becomes": 8.129999999999999,
+   "combined": 8.129999999999999,
+   "improving": 8.129999999999999,
+   "investors": 8.129999999999999,
+   "self": 8.129999999999999,
+   "structural": 8.129999999999999,
+   "trade": 8.129999999999999,
+   "war": 8.129999999999999,
+   "debt": 8.129999999999999,
+   "griffin": 8,
+   "ken": 8,
+   "stephen": 7.84,
+   "$34": 6.84,
+   "life": 6.42,
+   "got": 6.42,
+   "live": 6.42,
+   "spending": 6.42,
+   "year": 6.42,
+   "jersey": 6.13,
+   "released": 5.42,
+   "had": 5.42,
+   "moment": 5.42,
+   "wants": 5.42,
+   "build": 5.42,
+   "plan": 5.42,
+   "target": 5.42,
+   "duo": 5.42,
+   "skydive": 5.42,
+   "tried": 5.42,
+   "compute": 5.42,
+   "giving": 5.42,
+   "isn": 5.42,
+   "tokens": 5.42,
+   "abc": 5.42,
+   "home": 5.42,
+   "lawmakers": 5.42,
+   "leaked": 5.42,
+   "online": 5.42,
+   "researcher": 5.42,
+   "among": 5.42,
+   "market": 5.42,
+   "chief": 5.42,
+   "company": 5.42,
+   "going": 5.42,
+   "public": 5.42,
+   "own": 5.42,
+   "take": 5.42,
+   "playing": 5.42,
+   "where": 5.42,
+   "makes": 5.42,
+   "agency": 5.42,
+   "industry": 5.42,
+   "pressure": 5.42,
+   "monthly": 5.42,
+   "guadagnino": 5.42,
+   "luca": 5.42,
+   "ahead": 5.42,
+   "micron": 5.42,
+   "potential": 5.42,
+   "did": 5.42,
+   "michael": 5.42,
+   "takes": 5.42,
+   "projects": 5.42,
+   "drove": 5.42,
+   "noam": 5.42,
+   "called": 5.42,
+   "exits": 5.42,
+   "mode": 5.42,
+   "steps": 5.42,
+   "$280": 5.42,
+   "check": 5.42,
+   "strategy": 5.42,
+   "see": 5.42,
+   "cofounder": 5.42,
+   "commercial": 5.42,
+   "seen": 5.42,
+   "ask": 5.42,
+   "13f": 5.13,
+   "portfolio": 5.13,
+   "reported": 5.13,
+   "schwarzman": 5.13
   },
   "wealth": {
-   "billionaires": 60.8,
-   "inequality": 47.6,
-   "wealth": 47.5,
-   "g20": 17.1,
-   "trump": 17.1,
-   "vance": 17.1,
-   "billionaire": 16.2,
-   "tech": 15.2,
-   "seattle": 13.3,
-   "economic": 11.4,
-   "income": 10.4,
-   "tax": 8.6,
-   "world": 7.6,
-   "year": 7.6,
-   "rich": 7.6,
-   "stock": 7.6,
-   "workers": 7.6,
-   "slog": 7.6,
-   "stranger": 7.6,
-   "america": 6.6,
-   "dinner": 5.7,
-   "miami": 5.7,
-   "leaders": 5.7,
-   "summit": 5.7,
-   "record": 5.7,
-   "row": 5.7,
-   "taxes": 5.7,
-   "don": 5.7,
-   "billion": 5.7,
-   "top": 5.7,
-   "now": 5.7,
-   "poverty": 5.7,
-   "million": 5.7,
-   "family": 5.7,
-   "biggest": 5.7,
-   "john": 5.7,
-   "growing": 5.7,
-   "study": 5.7,
-   "rising": 5.7,
-   "ceos": 5.7,
-   "socialism": 5.7,
-   "share": 5.7,
-   "urges": 5.7,
-   "one": 5.7,
-   "week": 5.7,
-   "ice": 5.7,
-   "trans": 5.7,
-   "events": 5.7,
-   "get": 4.8,
-   "elon": 4.7,
-   "musk": 4.7,
-   "data": 4.7,
-   "abc": 3.8,
-   "california": 3.8,
-   "news": 3.8,
-   "key": 3.8,
-   "hit": 3.8,
-   "exclusive": 3.8,
-   "mamdani": 3.8,
-   "owners": 3.8,
-   "centers": 3.8,
-   "washington": 3.8,
-   "court": 3.8,
-   "same": 3.8,
-   "race": 3.8,
-   "global": 3.8,
-   "worth": 3.8,
-   "among": 3.8,
-   "much": 3.8,
-   "put": 3.8,
-   "season": 3.8,
-   "congress": 3.8,
-   "right": 3.8,
-   "texas": 3.8,
-   "plans": 3.8,
-   "$345": 3.8,
-   "13f": 3.8,
-   "alphabet": 3.8,
-   "arnold": 3.8,
-   "foundation": 3.8,
-   "laura": 3.8,
-   "portfolio": 3.8,
-   "positions": 3.8,
-   "reported": 3.8,
-   "some": 3.8,
-   "class": 3.8,
-   "warns": 3.8,
-   "finds": 3.8,
-   "international": 3.8,
-   "reduce": 3.8,
-   "american": 3.8,
-   "warning": 3.8,
-   "back": 3.8,
-   "bill": 3.8,
-   "today": 3.8,
-   "down": 3.8,
-   "part": 3.8,
-   "three": 3.8,
-   "holiday": 3.8,
-   "break": 3.8,
-   "kids": 3.8,
-   "archives": 3.8,
-   "issue": 3.8,
-   "complaints": 3.8,
-   "focus": 3.7,
-   "trillion": 2.8,
-   "number": 2.8,
-   "ubi": 2.8,
-   "between": 2.8,
-   "gap": 2.8,
-   "debate": 2.8,
-   "expert": 2.8,
-   "racial": 2.8,
-   "chief": 2,
-   "millionaire": 2,
-   "buffett": 2,
-   "warren": 2,
-   "millions": 2,
-   "measure": 1.9,
-   "projects": 1.9,
-   "prop": 1.9,
-   "rejected": 1.9,
-   "altman": 1.9,
-   "attend": 1.9,
-   "lago": 1.9,
-   "mar": 1.9,
-   "other": 1.9,
-   "sam": 1.9,
-   "embraces": 1.9,
-   "shakira": 1.9,
-   "spotlight": 1.9,
-   "titans": 1.9,
-   "biscayne": 1.9,
-   "demonstrators": 1.9,
-   "doral": 1.9,
-   "protest": 1.9,
-   "$19": 1.9,
-   "bezos": 1.9,
-   "dell": 1.9,
-   "gained": 1.9,
-   "jeff": 1.9,
-   "michael": 1.9,
-   "backed": 1.9,
-   "chinese": 1.9,
-   "scoffed": 1.9,
-   "universities": 1.9,
-   "$58m": 1.9,
-   "along": 1.9,
-   "condo": 1.9,
-   "famed": 1.9,
-   "nyc": 1.9,
-   "pied": 1.9,
-   "slammed": 1.9,
-   "terre": 1.9,
-   "list": 1.9,
-   "target": 1.9,
-   "advice": 1.9,
-   "cramer": 1.9,
-   "jim": 1.9,
-   "seriously": 1.9,
-   "take": 1.9,
-   "too": 1.9,
-   "artificial": 1.9,
-   "buying": 1.9,
-   "heading": 1.9,
-   "intelligence": 1.9,
-   "stocks": 1.9,
-   "$64m": 1.9,
-   "investor": 1.9,
-   "loss": 1.9,
-   "panned": 1.9,
-   "supertall": 1.9,
-   "allocation": 1.9,
-   "fortunes": 1.9,
-   "latin": 1.9,
-   "strike": 1.9,
-   "wave": 1.9,
-   "china": 1.9,
-   "empires": 1.9,
-   "resort": 1.9,
-   "silicon": 1.9,
-   "behind": 1.9,
-   "high": 1.9,
-   "reaches": 1.9,
-   "surge": 1.9,
-   "madness": 1.9,
-   "battle": 1.9,
-   "democrats": 1.9,
-   "proposed": 1.9,
-   "$20": 1.9,
-   "cyera": 1.9,
-   "founders": 1.9,
-   "making": 1.9,
-   "security": 1.9,
-   "startup": 1.9,
-   "leader": 1.9,
-   "nvidia": 1.9,
-   "wasn": 1.9,
-   "accounts": 1.9,
-   "gives": 1.9
+   "billionaires": 85.72,
+   "wealth": 67.75,
+   "inequality": 66.84,
+   "g20": 24.39,
+   "trump": 24.39,
+   "vance": 24.39,
+   "billionaire": 23.58,
+   "tech": 21.68,
+   "seattle": 18.97,
+   "economic": 16.259999999999998,
+   "income": 15.360000000000001,
+   "tax": 11.74,
+   "world": 10.84,
+   "year": 10.84,
+   "rich": 10.84,
+   "stock": 10.84,
+   "workers": 10.84,
+   "slog": 10.84,
+   "stranger": 10.84,
+   "america": 9.94,
+   "dinner": 8.129999999999999,
+   "miami": 8.129999999999999,
+   "leaders": 8.129999999999999,
+   "summit": 8.129999999999999,
+   "record": 8.129999999999999,
+   "row": 8.129999999999999,
+   "taxes": 8.129999999999999,
+   "don": 8.129999999999999,
+   "billion": 8.129999999999999,
+   "top": 8.129999999999999,
+   "now": 8.129999999999999,
+   "poverty": 8.129999999999999,
+   "million": 8.129999999999999,
+   "family": 8.129999999999999,
+   "biggest": 8.129999999999999,
+   "john": 8.129999999999999,
+   "growing": 8.129999999999999,
+   "study": 8.129999999999999,
+   "rising": 8.129999999999999,
+   "ceos": 8.129999999999999,
+   "socialism": 8.129999999999999,
+   "share": 8.129999999999999,
+   "urges": 8.129999999999999,
+   "one": 8.129999999999999,
+   "week": 8.129999999999999,
+   "ice": 8.129999999999999,
+   "trans": 8.129999999999999,
+   "events": 8.129999999999999,
+   "elon": 7.23,
+   "musk": 7.23,
+   "data": 7.23,
+   "focus": 6.33,
+   "get": 6.32,
+   "abc": 5.42,
+   "california": 5.42,
+   "news": 5.42,
+   "key": 5.42,
+   "hit": 5.42,
+   "exclusive": 5.42,
+   "mamdani": 5.42,
+   "owners": 5.42,
+   "centers": 5.42,
+   "washington": 5.42,
+   "court": 5.42,
+   "same": 5.42,
+   "race": 5.42,
+   "global": 5.42,
+   "worth": 5.42,
+   "among": 5.42,
+   "much": 5.42,
+   "put": 5.42,
+   "season": 5.42,
+   "congress": 5.42,
+   "right": 5.42,
+   "texas": 5.42,
+   "plans": 5.42,
+   "$345": 5.42,
+   "13f": 5.42,
+   "alphabet": 5.42,
+   "arnold": 5.42,
+   "foundation": 5.42,
+   "laura": 5.42,
+   "portfolio": 5.42,
+   "positions": 5.42,
+   "reported": 5.42,
+   "some": 5.42,
+   "class": 5.42,
+   "warns": 5.42,
+   "finds": 5.42,
+   "international": 5.42,
+   "reduce": 5.42,
+   "american": 5.42,
+   "warning": 5.42,
+   "back": 5.42,
+   "bill": 5.42,
+   "today": 5.42,
+   "down": 5.42,
+   "part": 5.42,
+   "three": 5.42,
+   "holiday": 5.42,
+   "break": 5.42,
+   "kids": 5.42,
+   "archives": 5.42,
+   "issue": 5.42,
+   "complaints": 5.42,
+   "trillion": 4.52,
+   "ubi": 4.52,
+   "between": 4.52,
+   "gap": 4.52,
+   "debate": 4.52,
+   "expert": 4.52,
+   "racial": 4.52,
+   "buffett": 3.8,
+   "warren": 3.8,
+   "millions": 3.8,
+   "number": 3.52,
+   "chief": 2.8,
+   "millionaire": 2.8,
+   "measure": 2.71,
+   "projects": 2.71,
+   "prop": 2.71,
+   "rejected": 2.71,
+   "altman": 2.71,
+   "attend": 2.71,
+   "lago": 2.71,
+   "mar": 2.71,
+   "other": 2.71,
+   "sam": 2.71,
+   "embraces": 2.71,
+   "shakira": 2.71,
+   "spotlight": 2.71,
+   "titans": 2.71,
+   "biscayne": 2.71,
+   "demonstrators": 2.71,
+   "doral": 2.71,
+   "protest": 2.71,
+   "$19": 2.71,
+   "bezos": 2.71,
+   "dell": 2.71,
+   "gained": 2.71,
+   "jeff": 2.71,
+   "michael": 2.71,
+   "backed": 2.71,
+   "chinese": 2.71,
+   "scoffed": 2.71,
+   "universities": 2.71,
+   "$58m": 2.71,
+   "along": 2.71,
+   "condo": 2.71,
+   "famed": 2.71,
+   "nyc": 2.71,
+   "pied": 2.71,
+   "slammed": 2.71,
+   "terre": 2.71,
+   "list": 2.71,
+   "target": 2.71,
+   "advice": 2.71,
+   "cramer": 2.71,
+   "jim": 2.71,
+   "seriously": 2.71,
+   "take": 2.71,
+   "too": 2.71,
+   "artificial": 2.71,
+   "buying": 2.71,
+   "heading": 2.71,
+   "intelligence": 2.71,
+   "stocks": 2.71,
+   "$64m": 2.71,
+   "investor": 2.71,
+   "loss": 2.71,
+   "panned": 2.71,
+   "supertall": 2.71,
+   "allocation": 2.71,
+   "fortunes": 2.71,
+   "latin": 2.71,
+   "strike": 2.71,
+   "wave": 2.71,
+   "china": 2.71,
+   "empires": 2.71,
+   "resort": 2.71,
+   "silicon": 2.71,
+   "behind": 2.71,
+   "high": 2.71,
+   "reaches": 2.71,
+   "surge": 2.71,
+   "madness": 2.71,
+   "battle": 2.71,
+   "democrats": 2.71,
+   "proposed": 2.71,
+   "$20": 2.71,
+   "cyera": 2.71,
+   "founders": 2.71,
+   "making": 2.71,
+   "security": 2.71,
+   "startup": 2.71,
+   "leader": 2.71,
+   "nvidia": 2.71,
+   "wasn": 2.71,
+   "accounts": 2.71,
+   "gives": 2.71
   },
   "climate": {
-   "epa": 68.4,
-   "climate": 46.6,
-   "page": 30.4,
-   "global": 27.5,
-   "november": 19.0,
-   "emissions": 19.0,
-   "pollution": 19.0,
-   "record": 18.0,
-   "year": 17.1,
-   "warming": 15.2,
-   "data": 13.3,
-   "first": 11.4,
-   "environmental": 11.4,
-   "air": 9.5,
-   "gas": 9.5,
-   "report": 8.5,
-   "extreme": 8.5,
-   "change": 7.6,
-   "high": 7.6,
-   "sea": 7.6,
-   "trump": 7.6,
-   "years": 7.6,
-   "center": 7.6,
-   "agency": 7.6,
-   "protection": 7.6,
-   "public": 7.6,
-   "water": 7.6,
-   "energy": 7.6,
-   "hit": 6.6,
-   "temperatures": 6.6,
-   "weather": 6.6,
-   "earth": 5.7,
-   "scientists": 5.7,
-   "fire": 5.7,
-   "fires": 5.7,
-   "service": 5.7,
-   "low": 5.7,
-   "crisis": 5.7,
-   "month": 5.7,
-   "time": 5.7,
-   "heat": 5.7,
-   "know": 5.7,
-   "wildfire": 5.7,
-   "coal": 5.7,
-   "cleanup": 5.7,
-   "company": 5.7,
-   "gov": 5.7,
-   "greenhouse": 5.7,
-   "limits": 5.7,
-   "chemicals": 5.7,
-   "farmers": 5.7,
-   "announces": 5.7,
-   "farmer": 5.7,
-   "program": 5.7,
-   "plan": 5.7,
-   "land": 5.7,
-   "regulators": 5.7,
-   "means": 5.7,
+   "epa": 97.56,
+   "climate": 66.94,
+   "page": 43.36,
+   "global": 38.75,
+   "november": 27.1,
+   "emissions": 27.1,
+   "pollution": 27.1,
+   "record": 25.2,
+   "year": 24.39,
+   "warming": 21.68,
+   "data": 18.97,
+   "first": 16.259999999999998,
+   "environmental": 16.259999999999998,
+   "air": 13.55,
+   "gas": 13.55,
+   "report": 11.65,
+   "extreme": 11.65,
+   "change": 10.84,
+   "high": 10.84,
+   "sea": 10.84,
+   "trump": 10.84,
+   "years": 10.84,
+   "center": 10.84,
+   "agency": 10.84,
+   "protection": 10.84,
+   "public": 10.84,
+   "water": 10.84,
+   "energy": 10.84,
+   "hit": 8.94,
+   "temperatures": 8.94,
+   "weather": 8.94,
+   "earth": 8.129999999999999,
+   "scientists": 8.129999999999999,
+   "fire": 8.129999999999999,
+   "fires": 8.129999999999999,
+   "service": 8.129999999999999,
+   "low": 8.129999999999999,
+   "crisis": 8.129999999999999,
+   "month": 8.129999999999999,
+   "time": 8.129999999999999,
+   "heat": 8.129999999999999,
+   "know": 8.129999999999999,
+   "wildfire": 8.129999999999999,
+   "coal": 8.129999999999999,
+   "cleanup": 8.129999999999999,
+   "company": 8.129999999999999,
+   "gov": 8.129999999999999,
+   "greenhouse": 8.129999999999999,
+   "limits": 8.129999999999999,
+   "chemicals": 8.129999999999999,
+   "farmers": 8.129999999999999,
+   "announces": 8.129999999999999,
+   "farmer": 8.129999999999999,
+   "program": 8.129999999999999,
+   "plan": 8.129999999999999,
+   "land": 8.129999999999999,
+   "regulators": 8.129999999999999,
+   "means": 8.129999999999999,
+   "abc": 6.23,
+   "news": 6.23,
+   "code": 5.42,
+   "solutions": 5.42,
+   "through": 5.42,
+   "added": 5.42,
+   "hot": 5.42,
+   "map": 5.42,
+   "red": 5.42,
+   "shades": 5.42,
+   "despite": 5.42,
+   "lowest": 5.42,
+   "super": 5.42,
+   "two": 5.42,
+   "history": 5.42,
+   "recorded": 5.42,
+   "financial": 5.42,
+   "risks": 5.42,
+   "degrees": 5.42,
+   "exceed": 5.42,
+   "need": 5.42,
+   "snow": 5.42,
+   "america": 5.42,
+   "easy": 5.42,
+   "off": 5.42,
+   "drove": 5.42,
+   "level": 5.42,
+   "developing": 5.42,
+   "december": 5.42,
+   "texas": 5.42,
+   "nino": 5.42,
+   "records": 5.42,
+   "bleaching": 5.42,
+   "coral": 5.42,
+   "warn": 5.42,
+   "host": 5.42,
+   "fall": 5.42,
+   "across": 5.42,
+   "intensifies": 5.42,
+   "world": 5.42,
+   "many": 5.42,
+   "forest": 5.42,
+   "exceeded": 5.42,
+   "bill": 5.42,
+   "farm": 5.42,
+   "centers": 5.42,
+   "boom": 5.42,
+   "deadly": 5.42,
+   "finally": 5.42,
+   "flooding": 5.42,
+   "trying": 5.42,
+   "york": 5.42,
+   "communities": 5.42,
+   "rise": 5.42,
+   "costs": 5.42,
+   "carbon": 5.42,
+   "fossil": 5.42,
+   "fuel": 5.42,
+   "last": 5.42,
+   "river": 5.42,
+   "impact": 5.42,
+   "fight": 5.42,
+   "key": 5.42,
+   "trucks": 5.42,
+   "online": 5.42,
+   "back": 5.42,
+   "health": 5.42,
+   "federal": 5.42,
+   "input": 5.42,
+   "stormwater": 5.42,
+   "pull": 5.42,
+   "fails": 5.42,
+   "protect": 5.42,
+   "clean": 5.42,
+   "general": 5.42,
+   "state": 5.42,
+   "fund": 5.42,
+   "pennsylvania": 5.42,
+   "plant": 5.42,
+   "requirements": 5.42,
+   "site": 5.42,
+   "pfas": 5.42,
+   "funding": 5.42,
+   "metals": 5.42,
+   "grants": 5.42,
+   "projects": 5.42,
+   "grant": 5.42,
+   "recipients": 5.42,
+   "moves": 5.42,
+   "oil": 5.42,
+   "risk": 5.42,
+   "methane": 5.42,
+   "rules": 5.42,
+   "food": 5.42,
+   "major": 5.42,
+   "green": 5.42,
+   "push": 5.42,
+   "people": 5.42,
+   "one": 5.42,
+   "alabama": 5.42,
+   "utility": 5.42,
+   "pipelines": 5.42,
+   "control": 5.42,
+   "district": 5.42,
+   "joaquin": 5.42,
+   "san": 5.42,
+   "valley": 5.42,
+   "pledge": 5.42,
+   "nature": 5.42,
+   "next": 5.42,
+   "china": 5.42,
+   "down": 4.42,
+   "exploring": 2.71,
+   "innovative": 2.71,
+   "sentinel": 2.71,
+   "tracks": 2.71,
+   "intense": 2.71,
+   "fueled": 2.71,
+   "wild": 2.71,
+   "adjusted": 2.71,
+   "along": 2.71,
+   "bias": 2.71,
+   "coast": 2.71,
+   "dataset": 2.71,
+   "hindcasts": 2.71,
+   "italian": 2.71,
+   "projections": 2.71,
+   "reanalyses": 2.71,
+   "wave": 2.71,
+   "already": 2.71,
+   "conditions": 2.71,
+   "driving": 2.71,
+   "peaks": 2.71,
+   "reach": 2.71,
+   "copernicus": 2.71,
+   "even": 2.71,
+   "fell": 2.71,
+   "indonesia": 2.71,
+   "surged": 2.71,
+   "archives": 2.52,
+   "tool": 2,
+   "archive": 2
+  },
+  "right_manosphere": {
+   "trump": 121.85,
+   "epstein": 74.71000000000001,
+   "rogan": 72.22000000000001,
+   "joe": 69.78999999999999,
+   "carlson": 53.800000000000004,
+   "tucker": 51.99,
+   "files": 45.370000000000005,
+   "fuentes": 30.62,
+   "bill": 28.84,
+   "nick": 27.1,
+   "veto": 24.03,
+   "media": 22.97,
+   "manosphere": 22.520000000000003,
+   "president": 21.240000000000002,
+   "melania": 20.0,
+   "right": 19.5,
+   "fox": 18.97,
+   "andrew": 18.1,
+   "tate": 17.290000000000003,
+   "one": 16.259999999999998,
+   "newsmax": 16.259999999999998,
+   "massie": 15.2,
+   "alex": 14.8,
+   "back": 14.1,
+   "candace": 14,
+   "owens": 14,
+   "house": 13.84,
+   "maga": 13.64,
+   "bannon": 13.55,
+   "wing": 13.46,
+   "him": 13.44,
+   "host": 12.74,
+   "reacts": 12.120000000000001,
+   "news": 12.02,
+   "administration": 11.65,
+   "rubio": 11.620000000000001,
+   "thomas": 11.4,
+   "altman": 11.4,
+   "shatner": 11.16,
+   "william": 11.16,
+   "claims": 11.030000000000001,
+   "steve": 10.84,
+   "iran": 10.829999999999998,
+   "sam": 10.5,
+   "donald": 10.120000000000001,
+   "war": 9.93,
+   "vance": 9.84,
+   "white": 9.75,
+   "truth": 9.52,
+   "theo": 9.5,
+   "embarrassing": 9.5,
+   "against": 9.219999999999999,
+   "point": 8.94,
+   "never": 8.32,
+   "even": 8.32,
+   "running": 8.219999999999999,
+   "film": 8.219999999999999,
+   "like": 8.04,
+   "nala": 8,
+   "ray": 8,
+   "congress": 8,
+   "social": 8,
+   "turning": 7.9399999999999995,
+   "podcast": 7.75,
+   "elon": 7.74,
+   "musk": 7.74,
+   "past": 7.7,
+   "von": 7.6,
+   "did": 7.23,
+   "year": 7.23,
+   "people": 7.22,
+   "mosque": 7.04,
+   "ever": 7.04,
+   "jones": 7.04,
+   "crazy": 7.03,
+   "responds": 7,
+   "tpusa": 7,
+   "latest": 6.9399999999999995,
+   "toofunnytoscroll": 6.7,
+   "mike": 6.6,
+   "run": 6.5,
+   "ufc": 6.48,
+   "gives": 6.42,
+   "dead": 6.42,
+   "greg": 6.42,
+   "howard": 6.42,
+   "lutnick": 6.42,
+   "brian": 6.32,
+   "spent": 6.32,
+   "speaking": 6.3,
+   "shooting": 6.23,
+   "thing": 6.23,
+   "usa": 6.23,
+   "where": 6.23,
+   "let": 6.23,
+   "hopes": 6.23,
+   "claim": 6.13,
+   "ties": 6,
+   "critics": 6,
+   "porn": 6,
+   "rally": 5.95,
+   "contain": 5.7,
+   "gop": 5.7,
+   "tokens": 5.7,
+   "capacity": 5.7,
+   "global": 5.7,
+   "proposes": 5.7,
+   "marco": 5.6,
+   "end": 5.52,
+   "kilmeade": 5.42,
+   "states": 5.42,
+   "united": 5.42,
+   "hawks": 5.42,
+   "wrong": 5.42,
+   "declaring": 5.42,
+   "hoax": 5.42,
+   "kelly": 5.42,
+   "angelo": 5.42,
+   "carusone": 5.42,
+   "don": 5.42,
+   "filmmaker": 5.42,
+   "help": 5.42,
+   "led": 5.42,
+   "russell": 5.42,
+   "tackle": 5.42,
+   "tovey": 5.42,
+   "terms": 5.4,
+   "something": 5.33,
+   "stephen": 5.32,
+   "reveals": 5.23,
+   "chicago": 5.05,
+   "expo": 5,
+   "outreach": 5,
+   "overrides": 5,
+   "fusion": 5,
+   "vetoes": 5,
+   "all": 4.7,
+   "career": 4.7,
    "abc": 4.7,
-   "news": 4.7,
-   "code": 3.8,
-   "solutions": 3.8,
-   "through": 3.8,
-   "added": 3.8,
-   "hot": 3.8,
-   "map": 3.8,
-   "red": 3.8,
-   "shades": 3.8,
-   "despite": 3.8,
-   "lowest": 3.8,
-   "super": 3.8,
-   "two": 3.8,
-   "history": 3.8,
-   "recorded": 3.8,
-   "financial": 3.8,
-   "risks": 3.8,
-   "degrees": 3.8,
-   "exceed": 3.8,
-   "need": 3.8,
-   "snow": 3.8,
-   "america": 3.8,
-   "easy": 3.8,
-   "off": 3.8,
-   "drove": 3.8,
-   "level": 3.8,
-   "developing": 3.8,
-   "december": 3.8,
-   "texas": 3.8,
-   "nino": 3.8,
-   "records": 3.8,
-   "bleaching": 3.8,
-   "coral": 3.8,
-   "warn": 3.8,
-   "host": 3.8,
-   "fall": 3.8,
-   "across": 3.8,
-   "intensifies": 3.8,
-   "world": 3.8,
-   "many": 3.8,
-   "forest": 3.8,
-   "exceeded": 3.8,
-   "bill": 3.8,
-   "farm": 3.8,
-   "centers": 3.8,
-   "boom": 3.8,
-   "deadly": 3.8,
-   "finally": 3.8,
-   "flooding": 3.8,
-   "trying": 3.8,
-   "york": 3.8,
-   "communities": 3.8,
-   "rise": 3.8,
-   "costs": 3.8,
-   "carbon": 3.8,
-   "fossil": 3.8,
-   "fuel": 3.8,
-   "last": 3.8,
-   "river": 3.8,
-   "impact": 3.8,
-   "down": 3.8,
-   "fight": 3.8,
-   "key": 3.8,
-   "trucks": 3.8,
-   "online": 3.8,
+   "suggests": 4.7,
+   "national": 4.6,
+   "republicans": 4.6,
+   "very": 4.52,
+   "bringing": 4.52,
+   "got": 4.43,
+   "era": 4.42,
+   "such": 4.42,
+   "documents": 4.42,
+   "there": 4.42,
+   "fact": 4.42,
+   "first": 4.42,
+   "milwaukee": 4.33,
+   "down": 4.33,
+   "stick": 4.33,
+   "violence": 4.33,
+   "far": 4.33,
+   "peter": 4.33,
+   "thiel": 4.33,
+   "fans": 4.33,
+   "involving": 4.33,
+   "report": 4.32,
+   "law": 4,
+   "kirk": 4,
+   "court": 4,
+   "post": 4,
+   "nuclear": 4,
+   "time": 4,
+   "apple": 3.7,
+   "miller": 3.7,
+   "israel": 3.7,
+   "man": 3.7,
+   "completely": 3.7,
+   "politics": 3.7,
+   "isis": 3.6,
+   "presidential": 3.6,
+   "rising": 3.6,
+   "legend": 3.6,
+   "used": 3.52,
+   "pretti": 3.52,
+   "remember": 3.52,
+   "whole": 3.52,
+   "door": 3.52,
+   "business": 3.52,
+   "seen": 3.52,
+   "backlash": 3.52,
+   "telling": 3.52,
+   "speakers": 3.52,
+   "ice": 3.52,
+   "between": 3.52,
+   "image": 3.52,
+   "aligned": 3.52,
+   "clearly": 3.52,
+   "bet": 3.52,
+   "still": 3.52,
+   "support": 3.52,
+   "explains": 3.52,
+   "during": 3.52,
+   "years": 3.52,
+   "women": 3.52,
+   "months": 3.42
+  },
+  "trending": {
+   "taiwan": 76.0,
+   "cook": 74.1,
+   "tree": 72.2,
+   "trump": 51.3,
+   "china": 36.1,
+   "capehart": 28.5,
+   "off": 26.6,
+   "buccaneers": 24.700000000000003,
+   "titans": 24.700000000000003,
+   "house": 24.700000000000003,
+   "white": 22.8,
+   "lisa": 22.8,
+   "waivers": 20.9,
+   "girl": 19.0,
+   "christmas": 19.0,
+   "demonte": 17.1,
+   "year": 15.2,
+   "chicago": 15.2,
+   "county": 14.2,
+   "draft": 13.3,
+   "old": 13.3,
+   "fed": 13.3,
+   "falls": 13.3,
+   "chips": 13.3,
+   "city": 12.4,
+   "claim": 11.4,
+   "pick": 11.4,
+   "against": 11.4,
+   "hearing": 11.4,
+   "governor": 11.4,
+   "injured": 11.4,
+   "say": 11.4,
+   "dinner": 11.4,
+   "forest": 10.4,
+   "news": 9.5,
+   "bucs": 9.5,
+   "nfl": 9.5,
+   "active": 9.5,
+   "former": 9.5,
+   "case": 9.5,
+   "down": 9.5,
+   "falling": 9.5,
+   "killed": 9.5,
+   "economic": 9.5,
+   "claimed": 7.6,
+   "rookie": 7.6,
+   "move": 7.6,
+   "week": 7.6,
+   "last": 7.6,
+   "signs": 7.6,
+   "criminal": 7.6,
+   "investigation": 7.6,
+   "there": 7.6,
+   "onto": 7.6,
+   "seriously": 7.6,
+   "agreement": 7.6,
+   "japan": 7.6,
+   "inaccurately": 7.6,
+   "quoted": 7.6,
+   "police": 6.6,
+   "hurt": 6.6,
+   "day": 5.7,
+   "tennessee": 5.7,
+   "roberts": 5.7,
+   "roster": 5.7,
+   "clemson": 5.7,
+   "add": 5.7,
+   "chip": 5.7,
+   "ahead": 5.7,
+   "moves": 5.7,
+   "round": 5.7,
+   "ways": 5.7,
+   "two": 5.7,
+   "charges": 5.7,
+   "car": 5.7,
+   "obituary": 5.7,
+   "holds": 5.7,
+   "much": 5.7,
+   "abc": 5.7,
+   "james": 5.7,
+   "officials": 5.7,
+   "across": 5.7,
+   "mayor": 5.7,
+   "adults": 5.7,
+   "glen": 5.7,
+   "north": 5.7,
+   "trees": 5.7,
+   "beijing": 5.7,
+   "made": 5.7,
+   "remarks": 5.7,
+   "chris": 4.7,
+   "now": 4.7,
+   "lure": 4.7,
+   "officer": 4.7,
+   "trying": 4.7,
+   "awarded": 3.8,
+   "monte": 3.8,
+   "dec": 3.8,
+   "scatchard": 3.8,
+   "defensive": 3.8,
+   "waive": 3.8,
+   "surprisingly": 3.8,
    "back": 3.8,
-   "health": 3.8,
+   "promote": 3.8,
+   "football": 3.8,
+   "open": 3.8,
+   "practice": 3.8,
+   "three": 3.8,
+   "team": 3.8,
+   "going": 3.8,
+   "gop": 3.8,
+   "hundreds": 3.8,
+   "climate": 3.8,
+   "nvidia": 3.8,
+   "5th": 3.8,
+   "highlights": 3.8,
+   "local": 3.8,
+   "safety": 3.8,
+   "without": 3.8,
+   "foot": 3.8,
+   "part": 3.8,
+   "squad": 3.8,
    "federal": 3.8,
-   "input": 3.8,
-   "stormwater": 3.8,
-   "pull": 3.8,
-   "fails": 3.8,
-   "protect": 3.8,
-   "clean": 3.8,
-   "general": 3.8,
+   "reserve": 3.8,
+   "minute": 3.8,
+   "accused": 3.8,
+   "preserves": 3.8,
+   "bryan": 3.8,
+   "int": 3.8,
+   "snags": 3.8,
+   "bank": 3.8,
+   "calls": 3.8,
+   "panel": 3.8,
+   "wants": 3.8,
+   "fire": 3.8,
+   "under": 3.8,
+   "created": 3.8,
+   "jim": 3.8,
+   "circuit": 3.8,
+   "clerk": 3.8,
+   "court": 3.8,
+   "management": 3.8,
+   "system": 3.8,
+   "top": 3.8,
+   "free": 3.8,
+   "world": 3.8,
+   "directive": 3.8,
+   "raman": 3.8,
+   "rooted": 3.8,
+   "critically": 3.8,
+   "beyond": 3.8,
+   "garden": 3.8,
+   "infant": 3.8,
+   "killing": 3.8,
+   "maryland": 3.8,
+   "survives": 3.8,
+   "air": 3.8,
+   "bel": 3.8,
+   "vehicles": 3.8,
+   "child": 3.8,
+   "avenue": 3.8,
+   "reported": 3.8,
+   "wildwood": 3.8,
+   "high": 3.8,
+   "hit": 3.8,
+   "service": 3.8,
+   "worker": 3.8,
+   "struck": 3.8,
+   "let": 3.8,
+   "neighbors": 3.8,
+   "dangerous": 3.8,
+   "residents": 3.8,
+   "warned": 3.8,
+   "side": 3.8,
+   "shows": 3.8,
+   "fallen": 3.8,
+   "road": 3.8,
+   "strikes": 3.8,
+   "baby": 3.8,
+   "airport": 3.8,
+   "meeting": 3.8,
+   "taipei": 3.8,
+   "g20": 3.8,
+   "framework": 3.8,
+   "account": 3.8,
+   "department": 3.8,
    "state": 3.8,
-   "fund": 3.8,
-   "pennsylvania": 3.8,
-   "plant": 3.8,
-   "requirements": 3.8,
-   "site": 3.8,
-   "pfas": 3.8,
-   "funding": 3.8,
-   "metals": 3.8,
-   "grants": 3.8,
-   "projects": 3.8,
-   "grant": 3.8,
-   "recipients": 3.8,
-   "moves": 3.8,
-   "oil": 3.8,
-   "risk": 3.8,
-   "methane": 3.8,
-   "rules": 3.8,
-   "food": 3.8,
-   "major": 3.8,
-   "green": 3.8,
-   "push": 3.8,
-   "people": 3.8,
-   "one": 3.8,
-   "alabama": 3.8,
-   "utility": 3.8,
-   "pipelines": 3.8,
-   "control": 3.8,
-   "district": 3.8,
-   "joaquin": 3.8,
-   "san": 3.8,
-   "valley": 3.8,
-   "pledge": 3.8,
-   "nature": 3.8,
-   "next": 3.8,
-   "china": 3.8,
-   "archives": 2.8,
-   "exploring": 1.9,
-   "innovative": 1.9,
-   "sentinel": 1.9,
-   "tracks": 1.9,
-   "intense": 1.9,
-   "fueled": 1.9,
-   "wild": 1.9,
-   "adjusted": 1.9,
-   "along": 1.9,
-   "bias": 1.9,
-   "coast": 1.9,
-   "dataset": 1.9,
-   "hindcasts": 1.9,
-   "italian": 1.9,
-   "projections": 1.9,
-   "reanalyses": 1.9,
-   "wave": 1.9,
-   "already": 1.9,
-   "conditions": 1.9,
-   "driving": 1.9,
-   "peaks": 1.9,
-   "reach": 1.9,
-   "copernicus": 1.9,
-   "even": 1.9,
-   "fell": 1.9,
-   "indonesia": 1.9,
-   "surged": 1.9,
-   "autumn": 1,
-   "warmest": 1
+   "foxconn": 3.8,
+   "american": 3.8,
+   "december": 3.8,
+   "enterprise": 3.8,
+   "institute": 3.8,
+   "update": 3.8,
+   "deal": 3.8,
+   "people": 2.8,
+   "years": 2.8,
+   "jansing": 2.8,
+   "latest": 2,
+   "big": 2,
+   "brooks": 1.9
+  },
+  "finance": {
+   "federal": 44.17,
+   "reserve": 38.75,
+   "board": 35.230000000000004,
+   "december": 18.1,
+   "current": 17.1,
+   "price": 17.1,
+   "stock": 14.450000000000001,
+   "former": 13.55,
+   "enforcement": 13.55,
+   "issues": 13.55,
+   "announces": 13.55,
+   "market": 13.360000000000001,
+   "bank": 12.55,
+   "dec": 12.07,
+   "rates": 11.450000000000001,
+   "dollar": 10.84,
+   "action": 10.84,
+   "employee": 10.84,
+   "agencies": 10.84,
+   "banks": 9.84,
+   "million": 9.55,
+   "billion": 9.030000000000001,
+   "bitcoin": 8.55,
+   "nvidia": 8.129999999999999,
+   "anthropic": 8.129999999999999,
+   "thresholds": 8.129999999999999,
+   "bancorp": 8.129999999999999,
+   "committee": 8.129999999999999,
+   "open": 8.129999999999999,
+   "credit": 8.129999999999999,
+   "financial": 7.84,
+   "today": 7.32,
+   "fed": 7.32,
+   "higher": 7.32,
+   "safety": 7.23,
+   "openai": 7.13,
+   "outage": 7.13,
+   "first": 7.13,
+   "$20": 7.13,
+   "security": 7.13,
+   "oil": 6.84,
+   "year": 6.32,
+   "yield": 6.13,
+   "mortgage": 6.13,
+   "now": 6.13,
+   "buffett": 6.13,
+   "warren": 6.13,
+   "years": 5.7,
+   "christmas": 5.42,
+   "say": 5.42,
+   "amazon": 5.42,
+   "consumer": 5.42,
+   "corner": 5.42,
+   "inflation": 5.42,
+   "expected": 5.42,
+   "ban": 5.42,
+   "fight": 5.42,
+   "cars": 5.42,
+   "big": 5.42,
+   "micron": 5.42,
+   "airport": 5.42,
+   "issue": 5.42,
+   "rule": 5.42,
+   "banking": 5.42,
+   "changes": 5.42,
+   "comment": 5.42,
+   "rules": 5.42,
+   "fomc": 5.42,
+   "unions": 5.42,
+   "announce": 5.42,
+   "meetings": 5.42,
+   "minutes": 5.42,
+   "october": 5.42,
+   "fortune": 5.32,
+   "since": 5.23,
+   "build": 5.13,
+   "cfo": 5.13,
+   "giants": 5.13,
+   "flight": 4.52,
+   "faa": 4.52,
+   "chip": 4.52,
+   "deals": 4.42,
+   "risks": 4.42,
+   "tax": 4.42,
+   "customers": 4.42,
+   "network": 4.42,
+   "accelerates": 4.42,
+   "through": 4.42,
+   "challenge": 4.42,
+   "quantum": 4.42,
+   "kids": 4.42,
+   "less": 4.42,
+   "speed": 4.42,
+   "high": 4.32,
+   "end": 3.8,
+   "try": 3.8,
+   "interest": 3.8,
+   "auto": 3.8,
+   "news": 3.52,
+   "best": 3.52,
+   "companies": 3.42,
+   "principal": 3.42,
+   "agents": 3.42,
+   "exclusive": 3.42,
+   "startup": 3.42,
+   "crisis": 3.42,
+   "70%": 3.42,
+   "savings": 3.42,
+   "top": 3.42,
+   "abu": 3.42,
+   "ambitions": 3.42,
+   "dhabi": 3.42,
+   "digital": 3.42,
+   "finance": 3.42,
+   "dave": 3.42,
+   "getting": 3.42,
+   "ramsey": 3.42,
+   "add": 3.42,
+   "ethereum": 3.42,
+   "dozens": 3.42,
+   "series": 3.42,
+   "spend": 3.42,
+   "left": 3.42,
+   "gold": 3.42,
+   "raises": 3.42,
+   "like": 3.33,
+   "worth": 2.8,
+   "america": 2.8,
+   "officials": 2.8,
+   "air": 2.8,
+   "some": 2.8,
+   "traffic": 2.8,
+   "house": 2.52,
+   "analysis": 1.71,
+   "itself": 1.71,
+   "pitchbook": 1.71,
+   "questions": 1.71,
+   "sustain": 1.71,
+   "whether": 1.71,
+   "$200": 1.71,
+   "enclave": 1.71,
+   "growing": 1.71,
+   "keep": 1.71,
+   "needs": 1.71,
+   "unlock": 1.71,
+   "vietnam": 1.71,
+   "built": 1.71,
+   "exec": 1.71,
+   "platform": 1.71,
+   "signed": 1.71,
+   "spot": 1.71,
+   "days": 1.71,
+   "finally": 1.71,
+   "five": 1.71,
+   "hit": 1.71,
+   "least": 1.71,
+   "log": 1.71,
+   "catena": 1.71,
+   "circle": 1.71,
+   "cofounder": 1.71,
+   "help": 1.71,
+   "hires": 1.71,
+   "ceo": 1.71,
+   "deanna": 1.71,
+   "early": 1.71,
+   "strable": 1.71,
+   "test": 1.71,
+   "data": 1.71,
+   "plaid": 1.71,
+   "turning": 1.71,
+   "crypto": 1.71,
+   "expand": 1.71,
+   "presence": 1.71,
+   "uae": 1.71,
+   "betting": 1.71,
+   "coming": 1.71,
+   "destroyed": 1.71,
+   "gen": 1.71,
+   "men": 1.71,
+   "sports": 1.71,
+   "straight": 1.71,
+   "tiktok": 1.71,
+   "3iq": 1.71,
+   "binance": 1.71,
+   "institutional": 1.71,
+   "momentum": 1.71,
+   "attacks": 1.71,
+   "cyber": 1.71,
+   "environment": 1.71,
+   "massive": 1.71,
+   "never": 1.71,
+   "publicly": 1.71,
+   "seen": 1.71,
+   "targeted": 1.71,
+   "threat": 1.71,
+   "traded": 1.71,
+   "50%": 1.71,
+   "equipment": 1.71,
+   "expects": 1.71,
+   "other": 1.71
+  },
+  "anti_trans": {
+   "trans": 47.97,
+   "ban": 31.71,
+   "bill": 27.1,
+   "ohio": 26.290000000000003,
+   "lgbtq": 24.39,
+   "anti": 24.39,
+   "drag": 18.97,
+   "signs": 15.450000000000001,
+   "sports": 13.55,
+   "trump": 13.55,
+   "law": 13.55,
+   "dewine": 12.74,
+   "one": 10.84,
+   "care": 10.84,
+   "bans": 8.129999999999999,
+   "judge": 8.129999999999999,
+   "blocks": 8.129999999999999,
+   "sex": 8.129999999999999,
+   "washington": 8.129999999999999,
+   "parents": 8.129999999999999,
+   "rights": 8.129999999999999,
+   "republicans": 8.129999999999999,
+   "time": 5.42,
+   "felony": 5.42,
+   "gov": 5.42,
+   "mike": 5.42,
+   "pride": 5.42,
+   "scotus": 5.42,
+   "bathroom": 5.42,
+   "montana": 5.42,
+   "unconstitutional": 5.42,
+   "affirming": 5.42,
+   "gender": 5.42,
+   "government": 5.42,
+   "colorado": 5.42,
+   "filed": 5.42,
+   "sign": 5.42,
+   "tennessee": 5.42,
+   "kids": 5.42,
+   "governor": 5.42,
+   "biological": 5.42,
+   "exams": 5.42,
+   "world": 5.42,
+   "won": 5.42,
+   "book": 5.42,
+   "restrictions": 5.42,
+   "children": 5.42,
+   "reject": 5.42,
+   "transgender": 5.42,
+   "public": 5.42,
+   "democrats": 5.42,
+   "performers": 5.42,
+   "signed": 5.42,
+   "people": 4.609999999999999,
+   "does": 4.609999999999999,
+   "bills": 4.609999999999999,
+   "limits": 3.8,
+   "attack": 2.71,
+   "final": 2.71,
+   "floor": 2.71,
+   "last": 2.71,
+   "mace": 2.71,
+   "mcbride": 2.71,
+   "nancy": 2.71,
+   "sarah": 2.71,
+   "speech": 2.71,
+   "uses": 2.71,
+   "target": 2.71,
+   "alito": 2.71,
+   "blue": 2.71,
+   "force": 2.71,
+   "rants": 2.71,
+   "refuses": 2.71,
+   "sexual": 2.71,
+   "states": 2.71,
+   "urges": 2.71,
+   "down": 2.71,
+   "permanently": 2.71,
+   "strikes": 2.71,
+   "bar": 2.71,
+   "executive": 2.71,
+   "order": 2.71,
+   "support": 2.71,
+   "those": 2.71,
+   "visas": 2.71,
+   "allows": 2.71,
+   "books": 2.71,
+   "classroom": 2.71,
+   "commandments": 2.71,
+   "every": 2.71,
+   "ten": 2.71,
+   "check": 2.71,
+   "fact": 2.71,
+   "men": 2.71,
+   "quit": 2.71,
+   "show": 2.71,
+   "study": 2.71,
+   "testosterone": 2.71,
+   "attempt": 2.71,
+   "circuit": 2.71,
+   "defund": 2.71,
+   "hospitals": 2.71,
+   "ninth": 2.71,
+   "youth": 2.71,
+   "conservative": 2.71,
+   "determination": 2.71,
+   "end": 2.71,
+   "far": 2.71,
+   "legal": 2.71,
+   "resurgence": 2.71,
+   "right": 2.71,
+   "self": 2.71,
+   "spain": 2.71,
+   "lawsuit": 2.71,
+   "overturn": 2.71,
+   "referendum": 2.71,
+   "equal": 2.71,
+   "even": 2.71,
+   "latest": 2.71,
+   "outlaw": 2.71,
+   "property": 2.71,
+   "british": 2.71,
+   "bullying": 2.71,
+   "columbia": 2.71,
+   "program": 2.71,
+   "mistake": 2.71,
+   "unchallenged": 2.71,
+   "desk": 2.71,
+   "sends": 2.71,
+   "appears": 2.71,
+   "cave": 2.71,
+   "journal": 2.71,
+   "medical": 2.71,
+   "opinion": 2.71,
+   "piece": 2.71,
+   "prestigious": 2.71,
+   "publishes": 2.71,
+   "activists": 2.71,
+   "baystate": 2.71,
+   "major": 2.71,
+   "massachusetts": 2.71,
+   "resume": 2.71,
+   "victory": 2.71,
+   "challenge": 2.71,
+   "court": 2.71,
+   "day": 2.71,
+   "effect": 2.71,
+   "hear": 2.71,
+   "takes": 2.71,
+   "until": 2.71,
+   "verification": 2.71,
+   "17th": 2.71,
+   "claims": 2.71,
+   "finished": 2.71,
+   "girl": 2.71,
+   "group": 2.71,
+   "race": 2.71,
+   "runner": 2.71,
+   "stole": 2.71,
+   "chaos": 2.71,
+   "complete": 2.71,
+   "doctors": 2.71,
+   "find": 2.71,
+   "struggle": 2.71,
+   "attacks": 2.71,
+   "legislatures": 2.71,
+   "mapping": 2.71,
+   "state": 2.71,
+   "act": 2.71,
+   "fail": 2.71,
+   "families": 2.71,
+   "first": 2.71,
+   "library": 2.71,
+   "passes": 2.71,
+   "year": 2.71,
+   "legislative": 2.71,
+   "pre": 2.71,
+   "session": 2.71,
+   "texas": 2.71,
+   "fall": 2.71,
+   "protect": 2.71,
+   "short": 2.71,
+   "vote": 2.71,
+   "congress": 2.71,
+   "sponsor": 2.71,
+   "tell": 2.71,
+   "language": 2.71,
+   "protecting": 2.71,
+   "slip": 2.71,
+   "unrelated": 2.71,
+   "defense": 2.71,
+   "let": 2.71,
+   "stay": 2.71,
+   "discrimination": 2.71,
+   "gets": 2.71,
+   "hearing": 2.71,
+   "house": 2.71,
+   "required": 2.71,
+   "america": 2.71,
+   "rules": 2.71
   }
  },
  "short": {
   "right_manosphere": 0,
-  "anti_trans": 2,
+  "anti_trans": 0,
   "finance": 0,
   "climate": 0,
   "wealth": 0
  },
  "terms": {
+  "Epstein": {
+   "2026-12-19": 50
+  },
   "Musk": {
-   "2026-12-19": 53
+   "2026-12-19": 48
+  },
+  "China": {
+   "2026-12-19": 46
   },
   "Altman": {
    "2026-12-19": 45
   },
-  "China": {
-   "2026-12-19": 45
-  },
-  "Carlson": {
-   "2026-12-19": 43
-  },
-  "Rogan": {
-   "2026-12-19": 36
-  },
   "Page": {
-   "2026-12-19": 36
-  },
-  "Billionaires": {
-   "2026-12-19": 31
+   "2026-12-19": 37
   },
   "Cook": {
+   "2026-12-19": 32
+  },
+  "Billionaires": {
    "2026-12-19": 31
   },
   "Taiwan": {
    "2026-12-19": 31
   },
   "Brin": {
-   "2026-12-19": 28
+   "2026-12-19": 27
   },
   "Google": {
-   "2026-12-19": 27
-  },
-  "Epstein": {
-   "2026-12-19": 27
+   "2026-12-19": 26
   },
   "House": {
-   "2026-12-19": 23
+   "2026-12-19": 25
   },
   "Sacks": {
    "2026-12-19": 22
   },
-  "Elon": {
-   "2026-12-19": 22
-  },
   "Christmas": {
-   "2026-12-19": 22
+   "2026-12-19": 21
   },
   "Tucker": {
    "2026-12-19": 21
@@ -3428,13 +3493,16 @@
   "Larry": {
    "2026-12-19": 18
   },
-  "OpenAI": {
+  "Elon": {
    "2026-12-19": 17
   },
-  "Reserve": {
+  "World": {
+   "2026-12-19": 17
+  },
+  "OpenAI": {
    "2026-12-19": 16
   },
-  "Sergey": {
+  "Reserve": {
    "2026-12-19": 16
   },
   "Stock": {
@@ -3443,13 +3511,13 @@
   "Capehart": {
    "2026-12-19": 16
   },
-  "World": {
+  "Tech": {
+   "2026-12-19": 16
+  },
+  "Sergey": {
    "2026-12-19": 15
   },
   "Anthropic": {
-   "2026-12-19": 15
-  },
-  "Tech": {
    "2026-12-19": 15
   },
   "Union": {
@@ -3461,16 +3529,13 @@
   "Trans": {
    "2026-12-19": 15
   },
-  "Billion": {
-   "2026-12-19": 15
-  },
-  "Back": {
+  "Files": {
    "2026-12-19": 14
   },
-  "SpaceX": {
-   "2026-12-19": 13
+  "Owens": {
+   "2026-12-19": 14
   },
-  "Board": {
+  "Billion": {
    "2026-12-19": 13
   },
   "European": {
@@ -3479,70 +3544,82 @@
   "Zuckerberg": {
    "2026-12-19": 13
   },
-  "Vance": {
+  "America": {
+   "2026-12-19": 13
+  },
+  "Bill": {
+   "2026-12-19": 13
+  },
+  "Back": {
+   "2026-12-19": 12
+  },
+  "SpaceX": {
+   "2026-12-19": 12
+  },
+  "Board": {
    "2026-12-19": 12
   },
   "Washington": {
    "2026-12-19": 12
   },
-  "Huang": {
-   "2026-12-19": 12
-  },
-  "America": {
-   "2026-12-19": 12
-  },
   "White": {
-   "2026-12-19": 12
-  },
-  "President": {
-   "2026-12-19": 12
-  },
-  "About": {
    "2026-12-19": 12
   },
   "Lisa": {
    "2026-12-19": 12
   },
-  "Bezos": {
-   "2026-12-19": 11
-  },
   "Jeff": {
+   "2026-12-19": 12
+  },
+  "Tree": {
+   "2026-12-19": 12
+  },
+  "Vance": {
    "2026-12-19": 11
   },
-  "Buffett": {
+  "President": {
+   "2026-12-19": 11
+  },
+  "Bezos": {
    "2026-12-19": 11
   },
   "Week": {
    "2026-12-19": 11
   },
-  "Tree": {
+  "Candace": {
    "2026-12-19": 11
   },
-  "Ukraine": {
+  "Huang": {
+   "2026-12-19": 10
+  },
+  "About": {
+   "2026-12-19": 10
+  },
+  "Buffett": {
    "2026-12-19": 10
   },
   "Russia": {
    "2026-12-19": 10
   },
-  "State": {
-   "2026-12-19": 10
-  },
   "More": {
    "2026-12-19": 10
   },
-  "Rubio": {
+  "Year": {
    "2026-12-19": 10
   },
-  "County": {
+  "Congress": {
    "2026-12-19": 10
+  },
+  "Ukraine": {
+   "2026-12-19": 9
+  },
+  "County": {
+   "2026-12-19": 9
   },
   "Just": {
    "2026-12-19": 9
   },
   "LGBTQ": {
-   "2026-12-19": 9
-  },
-  "Year": {
    "2026-12-19": 9
   },
   "Federal": {
@@ -3555,12 +3632,18 @@
    "2026-12-19": 9
   },
   "Market": {
+   "2026-12-19": 9
+  },
+  "Court": {
+   "2026-12-19": 9
+  },
+  "Chicago": {
+   "2026-12-19": 9
+  },
+  "State": {
    "2026-12-19": 8
   },
   "Sports": {
-   "2026-12-19": 8
-  },
-  "Bill": {
    "2026-12-19": 8
   },
   "Mark": {
@@ -3575,26 +3658,29 @@
   "Warren": {
    "2026-12-19": 8
   },
-  "Open": {
-   "2026-12-19": 8
-  },
-  "Million": {
-   "2026-12-19": 8
-  },
   "David": {
-   "2026-12-19": 8
-  },
-  "Court": {
-   "2026-12-19": 8
-  },
-  "Chicago": {
-   "2026-12-19": 8
-  },
-  "Files": {
    "2026-12-19": 8
   },
   "Massie": {
    "2026-12-19": 8
+  },
+  "Than": {
+   "2026-12-19": 8
+  },
+  "Social": {
+   "2026-12-19": 8
+  },
+  "Griffin": {
+   "2026-12-19": 8
+  },
+  "Carlson": {
+   "2026-12-19": 7
+  },
+  "Open": {
+   "2026-12-19": 7
+  },
+  "Million": {
+   "2026-12-19": 7
   },
   "Wealth": {
    "2026-12-19": 7
@@ -3611,43 +3697,37 @@
   "Garfield": {
    "2026-12-19": 7
   },
-  "Than": {
-   "2026-12-19": 7
-  },
-  "Stephen": {
-   "2026-12-19": 7
-  },
-  "Part": {
-   "2026-12-19": 7
-  },
-  "Mike": {
-   "2026-12-19": 7
-  },
   "MAGA": {
-   "2026-12-19": 7
-  },
-  "Billionaire": {
-   "2026-12-19": 7
-  },
-  "People": {
-   "2026-12-19": 7
-  },
-  "Most": {
-   "2026-12-19": 7
-  },
-  "Inequality": {
-   "2026-12-19": 7
-  },
-  "Claim": {
    "2026-12-19": 7
   },
   "DeMonte": {
    "2026-12-19": 7
   },
-  "Shatner": {
+  "Star": {
+   "2026-12-19": 7
+  },
+  "Miami": {
+   "2026-12-19": 7
+  },
+  "Veto": {
+   "2026-12-19": 7
+  },
+  "Truth": {
+   "2026-12-19": 7
+  },
+  "TPUSA": {
+   "2026-12-19": 7
+  },
+  "Part": {
    "2026-12-19": 6
   },
-  "Your": {
+  "People": {
+   "2026-12-19": 6
+  },
+  "Most": {
+   "2026-12-19": 6
+  },
+  "Shatner": {
    "2026-12-19": 6
   },
   "Micron": {
@@ -3668,28 +3748,16 @@
   "Tesla": {
    "2026-12-19": 6
   },
-  "Show": {
-   "2026-12-19": 6
-  },
   "Wants": {
    "2026-12-19": 6
   },
   "Texas": {
    "2026-12-19": 6
   },
-  "Push": {
-   "2026-12-19": 6
-  },
   "High": {
    "2026-12-19": 6
   },
   "Public": {
-   "2026-12-19": 6
-  },
-  "Republicans": {
-   "2026-12-19": 6
-  },
-  "Apple": {
    "2026-12-19": 6
   },
   "Today": {
@@ -3701,13 +3769,7 @@
   "Hollywood": {
    "2026-12-19": 6
   },
-  "Iran": {
-   "2026-12-19": 6
-  },
   "Global": {
-   "2026-12-19": 6
-  },
-  "Star": {
    "2026-12-19": 6
   },
   "Waivers": {
@@ -3719,16 +3781,55 @@
   "Pick": {
    "2026-12-19": 6
   },
-  "Forest": {
+  "Trillion": {
    "2026-12-19": 6
   },
+  "Amazon": {
+   "2026-12-19": 6
+  },
+  "Time": {
+   "2026-12-19": 6
+  },
+  "Moves": {
+   "2026-12-19": 6
+  },
+  "Williams": {
+   "2026-12-19": 6
+  },
+  "City": {
+   "2026-12-19": 6
+  },
+  "Great": {
+   "2026-12-19": 6
+  },
+  "Chip": {
+   "2026-12-19": 6
+  },
+  "Ahead": {
+   "2026-12-19": 6
+  },
+  "Much": {
+   "2026-12-19": 6
+  },
+  "Justice": {
+   "2026-12-19": 6
+  },
+  "Billionaire": {
+   "2026-12-19": 5
+  },
+  "Inequality": {
+   "2026-12-19": 5
+  },
+  "Claim": {
+   "2026-12-19": 5
+  },
+  "Your": {
+   "2026-12-19": 5
+  },
+  "Forest": {
+   "2026-12-19": 5
+  },
   "Andrew": {
-   "2026-12-19": 5
-  },
-  "Trillion": {
-   "2026-12-19": 5
-  },
-  "Miami": {
    "2026-12-19": 5
   },
   "Warns": {
@@ -3743,9 +3844,6 @@
   "William": {
    "2026-12-19": 5
   },
-  "Congress": {
-   "2026-12-19": 5
-  },
   "Rules": {
    "2026-12-19": 5
   },
@@ -3753,9 +3851,6 @@
    "2026-12-19": 5
   },
   "Have": {
-   "2026-12-19": 5
-  },
-  "Amazon": {
    "2026-12-19": 5
   },
   "CEOs": {
@@ -3788,19 +3883,10 @@
   "John": {
    "2026-12-19": 5
   },
-  "Israel": {
-   "2026-12-19": 5
-  },
-  "Time": {
-   "2026-12-19": 5
-  },
   "Target": {
    "2026-12-19": 5
   },
   "Kids": {
-   "2026-12-19": 5
-  },
-  "Moves": {
    "2026-12-19": 5
   },
   "Bank": {
@@ -3809,25 +3895,13 @@
   "Models": {
    "2026-12-19": 5
   },
-  "Their": {
-   "2026-12-19": 5
-  },
   "Chips": {
    "2026-12-19": 5
   },
   "Donald": {
    "2026-12-19": 5
   },
-  "There": {
-   "2026-12-19": 5
-  },
   "Department": {
-   "2026-12-19": 5
-  },
-  "Williams": {
-   "2026-12-19": 5
-  },
-  "Health": {
    "2026-12-19": 5
   },
   "Should": {
@@ -3839,16 +3913,7 @@
   "Shows": {
    "2026-12-19": 5
   },
-  "Marco": {
-   "2026-12-19": 5
-  },
-  "Some": {
-   "2026-12-19": 5
-  },
   "North": {
-   "2026-12-19": 5
-  },
-  "City": {
    "2026-12-19": 5
   },
   "Titans": {
@@ -3864,18 +3929,69 @@
    "2026-12-19": 5
   },
   "Center": {
+   "2026-12-19": 5
+  },
+  "History": {
+   "2026-12-19": 5
+  },
+  "Faces": {
+   "2026-12-19": 5
+  },
+  "Claims": {
+   "2026-12-19": 5
+  },
+  "Against": {
+   "2026-12-19": 5
+  },
+  "Overtakes": {
+   "2026-12-19": 5
+  },
+  "Football": {
+   "2026-12-19": 5
+  },
+  "Focus": {
+   "2026-12-19": 5
+  },
+  "Dept": {
+   "2026-12-19": 5
+  },
+  "Lives": {
+   "2026-12-19": 5
+  },
+  "Past": {
+   "2026-12-19": 5
+  },
+  "When": {
+   "2026-12-19": 5
+  },
+  "Montana": {
+   "2026-12-19": 5
+  },
+  "Media": {
+   "2026-12-19": 5
+  },
+  "Rogan": {
    "2026-12-19": 4
   },
-  "India": {
+  "Mike": {
    "2026-12-19": 4
   },
-  "Great": {
+  "Show": {
    "2026-12-19": 4
   },
-  "Chip": {
+  "Push": {
    "2026-12-19": 4
   },
-  "Like": {
+  "Apple": {
+   "2026-12-19": 4
+  },
+  "Their": {
+   "2026-12-19": 4
+  },
+  "There": {
+   "2026-12-19": 4
+  },
+  "Health": {
    "2026-12-19": 4
   },
   "Dune": {
@@ -3917,19 +4033,7 @@
   "Bitcoin": {
    "2026-12-19": 4
   },
-  "Security": {
-   "2026-12-19": 4
-  },
-  "Nasdaq": {
-   "2026-12-19": 4
-  },
-  "Ahead": {
-   "2026-12-19": 4
-  },
   "Canada": {
-   "2026-12-19": 4
-  },
-  "History": {
    "2026-12-19": 4
   },
   "Month": {
@@ -3947,9 +4051,6 @@
   "Council": {
    "2026-12-19": 4
   },
-  "Energy": {
-   "2026-12-19": 4
-  },
   "Know": {
    "2026-12-19": 4
   },
@@ -3960,12 +4061,6 @@
    "2026-12-19": 4
   },
   "Artificial": {
-   "2026-12-19": 4
-  },
-  "Portfolio": {
-   "2026-12-19": 4
-  },
-  "Reported": {
    "2026-12-19": 4
   },
   "American": {
@@ -3984,9 +4079,6 @@
    "2026-12-19": 4
   },
   "Dario": {
-   "2026-12-19": 4
-  },
-  "Faces": {
    "2026-12-19": 4
   },
   "Power": {
@@ -4016,16 +4108,10 @@
   "US-China": {
    "2026-12-19": 4
   },
-  "Crisis": {
-   "2026-12-19": 4
-  },
   "Czar": {
    "2026-12-19": 4
   },
   "Palihapitiya": {
-   "2026-12-19": 4
-  },
-  "Gets": {
    "2026-12-19": 4
   },
   "Zelenskyy": {
@@ -4037,16 +4123,7 @@
   "Tottenham": {
    "2026-12-19": 4
   },
-  "Reveals": {
-   "2026-12-19": 4
-  },
-  "Fund": {
-   "2026-12-19": 4
-  },
   "Everyone": {
-   "2026-12-19": 4
-  },
-  "Been": {
    "2026-12-19": 4
   },
   "DeWine": {
@@ -4061,19 +4138,10 @@
   "Committee": {
    "2026-12-19": 4
   },
-  "Need": {
-   "2026-12-19": 4
-  },
   "Climate": {
    "2026-12-19": 4
   },
-  "Life": {
-   "2026-12-19": 4
-  },
   "ISIS": {
-   "2026-12-19": 4
-  },
-  "Claims": {
    "2026-12-19": 4
   },
   "Into": {
@@ -4082,19 +4150,7 @@
   "Going": {
    "2026-12-19": 4
   },
-  "Much": {
-   "2026-12-19": 4
-  },
-  "Holiday": {
-   "2026-12-19": 4
-  },
   "Green": {
-   "2026-12-19": 4
-  },
-  "Years": {
-   "2026-12-19": 4
-  },
-  "Against": {
    "2026-12-19": 4
   },
   "Legend": {
@@ -4109,9 +4165,6 @@
   "Rookie": {
    "2026-12-19": 4
   },
-  "Presidential": {
-   "2026-12-19": 4
-  },
   "Speaking": {
    "2026-12-19": 4
   },
@@ -4124,34 +4177,112 @@
   "Embarrassing": {
    "2026-12-19": 4
   },
-  "Officials": {
-   "2026-12-19": 4
-  },
   "Move": {
    "2026-12-19": 4
   },
-  "Fuentes": {
+  "Alex": {
+   "2026-12-19": 4
+  },
+  "Lutnick": {
+   "2026-12-19": 4
+  },
+  "They": {
+   "2026-12-19": 4
+  },
+  "Income": {
+   "2026-12-19": 4
+  },
+  "Save": {
+   "2026-12-19": 4
+  },
+  "Best": {
+   "2026-12-19": 4
+  },
+  "Championship": {
+   "2026-12-19": 4
+  },
+  "NAIA": {
+   "2026-12-19": 4
+  },
+  "Weekend": {
+   "2026-12-19": 4
+  },
+  "TooFunnyToScroll": {
+   "2026-12-19": 4
+  },
+  "Threat": {
+   "2026-12-19": 4
+  },
+  "Before": {
+   "2026-12-19": 4
+  },
+  "Game": {
+   "2026-12-19": 4
+  },
+  "Jacky": {
+   "2026-12-19": 4
+  },
+  "Tool": {
+   "2026-12-19": 4
+  },
+  "Post": {
+   "2026-12-19": 4
+  },
+  "Kirk": {
+   "2026-12-19": 4
+  },
+  "Republicans": {
    "2026-12-19": 3
   },
-  "Alex": {
+  "Iran": {
+   "2026-12-19": 3
+  },
+  "Israel": {
+   "2026-12-19": 3
+  },
+  "India": {
+   "2026-12-19": 3
+  },
+  "Like": {
+   "2026-12-19": 3
+  },
+  "Security": {
+   "2026-12-19": 3
+  },
+  "Crisis": {
+   "2026-12-19": 3
+  },
+  "Gets": {
+   "2026-12-19": 3
+  },
+  "Reveals": {
+   "2026-12-19": 3
+  },
+  "Fund": {
+   "2026-12-19": 3
+  },
+  "Been": {
+   "2026-12-19": 3
+  },
+  "Need": {
+   "2026-12-19": 3
+  },
+  "Life": {
+   "2026-12-19": 3
+  },
+  "Holiday": {
+   "2026-12-19": 3
+  },
+  "Years": {
    "2026-12-19": 3
   },
   "Point": {
    "2026-12-19": 3
   },
-  "Lutnick": {
-   "2026-12-19": 3
-  },
   "Judge": {
    "2026-12-19": 3
   },
-  "Overtakes": {
-   "2026-12-19": 3
-  },
   "Turning": {
-   "2026-12-19": 3
-  },
-  "They": {
    "2026-12-19": 3
   },
   "Vote": {
@@ -4166,19 +4297,10 @@
   "Were": {
    "2026-12-19": 3
   },
-  "Latest": {
-   "2026-12-19": 3
-  },
   "College": {
    "2026-12-19": 3
   },
   "Review": {
-   "2026-12-19": 3
-  },
-  "Income": {
-   "2026-12-19": 3
-  },
-  "Football": {
    "2026-12-19": 3
   },
   "Kicked": {
@@ -4211,12 +4333,6 @@
   "Down": {
    "2026-12-19": 3
   },
-  "Class": {
-   "2026-12-19": 3
-  },
-  "Factory": {
-   "2026-12-19": 3
-  },
   "Urges": {
    "2026-12-19": 3
   },
@@ -4247,22 +4363,10 @@
   "Maduro": {
    "2026-12-19": 3
   },
-  "Series": {
-   "2026-12-19": 3
-  },
-  "TikTok": {
-   "2026-12-19": 3
-  },
-  "Megaspeed": {
-   "2026-12-19": 3
-  },
   "Chernobyl": {
    "2026-12-19": 3
   },
   "Super": {
-   "2026-12-19": 3
-  },
-  "Flight": {
    "2026-12-19": 3
   },
   "Resorts": {
@@ -4295,9 +4399,6 @@
   "Warn": {
    "2026-12-19": 3
   },
-  "Partners": {
-   "2026-12-19": 3
-  },
   "General": {
    "2026-12-19": 3
   },
@@ -4308,9 +4409,6 @@
    "2026-12-19": 3
   },
   "Oregon": {
-   "2026-12-19": 3
-  },
-  "Save": {
    "2026-12-19": 3
   },
   "Wrote": {
@@ -4331,9 +4429,6 @@
   "Surges": {
    "2026-12-19": 3
   },
-  "Focus": {
-   "2026-12-19": 3
-  },
   "Warning": {
    "2026-12-19": 3
   },
@@ -4346,16 +4441,7 @@
   "Make": {
    "2026-12-19": 3
   },
-  "Justice": {
-   "2026-12-19": 3
-  },
-  "Protests": {
-   "2026-12-19": 3
-  },
   "Only": {
-   "2026-12-19": 3
-  },
-  "Best": {
    "2026-12-19": 3
   },
   "Events": {
@@ -4371,9 +4457,6 @@
    "2026-12-19": 3
   },
   "Scientists": {
-   "2026-12-19": 3
-  },
-  "Co-Founder": {
    "2026-12-19": 3
   },
   "Industry": {
@@ -4394,9 +4477,6 @@
   "Combined": {
    "2026-12-19": 3
   },
-  "Jersey": {
-   "2026-12-19": 3
-  },
   "Blackstone": {
    "2026-12-19": 3
   },
@@ -4415,9 +4495,6 @@
   "Battle": {
    "2026-12-19": 3
   },
-  "Dept": {
-   "2026-12-19": 3
-  },
   "Moon": {
    "2026-12-19": 3
   },
@@ -4431,12 +4508,6 @@
    "2026-12-19": 3
   },
   "Fined": {
-   "2026-12-19": 3
-  },
-  "Championship": {
-   "2026-12-19": 3
-  },
-  "Liverpool": {
    "2026-12-19": 3
   },
   "Panthers": {
@@ -4454,9 +4525,6 @@
   "Tipperary": {
    "2026-12-19": 3
   },
-  "Prediction": {
-   "2026-12-19": 3
-  },
   "Last": {
    "2026-12-19": 3
   },
@@ -4464,9 +4532,6 @@
    "2026-12-19": 3
   },
   "Order": {
-   "2026-12-19": 3
-  },
-  "Instead": {
    "2026-12-19": 3
   },
   "Chinese": {
@@ -4479,9 +4544,6 @@
    "2026-12-19": 3
   },
   "Monthly": {
-   "2026-12-19": 3
-  },
-  "Cold": {
    "2026-12-19": 3
   },
   "California": {
@@ -4505,28 +4567,10 @@
   "Black": {
    "2026-12-19": 3
   },
-  "These": {
-   "2026-12-19": 3
-  },
   "Playing": {
    "2026-12-19": 3
   },
-  "Luca": {
-   "2026-12-19": 3
-  },
-  "Joins": {
-   "2026-12-19": 3
-  },
-  "Calls": {
-   "2026-12-19": 3
-  },
-  "Real": {
-   "2026-12-19": 3
-  },
   "Lithuania": {
-   "2026-12-19": 3
-  },
-  "NAIA": {
    "2026-12-19": 3
   },
   "Como": {
@@ -4538,52 +4582,19 @@
   "Carl": {
    "2026-12-19": 3
   },
-  "Miller": {
-   "2026-12-19": 3
-  },
-  "Take": {
-   "2026-12-19": 3
-  },
-  "Stunned": {
-   "2026-12-19": 3
-  },
   "Circuit": {
    "2026-12-19": 3
   },
   "Governor": {
    "2026-12-19": 3
   },
-  "Africa": {
-   "2026-12-19": 3
-  },
-  "Change": {
-   "2026-12-19": 3
-  },
   "Family": {
-   "2026-12-19": 3
-  },
-  "Suggests": {
-   "2026-12-19": 3
-  },
-  "Weekend": {
    "2026-12-19": 3
   },
   "Tokens": {
    "2026-12-19": 3
   },
-  "Marriage": {
-   "2026-12-19": 3
-  },
-  "Lives": {
-   "2026-12-19": 3
-  },
-  "Party": {
-   "2026-12-19": 3
-  },
   "Year-End": {
-   "2026-12-19": 3
-  },
-  "Reacts": {
    "2026-12-19": 3
   },
   "Trees": {
@@ -4592,28 +4603,10 @@
   "Another": {
    "2026-12-19": 3
   },
-  "National": {
-   "2026-12-19": 3
-  },
   "RISING": {
    "2026-12-19": 3
   },
   "Capacity": {
-   "2026-12-19": 3
-  },
-  "Past": {
-   "2026-12-19": 3
-  },
-  "TooFunnyToScroll": {
-   "2026-12-19": 3
-  },
-  "Duties": {
-   "2026-12-19": 3
-  },
-  "Privately": {
-   "2026-12-19": 3
-  },
-  "Traffic": {
    "2026-12-19": 3
   },
   "Roberts": {
@@ -4628,10 +4621,217 @@
   "Superman": {
    "2026-12-19": 3
   },
-  "LIVE": {
+  "Debate": {
    "2026-12-19": 3
   },
-  "Debate": {
+  "Every": {
+   "2026-12-19": 3
+  },
+  "Street": {
+   "2026-12-19": 3
+  },
+  "Executive": {
+   "2026-12-19": 3
+  },
+  "Group": {
+   "2026-12-19": 3
+  },
+  "Under": {
+   "2026-12-19": 3
+  },
+  "Premiere": {
+   "2026-12-19": 3
+  },
+  "MacKenzie": {
+   "2026-12-19": 3
+  },
+  "Scott": {
+   "2026-12-19": 3
+  },
+  "Reality": {
+   "2026-12-19": 3
+  },
+  "Summit": {
+   "2026-12-19": 3
+  },
+  "Plan": {
+   "2026-12-19": 3
+  },
+  "Override": {
+   "2026-12-19": 3
+  },
+  "Thinks": {
+   "2026-12-19": 3
+  },
+  "Problem": {
+   "2026-12-19": 3
+  },
+  "Chance": {
+   "2026-12-19": 3
+  },
+  "King": {
+   "2026-12-19": 3
+  },
+  "Tour": {
+   "2026-12-19": 3
+  },
+  "Fires": {
+   "2026-12-19": 3
+  },
+  "Little": {
+   "2026-12-19": 3
+  },
+  "Doomsday": {
+   "2026-12-19": 3
+  },
+  "Hits": {
+   "2026-12-19": 3
+  },
+  "Officer": {
+   "2026-12-19": 3
+  },
+  "Jeopardizes": {
+   "2026-12-19": 3
+  },
+  "Alleges": {
+   "2026-12-19": 3
+  },
+  "Safety": {
+   "2026-12-19": 3
+  },
+  "Broadcom": {
+   "2026-12-19": 3
+  },
+  "Meta": {
+   "2026-12-19": 3
+  },
+  "Senate": {
+   "2026-12-19": 3
+  },
+  "Jeffrey": {
+   "2026-12-19": 3
+  },
+  "Jamie": {
+   "2026-12-19": 3
+  },
+  "Hate": {
+   "2026-12-19": 3
+  },
+  "Vetoes": {
+   "2026-12-19": 3
+  },
+  "Charlie": {
+   "2026-12-19": 3
+  },
+  "Philanthropy": {
+   "2026-12-19": 3
+  },
+  "Liang": {
+   "2026-12-19": 3
+  },
+  "Clippers": {
+   "2026-12-19": 3
+  },
+  "Rubio": {
+   "2026-12-19": 2
+  },
+  "Stephen": {
+   "2026-12-19": 2
+  },
+  "Marco": {
+   "2026-12-19": 2
+  },
+  "Some": {
+   "2026-12-19": 2
+  },
+  "Nasdaq": {
+   "2026-12-19": 2
+  },
+  "Energy": {
+   "2026-12-19": 2
+  },
+  "Portfolio": {
+   "2026-12-19": 2
+  },
+  "Reported": {
+   "2026-12-19": 2
+  },
+  "Officials": {
+   "2026-12-19": 2
+  },
+  "Fuentes": {
+   "2026-12-19": 2
+  },
+  "Latest": {
+   "2026-12-19": 2
+  },
+  "Class": {
+   "2026-12-19": 2
+  },
+  "Factory": {
+   "2026-12-19": 2
+  },
+  "Series": {
+   "2026-12-19": 2
+  },
+  "TikTok": {
+   "2026-12-19": 2
+  },
+  "Flight": {
+   "2026-12-19": 2
+  },
+  "Protests": {
+   "2026-12-19": 2
+  },
+  "Co-Founder": {
+   "2026-12-19": 2
+  },
+  "Liverpool": {
+   "2026-12-19": 2
+  },
+  "Instead": {
+   "2026-12-19": 2
+  },
+  "Cold": {
+   "2026-12-19": 2
+  },
+  "These": {
+   "2026-12-19": 2
+  },
+  "Luca": {
+   "2026-12-19": 2
+  },
+  "Joins": {
+   "2026-12-19": 2
+  },
+  "Calls": {
+   "2026-12-19": 2
+  },
+  "Real": {
+   "2026-12-19": 2
+  },
+  "Take": {
+   "2026-12-19": 2
+  },
+  "Africa": {
+   "2026-12-19": 2
+  },
+  "Change": {
+   "2026-12-19": 2
+  },
+  "Suggests": {
+   "2026-12-19": 2
+  },
+  "Marriage": {
+   "2026-12-19": 2
+  },
+  "Reacts": {
+   "2026-12-19": 2
+  },
+  "National": {
+   "2026-12-19": 2
+  },
+  "LIVE": {
    "2026-12-19": 2
   },
   "Pretti": {
@@ -4667,9 +4867,6 @@
   "Falls": {
    "2026-12-19": 2
   },
-  "Threat": {
-   "2026-12-19": 2
-  },
   "Archives": {
    "2026-12-19": 2
   },
@@ -4701,9 +4898,6 @@
    "2026-12-19": 2
   },
   "Howard": {
-   "2026-12-19": 2
-  },
-  "Every": {
    "2026-12-19": 2
   },
   "Angelo": {
@@ -4748,12 +4942,6 @@
   "Ossoff": {
    "2026-12-19": 2
   },
-  "Street": {
-   "2026-12-19": 2
-  },
-  "Seeks": {
-   "2026-12-19": 2
-  },
   "Podcast": {
    "2026-12-19": 2
   },
@@ -4764,9 +4952,6 @@
    "2026-12-19": 2
   },
   "Rabbit": {
-   "2026-12-19": 2
-  },
-  "When": {
    "2026-12-19": 2
   },
   "Women": {
@@ -4793,19 +4978,10 @@
   "Completely": {
    "2026-12-19": 2
   },
-  "False": {
-   "2026-12-19": 2
-  },
   "Measles": {
    "2026-12-19": 2
   },
   "Vaccine": {
-   "2026-12-19": 2
-  },
-  "Effect": {
-   "2026-12-19": 2
-  },
-  "French": {
    "2026-12-19": 2
   },
   "Adesanya": {
@@ -4814,22 +4990,10 @@
   "Schaub": {
    "2026-12-19": 2
   },
-  "Poor": {
-   "2026-12-19": 2
-  },
-  "Right": {
-   "2026-12-19": 2
-  },
-  "Hamilton": {
-   "2026-12-19": 2
-  },
   "Felony": {
    "2026-12-19": 2
   },
   "Pride": {
-   "2026-12-19": 2
-  },
-  "Executive": {
    "2026-12-19": 2
   },
   "Study": {
@@ -4859,9 +5023,6 @@
   "Takes": {
    "2026-12-19": 2
   },
-  "Group": {
-   "2026-12-19": 2
-  },
   "Race": {
    "2026-12-19": 2
   },
@@ -4889,16 +5050,10 @@
   "Signed": {
    "2026-12-19": 2
   },
-  "Under": {
-   "2026-12-19": 2
-  },
   "Universal": {
    "2026-12-19": 2
   },
   "Breaks": {
-   "2026-12-19": 2
-  },
-  "Premiere": {
    "2026-12-19": 2
   },
   "Rowling": {
@@ -4916,16 +5071,10 @@
   "Ethereum": {
    "2026-12-19": 2
   },
-  "Dozens": {
-   "2026-12-19": 2
-  },
   "Breather": {
    "2026-12-19": 2
   },
   "Bust": {
-   "2026-12-19": 2
-  },
-  "Looms": {
    "2026-12-19": 2
   },
   "Ninja": {
@@ -4961,12 +5110,6 @@
   "Suddenly": {
    "2026-12-19": 2
   },
-  "MacKenzie": {
-   "2026-12-19": 2
-  },
-  "Scott": {
-   "2026-12-19": 2
-  },
   "Continue": {
    "2026-12-19": 2
   },
@@ -4998,9 +5141,6 @@
    "2026-12-19": 2
   },
   "Eyes": {
-   "2026-12-19": 2
-  },
-  "Spinoff": {
    "2026-12-19": 2
   },
   "Volvo": {
@@ -5165,9 +5305,6 @@
   "Story": {
    "2026-12-19": 2
   },
-  "Reality": {
-   "2026-12-19": 2
-  },
   "Utility": {
    "2026-12-19": 2
   },
@@ -5201,9 +5338,6 @@
   "Dell": {
    "2026-12-19": 2
   },
-  "Summit": {
-   "2026-12-19": 2
-  },
   "Leader": {
    "2026-12-19": 2
   },
@@ -5231,9 +5365,6 @@
   "Positions": {
    "2026-12-19": 2
   },
-  "Plan": {
-   "2026-12-19": 2
-  },
   "Rich": {
    "2026-12-19": 2
   },
@@ -5256,12 +5387,6 @@
    "2026-12-19": 2
   },
   "Might": {
-   "2026-12-19": 2
-  },
-  "Override": {
-   "2026-12-19": 2
-  },
-  "Thinks": {
    "2026-12-19": 2
   },
   "Millions": {
@@ -5351,9 +5476,6 @@
   "Clayton": {
    "2026-12-19": 2
   },
-  "Before": {
-   "2026-12-19": 2
-  },
   "Capture": {
    "2026-12-19": 2
   },
@@ -5379,12 +5501,6 @@
    "2026-12-19": 2
   },
   "Open-Source": {
-   "2026-12-19": 2
-  },
-  "Problem": {
-   "2026-12-19": 2
-  },
-  "Chance": {
    "2026-12-19": 2
   },
   "Sleeping": {
@@ -5456,18 +5572,6 @@
   "Quinn": {
    "2026-12-19": 2
   },
-  "Besieged": {
-   "2026-12-19": 2
-  },
-  "Budget": {
-   "2026-12-19": 2
-  },
-  "Election-Year": {
-   "2026-12-19": 2
-  },
-  "Fiscal": {
-   "2026-12-19": 2
-  },
   "Deface": {
    "2026-12-19": 2
   },
@@ -5522,9 +5626,6 @@
   "Israeli": {
    "2026-12-19": 2
   },
-  "King": {
-   "2026-12-19": 2
-  },
   "France": {
    "2026-12-19": 2
   },
@@ -5556,9 +5657,6 @@
    "2026-12-19": 2
   },
   "Cancels": {
-   "2026-12-19": 2
-  },
-  "Game": {
    "2026-12-19": 2
   },
   "Made": {
@@ -5600,9 +5698,6 @@
   "Young": {
    "2026-12-19": 2
   },
-  "Montana": {
-   "2026-12-19": 2
-  },
   "Dijk": {
    "2026-12-19": 2
   },
@@ -5610,9 +5705,6 @@
    "2026-12-19": 2
   },
   "Surf": {
-   "2026-12-19": 2
-  },
-  "Tour": {
    "2026-12-19": 2
   },
   "Phillips": {
@@ -5624,19 +5716,7 @@
   "McManus": {
    "2026-12-19": 2
   },
-  "Londonderry": {
-   "2026-12-19": 2
-  },
-  "Pizzagate": {
-   "2026-12-19": 2
-  },
   "Pentagon": {
-   "2026-12-19": 2
-  },
-  "Praises": {
-   "2026-12-19": 2
-  },
-  "Running": {
    "2026-12-19": 2
   },
   "USAID": {
@@ -5666,9 +5746,6 @@
   "Spars": {
    "2026-12-19": 2
   },
-  "Sarah": {
-   "2026-12-19": 2
-  },
   "Strikes": {
    "2026-12-19": 2
   },
@@ -5681,16 +5758,7 @@
   "Residents": {
    "2026-12-19": 2
   },
-  "Fires": {
-   "2026-12-19": 2
-  },
   "Records": {
-   "2026-12-19": 2
-  },
-  "Water": {
-   "2026-12-19": 2
-  },
-  "Arkansas": {
    "2026-12-19": 2
   },
   "Named": {
@@ -5705,34 +5773,16 @@
   "Closer": {
    "2026-12-19": 2
   },
-  "Little": {
-   "2026-12-19": 2
-  },
-  "Five": {
-   "2026-12-19": 2
-  },
-  "Wasn": {
-   "2026-12-19": 2
-  },
-  "Millionaire": {
-   "2026-12-19": 2
-  },
   "Play": {
    "2026-12-19": 2
   },
   "Hosts": {
    "2026-12-19": 2
   },
-  "Plans": {
-   "2026-12-19": 2
-  },
   "Rising": {
    "2026-12-19": 2
   },
   "Matter": {
-   "2026-12-19": 2
-  },
-  "Veto": {
    "2026-12-19": 2
   },
   "Want": {
@@ -5750,16 +5800,10 @@
   "Miss": {
    "2026-12-19": 2
   },
-  "Music": {
-   "2026-12-19": 2
-  },
   "Shouldn": {
    "2026-12-19": 2
   },
   "Tells": {
-   "2026-12-19": 2
-  },
-  "Crime": {
    "2026-12-19": 2
   },
   "ChatGPT": {
@@ -5774,28 +5818,10 @@
   "Compute": {
    "2026-12-19": 2
   },
-  "Ellison": {
-   "2026-12-19": 2
-  },
   "Hold": {
    "2026-12-19": 2
   },
   "Bills": {
-   "2026-12-19": 2
-  },
-  "Brings": {
-   "2026-12-19": 2
-  },
-  "Doomsday": {
-   "2026-12-19": 2
-  },
-  "Jacky": {
-   "2026-12-19": 2
-  },
-  "Reportedly": {
-   "2026-12-19": 2
-  },
-  "Shift": {
    "2026-12-19": 2
   },
   "Hours": {
@@ -5804,16 +5830,10 @@
   "Free": {
    "2026-12-19": 2
   },
-  "Collaboration": {
-   "2026-12-19": 2
-  },
   "James": {
    "2026-12-19": 2
   },
   "Finding": {
-   "2026-12-19": 2
-  },
-  "Plus": {
    "2026-12-19": 2
   },
   "Northwest": {
@@ -5828,9 +5848,6 @@
   "Japan": {
    "2026-12-19": 2
   },
-  "Hits": {
-   "2026-12-19": 2
-  },
   "Quits": {
    "2026-12-19": 2
   },
@@ -5840,22 +5857,13 @@
   "Serie": {
    "2026-12-19": 2
   },
-  "Sanders": {
-   "2026-12-19": 2
-  },
   "Again": {
    "2026-12-19": 2
   },
   "Ally": {
    "2026-12-19": 2
   },
-  "Once": {
-   "2026-12-19": 2
-  },
   "Broken": {
-   "2026-12-19": 2
-  },
-  "Considering": {
    "2026-12-19": 2
   },
   "Lies": {
@@ -5871,9 +5879,6 @@
    "2026-12-19": 2
   },
   "Coach": {
-   "2026-12-19": 2
-  },
-  "Career": {
    "2026-12-19": 2
   },
   "TrueCrimeStories": {
@@ -5972,9 +5977,6 @@
   "Round": {
    "2026-12-19": 2
   },
-  "Jansing": {
-   "2026-12-19": 2
-  },
   "Without": {
    "2026-12-19": 2
   },
@@ -5982,9 +5984,6 @@
    "2026-12-19": 2
   },
   "Squad": {
-   "2026-12-19": 2
-  },
-  "Officer": {
    "2026-12-19": 2
   },
   "Preserves": {
@@ -6047,6 +6046,324 @@
   "Zerbi": {
    "2026-12-19": 2
   },
+  "Them": {
+   "2026-12-19": 2
+  },
+  "Makes": {
+   "2026-12-19": 2
+  },
+  "Britain": {
+   "2026-12-19": 2
+  },
+  "Think": {
+   "2026-12-19": 2
+  },
+  "Helium": {
+   "2026-12-19": 2
+  },
+  "Hydrogen": {
+   "2026-12-19": 2
+  },
+  "Jackson": {
+   "2026-12-19": 2
+  },
+  "Blanche": {
+   "2026-12-19": 2
+  },
+  "Bovino": {
+   "2026-12-19": 2
+  },
+  "Force": {
+   "2026-12-19": 2
+  },
+  "Attempt": {
+   "2026-12-19": 2
+  },
+  "Until": {
+   "2026-12-19": 2
+  },
+  "Find": {
+   "2026-12-19": 2
+  },
+  "Transparency": {
+   "2026-12-19": 2
+  },
+  "Harry": {
+   "2026-12-19": 2
+  },
+  "Potter": {
+   "2026-12-19": 2
+  },
+  "Farmers": {
+   "2026-12-19": 2
+  },
+  "Desperate": {
+   "2026-12-19": 2
+  },
+  "Fails": {
+   "2026-12-19": 2
+  },
+  "Boom": {
+   "2026-12-19": 2
+  },
+  "Giving": {
+   "2026-12-19": 2
+  },
+  "Growing": {
+   "2026-12-19": 2
+  },
+  "Disappearing": {
+   "2026-12-19": 2
+  },
+  "Movies": {
+   "2026-12-19": 2
+  },
+  "Private": {
+   "2026-12-19": 2
+  },
+  "Tracker": {
+   "2026-12-19": 2
+  },
+  "Born": {
+   "2026-12-19": 2
+  },
+  "Multiverse": {
+   "2026-12-19": 2
+  },
+  "Online": {
+   "2026-12-19": 2
+  },
+  "Away": {
+   "2026-12-19": 2
+  },
+  "Economy": {
+   "2026-12-19": 2
+  },
+  "Holding": {
+   "2026-12-19": 2
+  },
+  "Fort": {
+   "2026-12-19": 2
+  },
+  "Taylor": {
+   "2026-12-19": 2
+  },
+  "Announces": {
+   "2026-12-19": 2
+  },
+  "Derry": {
+   "2026-12-19": 2
+  },
+  "Never": {
+   "2026-12-19": 2
+  },
+  "Responds": {
+   "2026-12-19": 2
+  },
+  "OddlySatisfying": {
+   "2026-12-19": 2
+  },
+  "Theatre": {
+   "2026-12-19": 2
+  },
+  "Newsom": {
+   "2026-12-19": 2
+  },
+  "Wesleyan": {
+   "2026-12-19": 2
+  },
+  "Christian": {
+   "2026-12-19": 2
+  },
+  "Nala": {
+   "2026-12-19": 2
+  },
+  "OnlyFans": {
+   "2026-12-19": 2
+  },
+  "Doing": {
+   "2026-12-19": 2
+  },
+  "Erika": {
+   "2026-12-19": 2
+  },
+  "Writer": {
+   "2026-12-19": 2
+  },
+  "Sadly": {
+   "2026-12-19": 2
+  },
+  "Overrides": {
+   "2026-12-19": 2
+  },
+  "Diversion": {
+   "2026-12-19": 2
+  },
+  "Firms": {
+   "2026-12-19": 2
+  },
+  "Probe": {
+   "2026-12-19": 2
+  },
+  "Sanctioned": {
+   "2026-12-19": 2
+  },
+  "Chronicle": {
+   "2026-12-19": 2
+  },
+  "Dortmund": {
+   "2026-12-19": 2
+  },
+  "Leipzig": {
+   "2026-12-19": 2
+  },
+  "Presidential": {
+   "2026-12-19": 1
+  },
+  "Megaspeed": {
+   "2026-12-19": 1
+  },
+  "Partners": {
+   "2026-12-19": 1
+  },
+  "Jersey": {
+   "2026-12-19": 1
+  },
+  "Prediction": {
+   "2026-12-19": 1
+  },
+  "Miller": {
+   "2026-12-19": 1
+  },
+  "Stunned": {
+   "2026-12-19": 1
+  },
+  "Party": {
+   "2026-12-19": 1
+  },
+  "Duties": {
+   "2026-12-19": 1
+  },
+  "Privately": {
+   "2026-12-19": 1
+  },
+  "Traffic": {
+   "2026-12-19": 1
+  },
+  "Seeks": {
+   "2026-12-19": 1
+  },
+  "False": {
+   "2026-12-19": 1
+  },
+  "Effect": {
+   "2026-12-19": 1
+  },
+  "French": {
+   "2026-12-19": 1
+  },
+  "Poor": {
+   "2026-12-19": 1
+  },
+  "Right": {
+   "2026-12-19": 1
+  },
+  "Hamilton": {
+   "2026-12-19": 1
+  },
+  "Dozens": {
+   "2026-12-19": 1
+  },
+  "Looms": {
+   "2026-12-19": 1
+  },
+  "Spinoff": {
+   "2026-12-19": 1
+  },
+  "Besieged": {
+   "2026-12-19": 1
+  },
+  "Budget": {
+   "2026-12-19": 1
+  },
+  "Election-Year": {
+   "2026-12-19": 1
+  },
+  "Fiscal": {
+   "2026-12-19": 1
+  },
+  "Londonderry": {
+   "2026-12-19": 1
+  },
+  "Pizzagate": {
+   "2026-12-19": 1
+  },
+  "Praises": {
+   "2026-12-19": 1
+  },
+  "Running": {
+   "2026-12-19": 1
+  },
+  "Sarah": {
+   "2026-12-19": 1
+  },
+  "Water": {
+   "2026-12-19": 1
+  },
+  "Arkansas": {
+   "2026-12-19": 1
+  },
+  "Five": {
+   "2026-12-19": 1
+  },
+  "Wasn": {
+   "2026-12-19": 1
+  },
+  "Millionaire": {
+   "2026-12-19": 1
+  },
+  "Plans": {
+   "2026-12-19": 1
+  },
+  "Music": {
+   "2026-12-19": 1
+  },
+  "Crime": {
+   "2026-12-19": 1
+  },
+  "Ellison": {
+   "2026-12-19": 1
+  },
+  "Brings": {
+   "2026-12-19": 1
+  },
+  "Reportedly": {
+   "2026-12-19": 1
+  },
+  "Shift": {
+   "2026-12-19": 1
+  },
+  "Collaboration": {
+   "2026-12-19": 1
+  },
+  "Plus": {
+   "2026-12-19": 1
+  },
+  "Sanders": {
+   "2026-12-19": 1
+  },
+  "Once": {
+   "2026-12-19": 1
+  },
+  "Considering": {
+   "2026-12-19": 1
+  },
+  "Career": {
+   "2026-12-19": 1
+  },
+  "Jansing": {
+   "2026-12-19": 1
+  },
   "Nick": {
    "2026-12-19": 1
   },
@@ -6054,12 +6371,6 @@
    "2026-12-19": 1
   },
   "Iowa": {
-   "2026-12-19": 1
-  },
-  "Jeopardizes": {
-   "2026-12-19": 1
-  },
-  "Tool": {
    "2026-12-19": 1
   },
   "Milwaukee": {
@@ -6080,25 +6391,10 @@
   "Smith": {
    "2026-12-19": 1
   },
-  "Them": {
-   "2026-12-19": 1
-  },
   "Clash": {
    "2026-12-19": 1
   },
   "Experience": {
-   "2026-12-19": 1
-  },
-  "Alleges": {
-   "2026-12-19": 1
-  },
-  "Safety": {
-   "2026-12-19": 1
-  },
-  "Broadcom": {
-   "2026-12-19": 1
-  },
-  "Meta": {
    "2026-12-19": 1
   },
   "Buys": {
@@ -6116,13 +6412,7 @@
   "Weekly": {
    "2026-12-19": 1
   },
-  "Makes": {
-   "2026-12-19": 1
-  },
   "Skin": {
-   "2026-12-19": 1
-  },
-  "Senate": {
    "2026-12-19": 1
   },
   "Others": {
@@ -6143,13 +6433,7 @@
   "Texts": {
    "2026-12-19": 1
   },
-  "Britain": {
-   "2026-12-19": 1
-  },
   "Goals": {
-   "2026-12-19": 1
-  },
-  "Think": {
    "2026-12-19": 1
   },
   "Does": {
@@ -6170,12 +6454,6 @@
   "Lead": {
    "2026-12-19": 1
   },
-  "Helium": {
-   "2026-12-19": 1
-  },
-  "Hydrogen": {
-   "2026-12-19": 1
-  },
   "Playoff": {
    "2026-12-19": 1
   },
@@ -6189,9 +6467,6 @@
    "2026-12-19": 1
   },
   "Siro": {
-   "2026-12-19": 1
-  },
-  "Jackson": {
    "2026-12-19": 1
   },
   "DeSantis": {
@@ -6281,16 +6556,7 @@
   "MAHA": {
    "2026-12-19": 1
   },
-  "Jeffrey": {
-   "2026-12-19": 1
-  },
-  "Blanche": {
-   "2026-12-19": 1
-  },
   "Absolutely": {
-   "2026-12-19": 1
-  },
-  "Bovino": {
    "2026-12-19": 1
   },
   "Favorite": {
@@ -6300,9 +6566,6 @@
    "2026-12-19": 1
   },
   "Rabbi": {
-   "2026-12-19": 1
-  },
-  "Truth": {
    "2026-12-19": 1
   },
   "Square": {
@@ -6806,9 +7069,6 @@
   "Blue": {
    "2026-12-19": 1
   },
-  "Force": {
-   "2026-12-19": 1
-  },
   "Rants": {
    "2026-12-19": 1
   },
@@ -6852,9 +7112,6 @@
    "2026-12-19": 1
   },
   "Testosterone": {
-   "2026-12-19": 1
-  },
-  "Attempt": {
    "2026-12-19": 1
   },
   "Defund": {
@@ -6953,9 +7210,6 @@
   "Sex-Verification": {
    "2026-12-19": 1
   },
-  "Until": {
-   "2026-12-19": 1
-  },
   "Finished": {
    "2026-12-19": 1
   },
@@ -6969,9 +7223,6 @@
    "2026-12-19": 1
   },
   "Doctors": {
-   "2026-12-19": 1
-  },
-  "Find": {
    "2026-12-19": 1
   },
   "Parents": {
@@ -7025,9 +7276,6 @@
   "Towards": {
    "2026-12-19": 1
   },
-  "Transparency": {
-   "2026-12-19": 1
-  },
   "Putting": {
    "2026-12-19": 1
   },
@@ -7040,13 +7288,7 @@
   "Declining": {
    "2026-12-19": 1
   },
-  "Harry": {
-   "2026-12-19": 1
-  },
   "London": {
-   "2026-12-19": 1
-  },
-  "Potter": {
    "2026-12-19": 1
   },
   "Silence": {
@@ -7092,9 +7334,6 @@
    "2026-12-19": 1
   },
   "Aurascape": {
-   "2026-12-19": 1
-  },
-  "Social": {
    "2026-12-19": 1
   },
   "Heritage": {
@@ -7179,9 +7418,6 @@
    "2026-12-19": 1
   },
   "Jerusalem": {
-   "2026-12-19": 1
-  },
-  "Post": {
    "2026-12-19": 1
   },
   "Greece": {
@@ -7475,9 +7711,6 @@
   "Eliminates": {
    "2026-12-19": 1
   },
-  "Farmers": {
-   "2026-12-19": 1
-  },
   "Shutdown": {
    "2026-12-19": 1
   },
@@ -7550,9 +7783,6 @@
   "Degradation": {
    "2026-12-19": 1
   },
-  "Desperate": {
-   "2026-12-19": 1
-  },
   "Proposals": {
    "2026-12-19": 1
   },
@@ -7596,9 +7826,6 @@
    "2026-12-19": 1
   },
   "Didn": {
-   "2026-12-19": 1
-  },
-  "Fails": {
    "2026-12-19": 1
   },
   "Many": {
@@ -7668,9 +7895,6 @@
    "2026-12-19": 1
   },
   "Beginning": {
-   "2026-12-19": 1
-  },
-  "Boom": {
    "2026-12-19": 1
   },
   "Conservation": {
@@ -7772,9 +7996,6 @@
   "NGOs": {
    "2026-12-19": 1
   },
-  "Giving": {
-   "2026-12-19": 1
-  },
   "Hans": {
    "2026-12-19": 1
   },
@@ -7815,9 +8036,6 @@
    "2026-12-19": 1
   },
   "Yang": {
-   "2026-12-19": 1
-  },
-  "Growing": {
    "2026-12-19": 1
   },
   "Reach": {
@@ -7863,9 +8081,6 @@
    "2026-12-19": 1
   },
   "Dream": {
-   "2026-12-19": 1
-  },
-  "Jamie": {
    "2026-12-19": 1
   },
   "Risks": {
@@ -8003,9 +8218,6 @@
   "Racial": {
    "2026-12-19": 1
   },
-  "Disappearing": {
-   "2026-12-19": 1
-  },
   "Mysteriously": {
    "2026-12-19": 1
   },
@@ -8018,9 +8230,6 @@
   "Drags": {
    "2026-12-19": 1
   },
-  "Hate": {
-   "2026-12-19": 1
-  },
   "LEGO": {
    "2026-12-19": 1
   },
@@ -8028,9 +8237,6 @@
    "2026-12-19": 1
   },
   "Theme": {
-   "2026-12-19": 1
-  },
-  "Movies": {
    "2026-12-19": 1
   },
   "Blockade": {
@@ -8121,9 +8327,6 @@
    "2026-12-19": 1
   },
   "Sea-Tac": {
-   "2026-12-19": 1
-  },
-  "Vetoes": {
    "2026-12-19": 1
   },
   "Note": {
@@ -8435,12 +8638,6 @@
   "Tightens": {
    "2026-12-19": 1
   },
-  "Private": {
-   "2026-12-19": 1
-  },
-  "Tracker": {
-   "2026-12-19": 1
-  },
   "AutoSpies": {
    "2026-12-19": 1
   },
@@ -8538,9 +8735,6 @@
    "2026-12-19": 1
   },
   "Basquiat": {
-   "2026-12-19": 1
-  },
-  "Born": {
    "2026-12-19": 1
   },
   "Bowl-Level": {
@@ -8681,9 +8875,6 @@
   "Gracias": {
    "2026-12-19": 1
   },
-  "Charlie": {
-   "2026-12-19": 1
-  },
   "Munger": {
    "2026-12-19": 1
   },
@@ -8754,9 +8945,6 @@
    "2026-12-19": 1
   },
   "Held": {
-   "2026-12-19": 1
-  },
-  "Philanthropy": {
    "2026-12-19": 1
   },
   "Pitching": {
@@ -8964,9 +9152,6 @@
    "2026-12-19": 1
   },
   "Brooklyn": {
-   "2026-12-19": 1
-  },
-  "Liang": {
    "2026-12-19": 1
   },
   "Wi-Fi": {
@@ -9215,9 +9400,6 @@
   "Sequel": {
    "2026-12-19": 1
   },
-  "Multiverse": {
-   "2026-12-19": 1
-  },
   "Obsession": {
    "2026-12-19": 1
   },
@@ -9249,9 +9431,6 @@
    "2026-12-19": 1
   },
   "Lands": {
-   "2026-12-19": 1
-  },
-  "Online": {
    "2026-12-19": 1
   },
   "Sits": {
@@ -9536,9 +9715,6 @@
   "Astronomer": {
    "2026-12-19": 1
   },
-  "Away": {
-   "2026-12-19": 1
-  },
   "Looked": {
    "2026-12-19": 1
   },
@@ -9701,9 +9877,6 @@
   "Monitor": {
    "2026-12-19": 1
   },
-  "Economy": {
-   "2026-12-19": 1
-  },
   "Leaving": {
    "2026-12-19": 1
   },
@@ -9750,9 +9923,6 @@
    "2026-12-19": 1
   },
   "Encourage": {
-   "2026-12-19": 1
-  },
-  "Holding": {
    "2026-12-19": 1
   },
   "Denuclearization": {
@@ -9938,9 +10108,6 @@
   "Baltimore": {
    "2026-12-19": 1
   },
-  "Fort": {
-   "2026-12-19": 1
-  },
   "Andoni": {
    "2026-12-19": 1
   },
@@ -9998,9 +10165,6 @@
   "Streaming": {
    "2026-12-19": 1
   },
-  "Taylor": {
-   "2026-12-19": 1
-  },
   "Wait": {
    "2026-12-19": 1
   },
@@ -10014,9 +10178,6 @@
    "2026-12-19": 1
   },
   "Pipeline": {
-   "2026-12-19": 1
-  },
-  "Announces": {
    "2026-12-19": 1
   },
   "Cass": {
@@ -10119,9 +10280,6 @@
    "2026-12-19": 1
   },
   "Parked": {
-   "2026-12-19": 1
-  },
-  "Derry": {
    "2026-12-19": 1
   },
   "Minus": {
@@ -10259,9 +10417,6 @@
   "Not-So-Secret": {
    "2026-12-19": 1
   },
-  "Never": {
-   "2026-12-19": 1
-  },
   "Rhodes": {
    "2026-12-19": 1
   },
@@ -10296,9 +10451,6 @@
    "2026-12-19": 1
   },
   "Comments": {
-   "2026-12-19": 1
-  },
-  "Responds": {
    "2026-12-19": 1
   },
   "Doesn": {
@@ -10377,9 +10529,6 @@
    "2026-12-19": 1
   },
   "Kiki": {
-   "2026-12-19": 1
-  },
-  "OddlySatisfying": {
    "2026-12-19": 1
   },
   "Armas": {
@@ -10517,9 +10666,6 @@
   "Influential": {
    "2026-12-19": 1
   },
-  "Media": {
-   "2026-12-19": 1
-  },
   "Sudden": {
    "2026-12-19": 1
   },
@@ -10539,9 +10685,6 @@
    "2026-12-19": 1
   },
   "Captain": {
-   "2026-12-19": 1
-  },
-  "Kirk": {
    "2026-12-19": 1
   },
   "Butt": {
@@ -10695,9 +10838,6 @@
    "2026-12-19": 1
   },
   "Stage": {
-   "2026-12-19": 1
-  },
-  "Theatre": {
    "2026-12-19": 1
   },
   "Mache": {
@@ -10950,9 +11090,6 @@
    "2026-12-19": 1
   },
   "Capitol": {
-   "2026-12-19": 1
-  },
-  "Newsom": {
    "2026-12-19": 1
   },
   "Partner": {
@@ -11270,18 +11407,497 @@
   "All-America": {
    "2026-12-19": 1
   },
-  "Wesleyan": {
-   "2026-12-19": 1
-  },
-  "Christian": {
-   "2026-12-19": 1
-  },
   "Premier": {
+   "2026-12-19": 1
+  },
+  "Eileen": {
+   "2026-12-19": 1
+  },
+  "Houston": {
+   "2026-12-19": 1
+  },
+  "Feature": {
+   "2026-12-19": 1
+  },
+  "Student": {
+   "2026-12-19": 1
+  },
+  "Controversy": {
+   "2026-12-19": 1
+  },
+  "Ministry": {
+   "2026-12-19": 1
+  },
+  "Allegations": {
+   "2026-12-19": 1
+  },
+  "Antisemitism": {
+   "2026-12-19": 1
+  },
+  "Elle": {
+   "2026-12-19": 1
+  },
+  "Reeve": {
+   "2026-12-19": 1
+  },
+  "Tactics": {
+   "2026-12-19": 1
+  },
+  "Habitat": {
+   "2026-12-19": 1
+  },
+  "Seabird": {
+   "2026-12-19": 1
+  },
+  "Addresses": {
+   "2026-12-19": 1
+  },
+  "Christians": {
+   "2026-12-19": 1
+  },
+  "Criticism": {
+   "2026-12-19": 1
+  },
+  "Porn": {
+   "2026-12-19": 1
+  },
+  "Hidalgo": {
+   "2026-12-19": 1
+  },
+  "Homophobia": {
+   "2026-12-19": 1
+  },
+  "Path": {
+   "2026-12-19": 1
+  },
+  "Shadows": {
+   "2026-12-19": 1
+  },
+  "WNBA": {
+   "2026-12-19": 1
+  },
+  "Launch": {
+   "2026-12-19": 1
+  },
+  "Originals": {
+   "2026-12-19": 1
+  },
+  "Philosopher": {
+   "2026-12-19": 1
+  },
+  "Stone": {
+   "2026-12-19": 1
+  },
+  "Appoints": {
+   "2026-12-19": 1
+  },
+  "Toppol": {
+   "2026-12-19": 1
+  },
+  "POTUS": {
+   "2026-12-19": 1
+  },
+  "Dingbat": {
+   "2026-12-19": 1
+  },
+  "Project": {
+   "2026-12-19": 1
+  },
+  "Suncoast": {
+   "2026-12-19": 1
+  },
+  "View": {
+   "2026-12-19": 1
+  },
+  "Whorehouse": {
+   "2026-12-19": 1
+  },
+  "Explores": {
+   "2026-12-19": 1
+  },
+  "Spinning": {
+   "2026-12-19": 1
+  },
+  "Constitution": {
+   "2026-12-19": 1
+  },
+  "Technologies": {
+   "2026-12-19": 1
+  },
+  "Maher": {
+   "2026-12-19": 1
+  },
+  "Microsoft": {
+   "2026-12-19": 1
+  },
+  "Becomes": {
+   "2026-12-19": 1
+  },
+  "Unites": {
+   "2026-12-19": 1
+  },
+  "Jesse": {
+   "2026-12-19": 1
+  },
+  "Harp": {
+   "2026-12-19": 1
+  },
+  "Filing": {
+   "2026-12-19": 1
+  },
+  "Write": {
+   "2026-12-19": 1
+  },
+  "Crypto": {
+   "2026-12-19": 1
+  },
+  "Harsh": {
+   "2026-12-19": 1
+  },
+  "Pivot": {
+   "2026-12-19": 1
+  },
+  "Politics": {
+   "2026-12-19": 1
+  },
+  "Trumps": {
+   "2026-12-19": 1
+  },
+  "Winds": {
+   "2026-12-19": 1
+  },
+  "Rates": {
+   "2026-12-19": 1
+  },
+  "Unsupported": {
+   "2026-12-19": 1
+  },
+  "Prepare": {
+   "2026-12-19": 1
+  },
+  "Kennedy": {
+   "2026-12-19": 1
+  },
+  "Empty": {
+   "2026-12-19": 1
+  },
+  "Humiliation": {
+   "2026-12-19": 1
+  },
+  "Dead": {
+   "2026-12-19": 1
+  },
+  "Isenstadt": {
+   "2026-12-19": 1
+  },
+  "Weight": {
+   "2026-12-19": 1
+  },
+  "Camps": {
+   "2026-12-19": 1
+  },
+  "Child": {
+   "2026-12-19": 1
+  },
+  "Evil": {
+   "2026-12-19": 1
+  },
+  "HR-ification": {
+   "2026-12-19": 1
+  },
+  "Prison": {
+   "2026-12-19": 1
+  },
+  "Cory": {
+   "2026-12-19": 1
+  },
+  "Daughter": {
+   "2026-12-19": 1
+  },
+  "Details": {
+   "2026-12-19": 1
+  },
+  "Mills": {
+   "2026-12-19": 1
+  },
+  "Relationship": {
+   "2026-12-19": 1
+  },
+  "Sickening": {
+   "2026-12-19": 1
+  },
+  "Staffer": {
+   "2026-12-19": 1
+  },
+  "Wonderful": {
+   "2026-12-19": 1
+  },
+  "Normie": {
+   "2026-12-19": 1
+  },
+  "Revolt": {
+   "2026-12-19": 1
+  },
+  "Favreau": {
+   "2026-12-19": 1
+  },
+  "Bragging": {
+   "2026-12-19": 1
+  },
+  "Depression": {
+   "2026-12-19": 1
+  },
+  "Warrior": {
+   "2026-12-19": 1
+  },
+  "Wolf": {
+   "2026-12-19": 1
+  },
+  "Trumpism": {
+   "2026-12-19": 1
+  },
+  "Ugly": {
+   "2026-12-19": 1
+  },
+  "Disney": {
+   "2026-12-19": 1
+  },
+  "Iger": {
+   "2026-12-19": 1
+  },
+  "Reign": {
+   "2026-12-19": 1
+  },
+  "Tumultuous": {
+   "2026-12-19": 1
+  },
+  "Bless": {
+   "2026-12-19": 1
+  },
+  "Jerk": {
+   "2026-12-19": 1
+  },
+  "Cabinet": {
+   "2026-12-19": 1
+  },
+  "Entire": {
+   "2026-12-19": 1
+  },
+  "Stein": {
+   "2026-12-19": 1
+  },
+  "Throws": {
+   "2026-12-19": 1
+  },
+  "Chaos": {
+   "2026-12-19": 1
+  },
+  "Confusion": {
+   "2026-12-19": 1
+  },
+  "Dying": {
+   "2026-12-19": 1
+  },
+  "Bites": {
+   "2026-12-19": 1
+  },
+  "Cupp": {
+   "2026-12-19": 1
+  },
+  "Elliot": {
+   "2026-12-19": 1
+  },
+  "Haunt": {
+   "2026-12-19": 1
+  },
+  "Bodybuilder": {
+   "2026-12-19": 1
+  },
+  "Kilos": {
+   "2026-12-19": 1
+  },
+  "Meth": {
+   "2026-12-19": 1
+  },
+  "Nine": {
+   "2026-12-19": 1
+  },
+  "Proud": {
+   "2026-12-19": 1
+  },
+  "Collapses": {
+   "2026-12-19": 1
+  },
+  "Left": {
+   "2026-12-19": 1
+  },
+  "Imagine": {
+   "2026-12-19": 1
+  },
+  "Klein": {
+   "2026-12-19": 1
+  },
+  "Messages": {
+   "2026-12-19": 1
+  },
+  "Trio": {
+   "2026-12-19": 1
+  },
+  "Unhinged": {
+   "2026-12-19": 1
+  },
+  "Archive": {
+   "2026-12-19": 1
+  },
+  "Documents": {
+   "2026-12-19": 1
+  },
+  "Impossible": {
+   "2026-12-19": 1
+  },
+  "Older": {
+   "2026-12-19": 1
+  },
+  "Retiring": {
+   "2026-12-19": 1
+  },
+  "Gavin": {
+   "2026-12-19": 1
+  },
+  "Carnegie": {
+   "2026-12-19": 1
+  },
+  "Mellon": {
+   "2026-12-19": 1
+  },
+  "Education": {
+   "2026-12-19": 1
+  },
+  "Needs": {
+   "2026-12-19": 1
+  },
+  "Knight": {
+   "2026-12-19": 1
+  },
+  "Phil": {
+   "2026-12-19": 1
+  },
+  "Pittsburgh": {
+   "2026-12-19": 1
+  },
+  "Shapiro": {
+   "2026-12-19": 1
+  },
+  "Emerges": {
+   "2026-12-19": 1
+  },
+  "Options": {
+   "2026-12-19": 1
+  },
+  "Quickly": {
+   "2026-12-19": 1
+  },
+  "Retail": {
+   "2026-12-19": 1
+  },
+  "Bunker": {
+   "2026-12-19": 1
+  },
+  "Gilded": {
+   "2026-12-19": 1
+  },
+  "Vizcaya": {
+   "2026-12-19": 1
+  },
+  "Schurr": {
+   "2026-12-19": 1
+  },
+  "Marvel": {
+   "2026-12-19": 1
+  },
+  "Saga": {
+   "2026-12-19": 1
+  },
+  "Duterte": {
+   "2026-12-19": 1
+  },
+  "Rarest": {
+   "2026-12-19": 1
+  },
+  "Rediscovered": {
+   "2026-12-19": 1
+  },
+  "Sharks": {
+   "2026-12-19": 1
+  },
+  "YouTube": {
+   "2026-12-19": 1
+  },
+  "Heat": {
+   "2026-12-19": 1
+  },
+  "Recap": {
+   "2026-12-19": 1
+  },
+  "Takeaways": {
+   "2026-12-19": 1
+  },
+  "Giannis": {
+   "2026-12-19": 1
+  },
+  "Brad": {
+   "2026-12-19": 1
+  },
+  "Calgary": {
+   "2026-12-19": 1
+  },
+  "Lineup": {
+   "2026-12-19": 1
+  },
+  "Marchand": {
+   "2026-12-19": 1
+  },
+  "Return": {
+   "2026-12-19": 1
+  },
+  "Tkachuk": {
+   "2026-12-19": 1
+  },
+  "Cast": {
+   "2026-12-19": 1
+  },
+  "Frisco": {
+   "2026-12-19": 1
+  },
+  "Newest": {
+   "2026-12-19": 1
+  },
+  "BVB-Rot": {
+   "2026-12-19": 1
+  },
+  "Borussia": {
+   "2026-12-19": 1
+  },
+  "LIVE-Ticker": {
+   "2026-12-19": 1
+  },
+  "Jahresabschluss": {
+   "2026-12-19": 1
+  },
+  "Ticker": {
+   "2026-12-19": 1
+  },
+  "Druck": {
+   "2026-12-19": 1
+  },
+  "Title": {
+   "2026-12-19": 1
+  },
+  "Dublin": {
    "2026-12-19": 1
   }
  },
  "run_days": [
-  "2026-12-19",
   "2026-12-19"
  ],
  "outlets_seen": {
@@ -11333,55 +11949,80 @@
   "The Guardian": "2026-12-19",
   "The Telegraph": "2026-12-19",
   "The Times of India": "2026-12-19",
-  "appeal-democrat.com": "2026-12-19"
+  "appeal-democrat.com": "2026-12-19",
+  "AP News": "2026-12-19",
+  "Advocate.com": "2026-12-19",
+  "Bay Journal": "2026-12-19",
+  "Creepy Catalog": "2026-12-19",
+  "Digg": "2026-12-19",
+  "Donegal Daily": "2026-12-19",
+  "Federal Reserve": "2026-12-19",
+  "FourWeekMBA": "2026-12-19",
+  "Fox 59": "2026-12-19",
+  "Howl.link": "2026-12-19",
+  "NBC 5 Chicago": "2026-12-19",
+  "NFLTradeRumors.co": "2026-12-19",
+  "RTE.ie": "2026-12-19",
+  "The Bulwark": "2026-12-19",
+  "The Irish News": "2026-12-19",
+  "The New York Times": "2026-12-19",
+  "The Washington Post": "2026-12-19",
+  "TheStranger.com": "2026-12-19",
+  "Vietnam.vn": "2026-12-19",
+  "WBAL-TV": "2026-12-19",
+  "Waste Dive": "2026-12-19",
+  "https://www.opencampus.org/": "2026-12-19",
+  "thecomeback.com": "2026-12-19",
+  "thestranger.com": "2026-12-19"
  },
  "draws": {
-  "Sam Altman": 2,
-  "Sergey Brin": 2,
-  "Larry Page": 2,
+  "Sam Altman": 3,
+  "Sergey Brin": 3,
+  "Larry Page": 3,
   "Stephen Schwarzman": 2,
-  "David Sacks": 2,
-  "Elon Musk": 2
+  "David Sacks": 3,
+  "Elon Musk": 3,
+  "Ken Griffin": 1
  },
  "expected": {
-  "Elon Musk": 1.4129999999999998,
-  "Jeff Bezos": 0.646,
-  "Larry Page": 1.0939999999999999,
-  "Sergey Brin": 1.302,
-  "Mark Zuckerberg": 1.311,
-  "Michael Dell": 0.154,
-  "Steve Ballmer": 0.078,
-  "Rob Walton": 0.094,
-  "Larry Ellison": 0.216,
-  "Jensen Huang": 0.485,
-  "Bernard Arnault": 0.081,
-  "Carlos Slim Helu": 0.07,
-  "Changpeng Zhao": 0.087,
-  "Michael Bloomberg": 0.066,
-  "Bill Gates": 0.145,
-  "Mukesh Ambani": 0.068,
-  "Thomas Peterffy": 0.039,
-  "Julia Koch": 0.039,
-  "Charles Koch": 0.054000000000000006,
-  "Zhang Yiming": 0.059,
-  "Jeff Yass": 0.052,
-  "Gautam Adani": 0.035,
-  "Ma Huateng": 0.048,
-  "Masayoshi Son": 0.216,
-  "Ken Griffin": 0.032,
-  "Stephen Schwarzman": 0.046,
-  "Paolo Ardoino": 0.022,
-  "Miriam Adelson": 0.027999999999999997,
-  "Eduardo Saverin": 0.039,
-  "Eric Schmidt": 0.067,
-  "Sam Altman": 1.332,
-  "Peter Thiel": 0.37,
-  "Marc Andreessen": 0.178,
-  "David Sacks": 0.615,
-  "Alex Karp": 0.18,
-  "Dario Amodei": 0.999,
-  "Rupert Murdoch": 0.09,
-  "Jamie Dimon": 0.15
+  "Elon Musk": 2.109,
+  "Jeff Bezos": 0.999,
+  "Larry Page": 1.686,
+  "Sergey Brin": 1.949,
+  "Mark Zuckerberg": 1.9249999999999998,
+  "Michael Dell": 0.221,
+  "Steve Ballmer": 0.124,
+  "Rob Walton": 0.13,
+  "Larry Ellison": 0.373,
+  "Jensen Huang": 0.759,
+  "Bernard Arnault": 0.111,
+  "Carlos Slim Helu": 0.1,
+  "Changpeng Zhao": 0.125,
+  "Michael Bloomberg": 0.091,
+  "Bill Gates": 0.22499999999999998,
+  "Mukesh Ambani": 0.09,
+  "Thomas Peterffy": 0.059,
+  "Julia Koch": 0.057999999999999996,
+  "Charles Koch": 0.082,
+  "Zhang Yiming": 0.08499999999999999,
+  "Jeff Yass": 0.073,
+  "Gautam Adani": 0.05,
+  "Ma Huateng": 0.067,
+  "Masayoshi Son": 0.33,
+  "Ken Griffin": 0.043,
+  "Stephen Schwarzman": 0.081,
+  "Paolo Ardoino": 0.034999999999999996,
+  "Miriam Adelson": 0.041999999999999996,
+  "Eduardo Saverin": 0.052,
+  "Eric Schmidt": 0.09,
+  "Sam Altman": 1.995,
+  "Peter Thiel": 0.558,
+  "Marc Andreessen": 0.257,
+  "David Sacks": 0.925,
+  "Alex Karp": 0.254,
+  "Dario Amodei": 1.491,
+  "Rupert Murdoch": 0.129,
+  "Jamie Dimon": 0.22699999999999998
  },
  "cand_outlets": {
   "Deanna Strable": {
@@ -11404,86 +12045,88 @@
  "metrics": [
   {
    "date": "2026-12-19",
-   "items_today": 57,
-   "week_items": 56,
-   "outlets": 38,
-   "diversity": 0.932,
+   "items_today": 58,
+   "week_items": 58,
+   "outlets": 44,
+   "diversity": 0.958,
    "top_outlets": [
     [
      "Media Matters for America",
-     0.161
-    ],
-    [
-     "Fortune",
-     0.071
-    ],
-    [
-     "The Times of India",
-     0.054
-    ],
-    [
-     "NPR",
-     0.036
+     0.121
     ],
     [
      "Carbon Brief",
-     0.036
+     0.052
+    ],
+    [
+     "NPR",
+     0.034
+    ],
+    [
+     "The Times of India",
+     0.034
+    ],
+    [
+     "Waste Dive",
+     0.034
     ]
    ],
-   "repeat_rate": 0.111,
+   "repeat_rate": 0.107,
    "top_people": [
     [
      "Tucker Carlson",
-     0.036
+     0.034
     ],
     [
      "Elon Musk",
-     0.036
+     0.034
     ],
     [
-     "David Sacks",
-     0.036
+     "Sergey Brin",
+     0.034
     ],
     [
      "Sam Altman",
-     0.036
+     0.034
     ],
     [
-     "Jeff Bezos",
-     0.036
+     "David Sacks",
+     0.034
     ]
    ],
    "wildcard_share": 0.167,
    "new_outlets": [
-    "Axios",
-    "Bloomberg",
-    "BroadwayWorld",
-    "Daily Kos",
-    "Inside Higher Ed",
-    "KXAN Austin",
-    "Los Angeles Blade",
-    "Mediaite",
-    "Modern Ghana",
-    "NPR",
-    "Pluang",
-    "Politico",
-    "Reuters",
-    "South China Morning Post",
-    "The Guardian",
-    "The Telegraph",
-    "The Times of India",
-    "appeal-democrat.com"
+    "AP News",
+    "Advocate.com",
+    "Bay Journal",
+    "Creepy Catalog",
+    "Digg",
+    "Donegal Daily",
+    "Federal Reserve",
+    "FourWeekMBA",
+    "Fox 59",
+    "Howl.link",
+    "NBC 5 Chicago",
+    "NFLTradeRumors.co",
+    "RTE.ie",
+    "The Bulwark",
+    "The Irish News",
+    "The New York Times",
+    "The Washington Post",
+    "TheStranger.com",
+    "Vietnam.vn",
+    "WBAL-TV",
+    "Waste Dive",
+    "https://www.opencampus.org/",
+    "thecomeback.com",
+    "thestranger.com"
    ],
    "failed": [
-    "Truth Social (HTTPError: HTTP Error 403: Forbidden)",
-    "r/transgender (HTTPError: HTTP Error 404: Not Found)",
-    "r/Economics (HTTPError: HTTP Error 429: Too Many Requests)",
-    "r/climate (HTTPError: HTTP Error 429: Too Many Requests)",
-    "r/technology (HTTPError: HTTP Error 429: Too Many Requests)",
+    "gnews:site:fortune.com finance (HTTPError: HTTP Error 429: Too Many Requests)",
     "news-tab:gdelt:china (HTTPError: HTTP Error 429: Too Many Requests)",
     "news-tab:gdelt:germany (HTTPError: HTTP Error 429: Too Many Requests)",
     "news-tab:gdelt:france (HTTPError: HTTP Error 429: Too Many Requests)",
-    "gdelt:sourcecountry:philippines (HTTPError: HTTP Error 429: Too Many Requests)"
+    "gdelt:theme:MEDIA_SOCIAL (HTTPError: HTTP Error 429: Too Many Requests)"
    ]
   }
  ],
@@ -11503,6 +12146,10 @@
   {
    "date": "2026-12-19",
    "what": "\"Taiwan\" is spiking (2 headlines today); following it for 7 days"
+  },
+  {
+   "date": "2026-12-19",
+   "what": "anti-trans came up short 3 days running; added a search for \"transgender rights\" (from its fixed fallback) for 14 days"
   }
  ]
 }
