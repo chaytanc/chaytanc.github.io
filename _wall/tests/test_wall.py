@@ -428,3 +428,16 @@ def test_short_section_broadens_with_todays_news():
         _, st = wall.build(d, s, OLIG, st, fake_fetch({"carbonbrief": hot, "trending/rss": trend}))
     assert any(q["q"] == "Thwaites" for q in st["auto_queries"].get("climate", []))
     assert any("from today's news" in c["what"] for c in st["changes"])
+
+
+def test_news_tab_reads_searches_and_country_outlets():
+    calls = []
+
+    def fetch(url):
+        calls.append(url)
+        if "gdeltproject" in url:
+            return json.dumps({"articles": [{"title": "Beijing tightens chip export rules", "domain": "globaltimes.cn"}]}).encode()
+        return rss([("EU fines Meta over data transfers - Reuters", "", DAY)])
+    groups, titles = wall.news_tab({"gnews_queries": ["European Union"], "gdelt_countries": ["china"]}, fetch, "Dec 18, 2026", [])
+    assert "Beijing tightens chip export rules" in titles and "EU fines Meta over data transfers" in titles
+    assert any("sourcecountry%3Achina+sourcelang%3Aenglish" in u for u in calls)

@@ -107,7 +107,7 @@ watched_people:
 wildcards:
   count: 4
   gdelt_themes: [ENV_CLIMATECHANGE, LGBT, ECON_STOCKMARKET, MEDIA_SOCIAL]
-  gdelt_countries: [IN, NG, BR, MX, ZA, ID, PH, KE, TR, EG, AR, PK, BD, VN, CO, PL, UA, JP, KR, FR]
+  gdelt_countries: [india, nigeria, brazil, mexico, southafrica, indonesia, philippines, kenya, turkey, egypt, argentina, pakistan, bangladesh, vietnam, colombia, poland, ukraine, japan, southkorea, china]
   gnews_editions: [GB, IN, AU, NG, ZA, CA, IE, KE, PH, SG, NZ, GH]
 
 # How the job corrects itself. Every change it makes is logged in state.json
@@ -135,5 +135,12 @@ autotune:
   candidate_outlets: 3        # a new billionaire/founder/CEO name in this many outlets...
   candidate_days: 14          # ...within this many days joins the oligarch list at tier 4
   news_tab:                   # what everyone else is covering: used to broaden short sections,
-    gnews_sections: [TOP, NATION, WORLD, BUSINESS, TECHNOLOGY, SCIENCE]   # follow trending terms
-    trends_geos: [US, GB, IN]   # that match a section, and to count who's in the news
+                              # follow trending terms that match a section, and count who's in the news
+    gnews_sections: [TOP, NATION, WORLD, BUSINESS, TECHNOLOGY, SCIENCE]
+    gnews_queries: ["China", "European Union"]
+    # English-language outlets based in China and the EU's largest members. Google is blocked in
+    # mainland China, so Google Trends has little for it; GDELT monitors Chinese outlets directly.
+    gdelt_countries: [china, germany, france]
+    # Searches trending on Google in the US and Ireland (an English-speaking EU member, so its terms
+    # can be matched against our English section vocabularies).
+    trends_geos: [US, IE]

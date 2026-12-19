@@ -353,7 +353,8 @@ def read_trends(body):
 
 
 def news_tab(cfg, fetch, today_label, failed):
-    """Terms from Google News's own sections and Google Trends, each with the headlines around it.
+    """Terms from Google News's own sections and searches, English-language outlets in chosen countries
+    (via GDELT), and Google Trends, each with the headlines around it.
     Returns (term_groups, titles): term_groups is [(term, [headlines])]."""
     groups, titles = [], []
     for topic in cfg.get("gnews_sections", []):
@@ -366,6 +367,28 @@ def news_tab(cfg, fetch, today_label, failed):
                     groups.append((term, [title]))
         except Exception:
             failed.append(f"news-tab:{topic}")
+    for q in cfg.get("gnews_queries", []):
+        try:
+            for title, _, _, _ in read_feed({"gnews": q}, fetch, today_label):
+                titles.append(title)
+                for term in title_terms(title):
+                    groups.append((term, [title]))
+        except Exception:
+            failed.append(f"news-tab:{q}")
+    for country in cfg.get("gdelt_countries", []):
+        # English-language outlets based in that country (GDELT returns original-language titles otherwise)
+        try:
+            url = ("https://api.gdeltproject.org/api/v2/doc/doc?" + urllib.parse.urlencode(
+                {"query": f"sourcecountry:{country} sourcelang:english", "mode": "artlist", "format": "json",
+                 "maxrecords": 75, "timespan": "1d", "sort": "hybridrel"}))
+            for a in json.loads(fetch(url)).get("articles", []):
+                title = clean(a.get("title", ""))
+                if title:
+                    titles.append(title)
+                    for term in title_terms(title):
+                        groups.append((term, [title]))
+        except Exception:
+            failed.append(f"news-tab:gdelt:{country}")
     for geo in cfg.get("trends_geos", []):
         try:
             for term, heads in read_trends(fetch(f"https://trends.google.com/trending/rss?geo={geo}")):
