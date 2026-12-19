@@ -283,15 +283,25 @@ GDELT_GAP = 6.0   # seconds between GDELT requests; it throttles rapid ones
 _gdelt_last = [0.0]
 
 
+GDELT_RETRY = 30.0   # seconds to wait before the one retry after a 429
+
+
 def gdelt_get(fetch, url):
+    """GDELT throttles busy shared servers (GitHub's included): space requests out, and retry a 429 once."""
     import time
-    wait = _gdelt_last[0] + GDELT_GAP - time.monotonic()
-    if wait > 0:
-        time.sleep(wait)
-    try:
-        return fetch(url)
-    finally:
-        _gdelt_last[0] = time.monotonic()
+    for attempt in (0, 1):
+        wait = _gdelt_last[0] + GDELT_GAP - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        try:
+            return fetch(url)
+        except Exception as e:
+            if attempt == 0 and "429" in str(e):
+                time.sleep(GDELT_RETRY)
+                continue
+            raise
+        finally:
+            _gdelt_last[0] = time.monotonic()
 
 
 def http_fetch(url):
@@ -741,7 +751,7 @@ def build(today, sources, olig, state, fetch, sims=1000):
     for t in titles + nt_titles:
         for term in title_terms(t):
             tcount[term] = tcount.get(term, 0) + 1
-    runs = [d for d in st.get("run_days", []) if d >= _days_ago(today, METRIC_DAYS)][-METRIC_DAYS:]
+    runs = sorted({d for d in st.get("run_days", []) if d >= _days_ago(today, METRIC_DAYS) and d != today})[-METRIC_DAYS:]
     covered = {w.lower() for p in people for w in p.split()} | {q["q"].lower() for qs in auto_q.values() for q in qs}
     spikes = []
     for term, c in tcount.items():
@@ -812,7 +822,7 @@ def build(today, sources, olig, state, fetch, sims=1000):
         "seen": seen, "seen_tok": seen_tok, "pool": pool_out, "candidates": cands, "failed": failed,
         "fails": fails, "needs_attention": sorted(k for k, v in fails.items() if v >= tune.get("fail_disable", 5)),
         "boost": boost, "auto_queries": auto_q, "outlet_penalty": penalty, "person_penalty": ppen, "vocab": vocab, "short": short, "terms": terms,
-        "run_days": runs + [today], "outlets_seen": known_out, "draws": draws, "expected": expected,
+        "run_days": [d for d in runs if d != today] + [today], "outlets_seen": known_out, "draws": draws, "expected": expected,
         "cand_outlets": co, "auto_oligarchs": auto_olig, "metrics": metrics[-METRIC_DAYS:], "changes": log,
         "last_run": today,
     })

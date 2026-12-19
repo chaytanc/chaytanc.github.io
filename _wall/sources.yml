@@ -1,8 +1,9 @@
 # What the homepage wall pulls from. Edit freely; the daily job reads this file.
 #
 # Each section has quotas (how many of each kind land on the wall) and feeds.
-# A feed is an RSS url, a Google News search (gnews: "<query>"), a subreddit
-# (reddit: <name>) or a Bluesky profile (bsky: <handle>).
+# A feed is an RSS url, a Google News search (gnews: "<query>") or a Bluesky profile
+# (bsky: <handle>). Subreddits (reddit: <name>) are supported but Reddit throttles
+# GitHub's servers, so none are listed.
 # Each run fetches a random few feeds per section (fetch_per_section), favouring
 # ones that weren't used recently, so the wall doesn't hear the same voices daily.
 
@@ -26,10 +27,9 @@ sections:
       - gnews: "Nick Fuentes"
       - gnews: "manosphere"
       - gnews: "Andrew Tate"
-      - reddit: politics
       - {name: Lex Fridman Podcast, url: "https://lexfridman.com/feed/podcast/"}
-      # Trump's Truth Social posts, archived daily by UC Santa Barbara's American Presidency Project
-      - {name: Truth Social, url: "https://www.presidency.ucsb.edu/taxonomy/term/199/all/feed", speaker: Donald Trump}
+      # Trump's Truth Social posts, as news outlets quote them (UCSB's archive refuses automated requests)
+      - gnews: "Trump \"Truth Social\" post"
 
   anti_trans:
     label: anti-trans
@@ -39,7 +39,6 @@ sections:
       - gnews: "site:mediamatters.org trans"
       - {name: Erin in the Morning, url: "https://www.erininthemorning.com/feed"}
       - gnews: "anti-trans bills"
-      - reddit: transgender
 
   finance:
     label: finance
@@ -48,7 +47,6 @@ sections:
       - {name: Google News Business, url: "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en"}
       - {name: Federal Reserve, url: "https://www.federalreserve.gov/feeds/press_all.xml"}
       - gnews: "site:fortune.com finance"
-      - reddit: Economics
 
   climate:
     label: climate
@@ -59,7 +57,6 @@ sections:
       - gnews: "site:insideclimatenews.org"
       - gnews: "Copernicus climate"
       - gnews: "EPA"
-      - reddit: climate
 
   wealth:
     label: wealth
@@ -68,7 +65,6 @@ sections:
       - gnews: "wealth inequality"
       - gnews: "billionaires"
       - gnews: "site:thestranger.com Slog AM"
-      - reddit: technology
 
 # Oligarchs are sampled from oligarchs.json each day (see _about there); each drawn
 # person becomes a Google News search in this section.
