@@ -1991,37 +1991,7 @@
   "fetch": 0,
   "wildcards": 0
  },
- "auto_queries": {
-  "trending": [
-   {
-    "q": "Capehart",
-    "until": "2026-12-26",
-    "since": "2026-12-19"
-   },
-   {
-    "q": "Cook",
-    "until": "2026-12-26",
-    "since": "2026-12-19"
-   },
-   {
-    "q": "Tree",
-    "until": "2026-12-26",
-    "since": "2026-12-19"
-   },
-   {
-    "q": "Taiwan",
-    "until": "2026-12-26",
-    "since": "2026-12-19"
-   }
-  ],
-  "anti_trans": [
-   {
-    "q": "transgender rights",
-    "until": "2027-01-02",
-    "since": "2026-12-19"
-   }
-  ]
- },
+ "auto_queries": {},
  "outlet_penalty": {},
  "person_penalty": {},
  "vocab": {
