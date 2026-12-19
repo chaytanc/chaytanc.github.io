@@ -499,3 +499,35 @@ def test_wildcard_editions_use_the_world_section():
     s = json.loads(json.dumps(SOURCES)); s["wildcards"] = {"count": 1, "gnews_editions": ["GB"]}
     wall.build("2026-12-18", s, OLIG, {}, lambda u: urls.append(u) or rss([]))
     assert any("topic/WORLD" in u and "gl=GB" in u for u in urls)
+
+
+# ---------- fixes from the second run ----------
+
+def test_rerun_on_the_same_day_counts_the_day_once():
+    _, st = wall.build("2026-12-18", SOURCES, OLIG, {}, fake_fetch(PAGES))
+    _, st = wall.build("2026-12-18", SOURCES, OLIG, st, fake_fetch(PAGES))
+    _, st = wall.build("2026-12-18", SOURCES, OLIG, st, fake_fetch(PAGES))
+    assert st["run_days"] == ["2026-12-18"]
+
+
+def test_gdelt_429_is_retried_once():
+    calls = []
+
+    def fetch(url):
+        calls.append(url)
+        if len(calls) == 1:
+            raise OSError("HTTP Error 429: Too Many Requests")
+        return b'{"articles": []}'
+    assert wall.gdelt_get(fetch, "https://api.gdeltproject.org/x") == b'{"articles": []}'
+    assert len(calls) == 2
+
+
+def test_gdelt_other_errors_are_not_retried():
+    calls = []
+
+    def fetch(url):
+        calls.append(url)
+        raise OSError("HTTP Error 403: Forbidden")
+    with pytest.raises(OSError):
+        wall.gdelt_get(fetch, "https://api.gdeltproject.org/x")
+    assert len(calls) == 1
