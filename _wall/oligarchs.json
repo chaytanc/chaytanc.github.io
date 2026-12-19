@@ -20,7 +20,11 @@
   "multipliers": {
    "ai": 2.0
   },
-  "reserved_tier1_slots": 2
+  "reserved_tier1_slots": 2,
+  "exclude": [
+   "Warren Buffett"
+  ],
+  "exclude_note": "names that never become candidates or get auto-added (Warren Buffett died Dec 1, 2026)"
  },
  "people": [
   {

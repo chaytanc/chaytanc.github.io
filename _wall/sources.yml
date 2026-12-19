@@ -18,7 +18,7 @@ sections:
       - gnews: "site:isdglobal.org"
       - gnews: "site:gnet-research.org"
       - {name: The Bulwark, url: "https://www.thebulwark.com/feed"}
-      - gnews: "Joe Rogan"
+      - gnews: "Joe Rogan -UFC -MMA"
       - gnews: "Theo Von"
       - gnews: "Andrew Schulz"
       - gnews: "Tucker Carlson"

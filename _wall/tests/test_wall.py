@@ -413,7 +413,11 @@ def test_trend_matched_to_section_by_vocabulary():
 
 def test_relevant_trend_is_followed_irrelevant_ignored():
     s = tuned(news_tab={"trends_geos": ["US"]})
-    st = {"vocab": {"right_manosphere": {"nvidia": 9, "chips": 9, "china": 5, "huang": 5, "congress": 4}}}
+    vocab = {"right_manosphere": {"nvidia": 9, "chips": 9, "china": 5, "huang": 5, "congress": 4}}
+    # with no history yet, nothing is followed: day-one vocabularies are too thin to trust
+    _, st0 = wall.build("2026-12-18", s, OLIG, {"vocab": vocab}, fake_fetch({"trending/rss": TRENDS}))
+    assert not st0["auto_queries"].get("trending")
+    st = {"vocab": vocab, "run_days": ["2026-12-15", "2026-12-16", "2026-12-17"]}
     _, st = wall.build("2026-12-18", s, OLIG, st, fake_fetch({"trending/rss": TRENDS}))
     qs = [q["q"] for q in st["auto_queries"].get("trending", [])]
     assert "Megaspeed" in qs and "chiefs vs broncos" not in qs
@@ -441,3 +445,57 @@ def test_news_tab_reads_searches_and_country_outlets():
     groups, titles = wall.news_tab({"gnews_queries": ["European Union"], "gdelt_countries": ["china"]}, fetch, "Dec 18, 2026", [])
     assert "Beijing tightens chip export rules" in titles and "EU fines Meta over data transfers" in titles
     assert any("sourcecountry%3Achina+sourcelang%3Aenglish" in u for u in calls)
+
+
+
+# ---------- fixes from the first live run ----------
+
+def test_single_stray_headline_is_not_a_trend():
+    s = tuned(news_tab={"trends_geos": ["US"]})
+    one = b"""<rss><channel><item><title>Tree</title><ht:news_item><ht:news_item_title>Nvidia chips China Huang Congress tree</ht:news_item_title></ht:news_item></item></channel></rss>"""
+    st = {"vocab": {"right_manosphere": {"nvidia": 9, "chips": 9, "china": 5, "huang": 5, "congress": 4}},
+          "run_days": ["2026-12-15", "2026-12-16", "2026-12-17"]}
+    _, st = wall.build("2026-12-18", s, OLIG, st, fake_fetch({"trending/rss": one}))
+    assert "Tree" not in [q["q"] for q in st["auto_queries"].get("trending", [])]
+
+
+def test_name_like_spans_are_not_quotes():
+    for t in ['SCOTUS Refuses To Force Trans Sports Bans: "Sexual Urges"', 'EPA announces $60M in "Farmer-to-Farmer Grant Program" awards',
+              'Former White House "AI Czar" speaks', 'Williams says inflation "a Few More" months']:
+        assert wall.extract_quotes(t, "", "X", PEOPLE) == [], t
+    assert wall.extract_quotes('Musk on rival: "Yeah, That\'s Real"', "", "X", PEOPLE)  # punctuation: a real quote
+
+
+def test_unlisted_speaker_named_at_the_start():
+    qs = wall.extract_quotes('Enrique Tarrio: "I do have a White House press pass"', "", "Media Matters for America", PEOPLE)
+    assert qs[0][0] == "ENRIQUE TARRIO"
+    qs = wall.extract_quotes('Greg Bovino tells Steve Bannon "Will there be casualties? Absolutely."', "", "MMFA", PEOPLE + ["Steve Bannon"])
+    assert qs[0][0] == "STEVE BANNON"  # a listed name next to the quote still wins
+
+
+def test_context_drops_a_leading_ellipsis():
+    qs = wall.extract_quotes('"This is what the next two years are gonna look like": Nick Fuentes reacts to a verdict', "", "MMFA", PEOPLE)
+    assert qs[0][2] == "Nick Fuentes reacts to a verdict"
+
+
+def test_outlet_credited_quote_is_not_a_person():
+    q = ["MEDIA MATTERS FOR AMERICA", "He did this as a matter of principle", "Dec 19, 2026", "Newsmax guest on the veto"]
+    assert wall.people_in("quotes", q, PEOPLE) == []
+
+
+def test_failed_sources_say_why():
+    _, st = wall.build("2026-12-18", SOURCES, OLIG, {}, fake_fetch(PAGES, fail=("carbonbrief",)))
+    assert any(f.startswith("Carbon Brief (OSError: 403") for f in st["failed"])
+
+
+def test_excluded_names_never_become_candidates():
+    olig = json.loads(json.dumps(OLIG))
+    olig["_about"]["exclude"] = ["Warren Buffett"]
+    assert wall.find_candidates(["Billionaire Warren Buffett leaves estate"], olig) == []
+
+
+def test_wildcard_editions_use_the_world_section():
+    urls = []
+    s = json.loads(json.dumps(SOURCES)); s["wildcards"] = {"count": 1, "gnews_editions": ["GB"]}
+    wall.build("2026-12-18", s, OLIG, {}, lambda u: urls.append(u) or rss([]))
+    assert any("topic/WORLD" in u and "gl=GB" in u for u in urls)

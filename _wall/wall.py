@@ -81,6 +81,16 @@ def _speaker(text, start, people):
     return None
 
 
+SMALL = {"a", "an", "and", "of", "the", "to", "in", "on", "for", "or", "at", "by"}
+LEAD_RE = re.compile(r"^([A-Z][\w.'\-]+(?: [A-Z][\w.'\-]+){1,2})(?=:|\s+(?:says|said|argues|tells|warns|claims|calls|admits|reacts|slams)\b)")
+
+
+def name_like(q):
+    """A short span in title case ('Sexual Urges', 'AI Czar', 'Tax the Rich') is a name or a slogan, not a quote."""
+    words = q.split()
+    return len(words) <= 4 and not re.search(r"[.!?,]", q) and all(w[0].isupper() or w.lower() in SMALL for w in words if w)
+
+
 def extract_quotes(title, summary, outlet, people):
     """Quotes in quotation marks, 2-15 words, credited to a known person or else the outlet.
     Returns [SPEAKER, quote, context]."""
@@ -89,13 +99,19 @@ def extract_quotes(title, summary, outlet, people):
         for m in QUOTE_RE.finditer(text):
             q = next(g for g in m.groups() if g).strip().rstrip(",")
             n = len(q.split())
-            if not QUOTE_WORDS[0] <= n <= QUOTE_WORDS[1]:
+            if not QUOTE_WORDS[0] <= n <= QUOTE_WORDS[1] or name_like(q):
                 continue
             who = _speaker(text, m.start(), people)
+            if not who and from_title:
+                lead = LEAD_RE.match(text)
+                if lead and lead.end() <= m.start():
+                    who = lead.group(1)
             if from_title:
                 ctx = text.replace(m.group(0), "\u2026").strip()
                 if who and ctx.startswith(who):
                     ctx = ctx[len(who):].lstrip(" :,-\u2013\u2014")
+                if ctx.startswith("\u2026") and len(ctx) > 3:
+                    ctx = ctx.lstrip("\u2026 :,-\u2013\u2014")
                 if ctx.strip(" \u2026.:") == "":
                     ctx = title
             else:
@@ -178,7 +194,7 @@ def _known_terms(olig):
 
 
 def find_candidates(titles, olig):
-    known = _known_terms(olig)
+    known = _known_terms(olig) + olig["_about"].get("exclude", [])
     out = []
     for t in titles:
         for m in re.finditer(r"(?:[Bb]illionaire|[Cc]o-?[Ff]ounder|CEO|[Ff]ounder)\s+" + NAME, t):
@@ -257,6 +273,27 @@ def feed_key(f):
     return repr(f)
 
 
+def _why():
+    """A short reason for the exception being handled, for the failed-sources list."""
+    e = sys.exc_info()[1]
+    return f"{type(e).__name__}: {str(e)[:60]}" if e else "unknown"
+
+
+GDELT_GAP = 6.0   # seconds between GDELT requests; it throttles rapid ones
+_gdelt_last = [0.0]
+
+
+def gdelt_get(fetch, url):
+    import time
+    wait = _gdelt_last[0] + GDELT_GAP - time.monotonic()
+    if wait > 0:
+        time.sleep(wait)
+    try:
+        return fetch(url)
+    finally:
+        _gdelt_last[0] = time.monotonic()
+
+
 def http_fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": "chaytanc.github.io wall-feed (+https://chaytanc.github.io)"})
     with urllib.request.urlopen(req, timeout=20) as r:
@@ -292,22 +329,22 @@ def wildcards(cfg, n, rng, fetch, today_label, failed, fresh=lambda r: True):
             url = ("https://api.gdeltproject.org/api/v2/doc/doc?" + urllib.parse.urlencode(
                 {"query": q, "mode": "artlist", "format": "json", "maxrecords": 75, "timespan": "1d", "sort": "hybridrel"}))
             rows = []
-            for a in json.loads(fetch(url)).get("articles", []):
+            for a in json.loads(gdelt_get(fetch, url)).get("articles", []):
                 d = a.get("seendate", "")
                 date = f"{calendar.month_abbr[int(d[4:6])]} {int(d[6:8])}, {d[:4]}" if len(d) >= 8 else today_label
                 rows.append([a.get("domain", "GDELT"), clean(a.get("title", "")), date])
             rows = [r for r in rows if r[1] and fresh(r)]
             got = rng.sample(rows, min(n, len(rows)))
         except Exception:
-            failed.append(f"gdelt:{q}")
+            failed.append(f"gdelt:{q} ({_why()})")
     if len(got) < n and cfg.get("gnews_editions"):
         ed = rng.choice(cfg["gnews_editions"])
         try:
-            rows = [[o, t, d] for t, _, o, d in read_feed({"url": f"https://news.google.com/rss?hl=en-{ed}&gl={ed}&ceid={ed}:en"}, fetch, today_label)]
+            rows = [[o, t, d] for t, _, o, d in read_feed({"url": f"https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-{ed}&gl={ed}&ceid={ed}:en"}, fetch, today_label)]
             rows = [r for r in rows if fresh(r) and r not in got]
             got += rng.sample(rows, min(n - len(got), len(rows)))
         except Exception:
-            failed.append(f"gnews-edition:{ed}")
+            failed.append(f"gnews-edition:{ed} ({_why()})")
     return got
 
 
@@ -332,7 +369,7 @@ def people_in(kind, item, people):
     """Who an item is by or about: a quote's speaker, plus anyone named in its text."""
     text = " ".join(str(x) for x in item[:4] if isinstance(x, str))
     names = [n for n in people if re.search(r"\b" + re.escape(n) + r"\b", text, re.I)]
-    if kind == "quotes":
+    if kind == "quotes" and item[0].title() in {n.title() for n in people}:
         names.append(item[0].title())
     return sorted({n.title() for n in names})
 
@@ -366,7 +403,7 @@ def news_tab(cfg, fetch, today_label, failed):
                 for term in title_terms(title):
                     groups.append((term, [title]))
         except Exception:
-            failed.append(f"news-tab:{topic}")
+            failed.append(f"news-tab:{topic} ({_why()})")
     for q in cfg.get("gnews_queries", []):
         try:
             for title, _, _, _ in read_feed({"gnews": q}, fetch, today_label):
@@ -374,28 +411,28 @@ def news_tab(cfg, fetch, today_label, failed):
                 for term in title_terms(title):
                     groups.append((term, [title]))
         except Exception:
-            failed.append(f"news-tab:{q}")
+            failed.append(f"news-tab:{q} ({_why()})")
     for country in cfg.get("gdelt_countries", []):
         # English-language outlets based in that country (GDELT returns original-language titles otherwise)
         try:
             url = ("https://api.gdeltproject.org/api/v2/doc/doc?" + urllib.parse.urlencode(
                 {"query": f"sourcecountry:{country} sourcelang:english", "mode": "artlist", "format": "json",
                  "maxrecords": 75, "timespan": "1d", "sort": "hybridrel"}))
-            for a in json.loads(fetch(url)).get("articles", []):
+            for a in json.loads(gdelt_get(fetch, url)).get("articles", []):
                 title = clean(a.get("title", ""))
                 if title:
                     titles.append(title)
                     for term in title_terms(title):
                         groups.append((term, [title]))
         except Exception:
-            failed.append(f"news-tab:gdelt:{country}")
+            failed.append(f"news-tab:gdelt:{country} ({_why()})")
     for geo in cfg.get("trends_geos", []):
         try:
             for term, heads in read_trends(fetch(f"https://trends.google.com/trending/rss?geo={geo}")):
                 titles += heads
                 groups.append((term, heads))
         except Exception:
-            failed.append(f"trends:{geo}")
+            failed.append(f"trends:{geo} ({_why()})")
     return groups, titles
 
 
@@ -521,7 +558,7 @@ def build(today, sources, olig, state, fetch, sims=1000):
                 entries = read_feed(f, fetch, today_label)
                 fails[fk] = 0
             except Exception:
-                failed.append(feed_name(f) or fk)
+                failed.append(f"{feed_name(f) or fk} ({_why()})")
                 fails[fk] = fails.get(fk, 0) + 1
                 if fails[fk] == tune.get("fail_disable", 5):
                     changes.append(f"switched off {feed_name(f) or fk} after {fails[fk]} failed runs")
@@ -673,9 +710,13 @@ def build(today, sources, olig, state, fetch, sims=1000):
 
     # the news tab: today's top stories and trending searches, matched to sections by vocabulary
     vocab = update_vocab(st.get("vocab", {}), sec_titles)
-    nt_matches = {}
+    nt_matches, nt_sizes = {}, {}
+    # how many headlines stand behind each term: a trend's linked stories, or separate top stories naming it
     for term, heads in nt_groups:
-        sec_m, score = match_section(heads, {k: v for k, v in vocab.items() if k in sources["sections"]})
+        n_entries = sum(1 for t2, _ in nt_groups if t2 == term)
+        nt_sizes[term] = max(nt_sizes.get(term, 0), len(heads), n_entries)
+    for term, heads in nt_groups:
+        sec_m, score = match_section(heads, {k: v for k, v in vocab.items() if k in sources["sections"]}, min_shared=3)
         if sec_m:
             best = nt_matches.get(sec_m)
             if not best or score > best[1]:
@@ -709,9 +750,12 @@ def build(today, sources, olig, state, fetch, sims=1000):
         if len(runs) >= 3 and c >= trend_cfg.get("min_count", 5) and c >= trend_cfg.get("ratio", 3) * (mean + 1) and term.lower() not in covered:
             spikes.append((c / (mean + 1), term))
     # a trending search that matches one of our sections is followed too, if it isn't covered
-    for sec_m, (term, score) in nt_matches.items():
-        if term.lower() not in covered and all(t != term for _, t in spikes):
-            spikes.append((score, term))
+    # (only once the section vocabularies have a few days behind them, and only for a term
+    # with several headlines around it: one stray headline is not a trend)
+    if len(runs) >= 3:
+        for sec_m, (term, score) in nt_matches.items():
+            if nt_sizes.get(term, 0) >= 2 and term.lower() not in covered and all(t != term for _, t in spikes):
+                spikes.append((score, term))
     active = auto_q.get("trending", [])
     for _, term in sorted(spikes, reverse=True):
         if any(q["q"] == term for q in active):
