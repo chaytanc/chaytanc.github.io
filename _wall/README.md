@@ -25,11 +25,18 @@ and falls back to the snapshot built into the page if it can't.
 | When | It does |
 |---|---|
 | One outlet is more than 20% of the week's items | Down-weights it until it's back under |
-| A section is under quota 3 days running | Adds a broader search for that section for 14 days |
+| One person is on more than 2 items in a day | Skips the rest of their items that day |
+| One person is in more than 10% of the week's items | Down-weights them until they're back under |
+| A section is under quota 3 days running | Adds a search for that section for 14 days: today's best-matching news-tab term, or else its fixed fallback |
 | A source fails 5 runs in a row | Switches it off and lists it in `needs_attention` |
-| A term spikes against its 30-day average | Follows it with a search for 7 days |
+| A term spikes against its 30-day average, or a trending search matches a section | Follows it with a search for 7 days |
 | More than 15% of what it fetches is repeats | Fetches more sources and wildcards until repeats drop |
 | A new billionaire/founder/CEO name appears in 3 outlets within 14 days | Adds them to the oligarch list at tier 4 |
+
+The "news tab" is Google News's own sections plus Google Trends' trending searches.
+Each section builds a vocabulary from its recent headlines; a news-tab term belongs
+to the section whose words its headlines share most, and unrelated news (sports,
+weather) matches nothing and is ignored.
 
 Every change is logged in `state.json` (`changes`) and summed up in a GitHub issue
 each Monday, along with how varied the wall was: outlets, a diversity score (1 = even),

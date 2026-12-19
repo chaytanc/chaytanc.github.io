@@ -359,3 +359,72 @@ def test_name_covered_by_three_outlets_joins_the_list():
     feed, _ = wall.build("2026-12-19", tuned(), OLIG, st, fake_fetch(pages))  # now drawable
     w = wall.weights({**OLIG, "people": OLIG["people"] + [{"name": "Ray Dalio", "tier": 4, "match": ["Ray Dalio"]}]}, {})
     assert "Ray Dalio" in w
+
+
+# ---------- balance across people ----------
+
+def test_people_in_counts_speaker_and_named_people():
+    q = ["DONALD TRUMP", "Tucker is a Low IQ person", "Apr 2026", "on Truth Social, about Tucker Carlson"]
+    assert wall.people_in("quotes", q, PEOPLE) == ["Donald Trump", "Tucker Carlson"]
+
+
+def test_nobody_gets_more_than_two_items_a_day():
+    tucker = rss([(f'Tucker Carlson says "{w} is the real story here" - Outlet{i}', "", DAY)
+                  for i, w in enumerate("money power fear war oil rent jobs land".split())] +
+                 [(f"Tucker Carlson's {w} draws a crowd - Paper{i}", "", DAY) for i, w in enumerate("rally show tour".split())])
+    big = tuned(); big["sections"]["right_manosphere"]["quota"] = {"quotes": 6, "headlines": 6, "numbers": 0}
+    feed, _ = wall.build("2026-12-18", big, OLIG, {}, fake_fetch({"Tucker+Carlson": tucker}))
+    about_tucker = [i for k in ("quotes", "headlines") for i in feed[k] if "Tucker Carlson" in wall.people_in(k, i, PEOPLE)]
+    assert len(about_tucker) == 2
+
+
+def test_person_filling_the_week_is_down_weighted():
+    st = {}
+    for d in ("2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18"):
+        words = [f"{d[-2:]}{w}" for w in "alpha bravo charlie delta echo foxtrot".split()]
+        pages = {"Tucker+Carlson": rss([(f'Tucker Carlson says "{w} matters most today" - O{w}', "", DAY) for w in words]),
+                 "carbonbrief": rss([(f"{w} {w}ice {w}melt chronicle", "", DAY) for w in words])}
+        _, st = wall.build(d, tuned(), OLIG, st, fake_fetch(pages))
+    assert st["person_penalty"].get("Tucker Carlson", 1) < 1
+    assert any("down-weighted Tucker Carlson" in c["what"] for c in st["changes"])
+
+
+# ---------- the news tab ----------
+
+TRENDS = b"""<?xml version="1.0"?><rss xmlns:ht="https://trends.google.com/trending/rss"><channel>
+<item><title>Megaspeed</title><ht:news_item><ht:news_item_title>Nvidia chips smuggled to China via Megaspeed, lawmakers say</ht:news_item_title></ht:news_item>
+<ht:news_item><ht:news_item_title>Huang faces Congress over Nvidia chips</ht:news_item_title></ht:news_item></item>
+<item><title>chiefs vs broncos</title><ht:news_item><ht:news_item_title>Chiefs beat Broncos in overtime thriller</ht:news_item_title></ht:news_item></item>
+</channel></rss>"""
+
+
+def test_read_trends():
+    got = wall.read_trends(TRENDS)
+    assert got[0][0] == "Megaspeed" and len(got[0][1]) == 2 and got[1][0] == "chiefs vs broncos"
+
+
+def test_trend_matched_to_section_by_vocabulary():
+    vocab = wall.update_vocab({}, {"oligarchs": ["Nvidia chips to China", "Nvidia Huang testifies to Congress", "OpenAI chips deal"],
+                                   "climate": ["EPA emissions rule", "record heat in November"]})
+    sec, _ = wall.match_section(["Nvidia chips smuggled to China via Megaspeed", "Huang faces Congress over Nvidia chips"], vocab)
+    assert sec == "oligarchs"
+    assert wall.match_section(["Chiefs beat Broncos in overtime thriller"], vocab)[0] is None
+
+
+def test_relevant_trend_is_followed_irrelevant_ignored():
+    s = tuned(news_tab={"trends_geos": ["US"]})
+    st = {"vocab": {"right_manosphere": {"nvidia": 9, "chips": 9, "china": 5, "huang": 5, "congress": 4}}}
+    _, st = wall.build("2026-12-18", s, OLIG, st, fake_fetch({"trending/rss": TRENDS}))
+    qs = [q["q"] for q in st["auto_queries"].get("trending", [])]
+    assert "Megaspeed" in qs and "chiefs vs broncos" not in qs
+
+
+def test_short_section_broadens_with_todays_news():
+    s = tuned(news_tab={"trends_geos": ["US"]})
+    hot = rss([("Glacier melt record set as heat builds - Grist", "", DAY)])
+    trend = b"""<rss><channel><item><title>Thwaites</title><ht:news_item><ht:news_item_title>Thwaites glacier melt record as heat builds</ht:news_item_title></ht:news_item></item></channel></rss>"""
+    st = {}
+    for d in ("2026-12-16", "2026-12-17", "2026-12-18"):
+        _, st = wall.build(d, s, OLIG, st, fake_fetch({"carbonbrief": hot, "trending/rss": trend}))
+    assert any(q["q"] == "Thwaites" for q in st["auto_queries"].get("climate", []))
+    assert any("from today's news" in c["what"] for c in st["changes"])

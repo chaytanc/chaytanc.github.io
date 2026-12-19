@@ -326,6 +326,86 @@ def title_terms(title):
     return sorted({w for w in words if w != first and w not in TERM_STOP})
 
 
+# ---------- balance across people ----------
+
+def people_in(kind, item, people):
+    """Who an item is by or about: a quote's speaker, plus anyone named in its text."""
+    text = " ".join(str(x) for x in item[:4] if isinstance(x, str))
+    names = [n for n in people if re.search(r"\b" + re.escape(n) + r"\b", text, re.I)]
+    if kind == "quotes":
+        names.append(item[0].title())
+    return sorted({n.title() for n in names})
+
+
+# ---------- the news tab: what everyone else is covering ----------
+
+def read_trends(body):
+    """Google Trends 'Trending now' RSS: each trending search with the headlines Google links to it."""
+    text = body.decode("utf-8", "replace") if isinstance(body, bytes) else body
+    out = []
+    for item in re.findall(r"<item>(.*?)</item>", text, re.S):
+        t = re.search(r"<title>(.*?)</title>", item, re.S)
+        if not t:
+            continue
+        heads = [clean(h) for h in re.findall(r"<ht:news_item_title>(.*?)</ht:news_item_title>", item, re.S)]
+        out.append((clean(re.sub(r"<!\[CDATA\[|\]\]>", "", t.group(1))), heads))
+    return out
+
+
+def news_tab(cfg, fetch, today_label, failed):
+    """Terms from Google News's own sections and Google Trends, each with the headlines around it.
+    Returns (term_groups, titles): term_groups is [(term, [headlines])]."""
+    groups, titles = [], []
+    for topic in cfg.get("gnews_sections", []):
+        url = ("https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en" if topic == "TOP" else
+               f"https://news.google.com/rss/headlines/section/topic/{topic}?hl=en-US&gl=US&ceid=US:en")
+        try:
+            for title, _, _, _ in read_feed({"url": url}, fetch, today_label):
+                titles.append(title)
+                for term in title_terms(title):
+                    groups.append((term, [title]))
+        except Exception:
+            failed.append(f"news-tab:{topic}")
+    for geo in cfg.get("trends_geos", []):
+        try:
+            for term, heads in read_trends(fetch(f"https://trends.google.com/trending/rss?geo={geo}")):
+                titles += heads
+                groups.append((term, heads))
+        except Exception:
+            failed.append(f"trends:{geo}")
+    return groups, titles
+
+
+VOCAB_DECAY = 0.9
+
+
+def update_vocab(vocab, section_titles):
+    """Each section's vocabulary: the words that keep showing up in its headlines, fading slowly."""
+    out = {}
+    for sec in set(vocab) | set(section_titles):
+        v = {w: c * VOCAB_DECAY for w, c in vocab.get(sec, {}).items() if c * VOCAB_DECAY > 0.2}
+        for t in section_titles.get(sec, []):
+            for w in tokens(t):
+                if not w.isdigit():
+                    v[w] = v.get(w, 0) + 1
+        out[sec] = dict(sorted(v.items(), key=lambda x: -x[1])[:200])
+    return out
+
+
+def match_section(heads, vocab, min_shared=2):
+    """Which section a news-tab term belongs to: the one whose top words its headlines share most."""
+    words = set(tokens(" ".join(heads)))
+    best, best_score = None, 0.0
+    for sec, v in vocab.items():
+        top = dict(sorted(v.items(), key=lambda x: -x[1])[:60])
+        shared = words & set(top)
+        if len(shared) >= min_shared:
+            score = sum(top[w] for w in shared)
+            if score > best_score:
+                best, best_score = sec, score
+    return best, best_score
+
+
 # ---------- the daily build ----------
 
 def _days_ago(today, n):
@@ -375,6 +455,9 @@ def build(today, sources, olig, state, fetch, sims=1000):
     boost = dict(st.get("boost", {"fetch": 0, "wildcards": 0}))
     auto_q = {s: [q for q in qs if q["until"] >= today] for s, qs in st.get("auto_queries", {}).items()}
     penalty = dict(st.get("outlet_penalty", {}))
+    ppen = dict(st.get("person_penalty", {}))
+    person_cap = tune.get("person_daily_max", 2)
+    per_person = {}
 
     # who is drawn today (the list plus anyone the job promoted)
     olig = copy.deepcopy(olig)
@@ -406,7 +489,7 @@ def build(today, sources, olig, state, fetch, sims=1000):
         plan["trending"] = [{"gnews": q["q"]} for q in auto_q["trending"]]
 
     found = {k: [] for k in plan}   # (kind, item, outlet)
-    titles, cand_hits = [], []
+    titles, cand_hits, sec_titles = [], [], {}
     for sec, feeds in plan.items():
         for f in feeds:
             fk = feed_key(f)
@@ -422,6 +505,7 @@ def build(today, sources, olig, state, fetch, sims=1000):
                 continue
             for title, summary, outlet, date in entries:
                 titles.append(title)
+                sec_titles.setdefault(sec, []).append(title)
                 for n in find_candidates([title], olig):
                     cand_hits.append((n, outlet))
                 found[sec].append(("headlines", [outlet, title, date], outlet))
@@ -430,6 +514,8 @@ def build(today, sources, olig, state, fetch, sims=1000):
                     found[sec].append(("quotes", [spk, q, date, ctx or title], outlet))
                 for val, label in extract_numbers(title):
                     found[sec].append(("numbers", [val, outlet, date, label], outlet))
+
+    nt_groups, nt_titles = news_tab(tune.get("news_tab", {}), fetch, today_label, failed)
 
     # no repeats: exact text, and the same story from another outlet, for 14 days
     seen = {k: d for k, d in st.get("seen", {}).items() if d >= _days_ago(today, SEEN_DAYS)}
@@ -459,8 +545,20 @@ def build(today, sources, olig, state, fetch, sims=1000):
                     continue
                 today_tok.append(tk)
                 fresh.append((it, outlet))
-            pick = _wsample(rng, fresh, quota.get(kind, 0), [penalty.get(o, 1.0) for _, o in fresh])
-            chosen[kind] += [(it, o, sec) for it, o in pick]
+            # weighted by outlet and person balance; nobody on more than person_cap items a day
+            cand = [(it, o, people_in(kind, it, people)) for it, o in fresh]
+            wts = [penalty.get(o, 1.0) * math.prod(ppen.get(n, 1.0) for n in ps) for _, o, ps in cand]
+            need = quota.get(kind, 0)
+            while need and cand:
+                i = rng.choices(range(len(cand)), wts)[0]
+                it, o, ps = cand.pop(i)
+                wts.pop(i)
+                if any(per_person.get(n, 0) >= person_cap for n in ps):
+                    continue
+                for n in ps:
+                    per_person[n] = per_person.get(n, 0) + 1
+                chosen[kind].append((it, o, sec))
+                need -= 1
 
     n_wild = sources.get("wildcards", {}).get("count", 0) + boost.get("wildcards", 0)
     taken = [story("headlines", it) for it, _, _ in chosen["headlines"]]
@@ -474,7 +572,8 @@ def build(today, sources, olig, state, fetch, sims=1000):
     pool = [p for p in st.get("pool", []) if p["date"] >= _days_ago(today, POOL_DAYS - 1) and p["date"] != today]
     for kind in ("quotes", "headlines", "numbers"):
         for it, o, sec in chosen[kind]:
-            pool.append({"date": today, "kind": kind, "item": it, "outlet": o, "section": sec})
+            pool.append({"date": today, "kind": kind, "item": it, "outlet": o, "section": sec,
+                         "people": people_in(kind, it, people)})
             seen.setdefault(key(kind, it), today)
             seen_tok.append([today, kind, story(kind, it)])
     uniq, pool_out = set(), []
@@ -528,21 +627,54 @@ def build(today, sources, olig, state, fetch, sims=1000):
                 del penalty[o]
                 changes.append(f"restored {o}'s weight")
 
+    # 1b. the same for people: anyone in too much of the week's wall gets down-weighted
+    pcap = tune.get("person_share_max", 0.10)
+    pcount = {}
+    for p in week:
+        for n in p.get("people", []):
+            pcount[n] = pcount.get(n, 0) + 1
+    if total >= 20:
+        for n, c in pcount.items():
+            sh = c / total
+            if sh > pcap:
+                new = max(0.1, ppen.get(n, 1.0) * 0.5)
+                if new != ppen.get(n):
+                    changes.append(f"down-weighted {n} ({sh:.0%} of the week's items) to {new:g}")
+                ppen[n] = new
+    for n in list(ppen):
+        if pcount.get(n, 0) / max(total, 1) <= pcap and ppen[n] < 1:
+            ppen[n] = min(1.0, ppen[n] * 2)
+            if ppen[n] == 1.0:
+                del ppen[n]
+                changes.append(f"restored {n}'s weight")
+
+    # the news tab: today's top stories and trending searches, matched to sections by vocabulary
+    vocab = update_vocab(st.get("vocab", {}), sec_titles)
+    nt_matches = {}
+    for term, heads in nt_groups:
+        sec_m, score = match_section(heads, {k: v for k, v in vocab.items() if k in sources["sections"]})
+        if sec_m:
+            best = nt_matches.get(sec_m)
+            if not best or score > best[1]:
+                nt_matches[sec_m] = (term, score)
+
     # 2. a section that keeps coming up short gets a broader search
     short = dict(st.get("short", {}))
     for sname, sec in sources["sections"].items():
         got = sum(1 for kind in chosen for _, _, s in chosen[kind] if s == sname)
         short[sname] = short.get(sname, 0) + 1 if got < sum(sec["quota"].values()) else 0
-        broad = tune.get("broaden", {}).get(sname)
+        broad, why = tune.get("broaden", {}).get(sname), "its fixed fallback"
+        if sname in nt_matches:
+            broad, why = nt_matches[sname][0], "today's news"
         if broad and short[sname] >= tune.get("section_short_days", 3) and not any(q["q"] == broad for q in auto_q.get(sname, [])):
             auto_q.setdefault(sname, []).append({"q": broad, "until": (today_d + dt.timedelta(days=14)).isoformat(), "since": today})
-            changes.append(f"{sec.get('label', sname)} came up short {short[sname]} days running; added a search for \"{broad}\" for 14 days")
+            changes.append(f"{sec.get('label', sname)} came up short {short[sname]} days running; added a search for \"{broad}\" (from {why}) for 14 days")
             short[sname] = 0
 
     # 3. terms that suddenly spike in the news get followed for a week
     terms = st.get("terms", {})
     tcount = {}
-    for t in titles:
+    for t in titles + nt_titles:
         for term in title_terms(t):
             tcount[term] = tcount.get(term, 0) + 1
     runs = [d for d in st.get("run_days", []) if d >= _days_ago(today, METRIC_DAYS)][-METRIC_DAYS:]
@@ -553,12 +685,18 @@ def build(today, sources, olig, state, fetch, sims=1000):
         mean = sum(v for d, v in hist.items() if d in runs) / max(1, len(runs))
         if len(runs) >= 3 and c >= trend_cfg.get("min_count", 5) and c >= trend_cfg.get("ratio", 3) * (mean + 1) and term.lower() not in covered:
             spikes.append((c / (mean + 1), term))
+    # a trending search that matches one of our sections is followed too, if it isn't covered
+    for sec_m, (term, score) in nt_matches.items():
+        if term.lower() not in covered and all(t != term for _, t in spikes):
+            spikes.append((score, term))
     active = auto_q.get("trending", [])
     for _, term in sorted(spikes, reverse=True):
+        if any(q["q"] == term for q in active):
+            continue
         if len(active) >= trend_cfg.get("max_active", 5):
             break
         active.append({"q": term, "until": (today_d + dt.timedelta(days=trend_cfg.get("days", 7))).isoformat(), "since": today})
-        changes.append(f"\"{term}\" spiked ({tcount[term]} headlines today); following it for {trend_cfg.get('days', 7)} days")
+        changes.append(f"\"{term}\" is spiking ({tcount.get(term, 0)} headlines today); following it for {trend_cfg.get('days', 7)} days")
     if active:
         auto_q["trending"] = active
     for term, c in tcount.items():
@@ -596,16 +734,17 @@ def build(today, sources, olig, state, fetch, sims=1000):
         "outlets": len(shares), "diversity": round(diversity, 3),
         "top_outlets": [[o, round(s, 3)] for o, s in sorted(shares.items(), key=lambda x: -x[1])[:5]],
         "repeat_rate": round(repeat_rate, 3),
+        "top_people": [[n, round(c / max(total, 1), 3)] for n, c in sorted(pcount.items(), key=lambda x: -x[1])[:5]],
         "wildcard_share": round(len(wild) / max(1, len(chosen["headlines"])), 3),
         "new_outlets": new_out, "failed": failed}]
     log = [c for c in st.get("changes", []) if c["date"] >= _days_ago(today, METRIC_DAYS)] + [{"date": today, "what": c} for c in changes]
 
     st.update({
-        "scores": update_scores(st.get("scores", {}), count_mentions(titles, olig)),
+        "scores": update_scores(st.get("scores", {}), count_mentions(titles + nt_titles, olig)),
         "used": {k: [d for d in v if d >= _days_ago(today, 7)] for k, v in used.items()},
         "seen": seen, "seen_tok": seen_tok, "pool": pool_out, "candidates": cands, "failed": failed,
         "fails": fails, "needs_attention": sorted(k for k, v in fails.items() if v >= tune.get("fail_disable", 5)),
-        "boost": boost, "auto_queries": auto_q, "outlet_penalty": penalty, "short": short, "terms": terms,
+        "boost": boost, "auto_queries": auto_q, "outlet_penalty": penalty, "person_penalty": ppen, "vocab": vocab, "short": short, "terms": terms,
         "run_days": runs + [today], "outlets_seen": known_out, "draws": draws, "expected": expected,
         "cand_outlets": co, "auto_oligarchs": auto_olig, "metrics": metrics[-METRIC_DAYS:], "changes": log,
         "last_run": today,
@@ -626,6 +765,7 @@ def digest(state, today):
         lines += ["", "**How varied it was**",
                   f"- {m['outlets']} outlets in the last 7 days; diversity {m['diversity']} (1 = perfectly even)",
                   f"- top outlets: " + ", ".join(f"{o} {s:.0%}" for o, s in m["top_outlets"]),
+                  f"- most present people: " + ", ".join(f"{n} {s:.0%}" for n, s in m.get("top_people", [])),
                   f"- repeat rate (dropped as already shown or the same story): {sum(x['repeat_rate'] for x in ms) / len(ms):.0%} average",
                   f"- new outlets this week: {len({o for x in ms for o in x['new_outlets']})}"]
     dr, ex = state.get("draws", {}), state.get("expected", {})
