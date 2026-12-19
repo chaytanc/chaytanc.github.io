@@ -1,11 +1,12 @@
 # What the homepage wall pulls from. Edit freely; the daily job reads this file.
 #
 # Each section has quotas (how many of each kind land on the wall) and feeds.
-# A feed is either an RSS url, or a Google News search (gnews: "<query>").
+# A feed is an RSS url, a Google News search (gnews: "<query>"), a subreddit
+# (reddit: <name>) or a Bluesky profile (bsky: <handle>).
 # Each run fetches a random few feeds per section (fetch_per_section), favouring
 # ones that weren't used recently, so the wall doesn't hear the same voices daily.
 
-fetch_per_section: 4
+fetch_per_section: 6
 
 sections:
   right_manosphere:
@@ -25,6 +26,7 @@ sections:
       - gnews: "Nick Fuentes"
       - gnews: "manosphere"
       - gnews: "Andrew Tate"
+      - reddit: politics
       - {name: Lex Fridman Podcast, url: "https://lexfridman.com/feed/podcast/"}
       # Trump's Truth Social posts, archived daily by UC Santa Barbara's American Presidency Project
       - {name: Truth Social, url: "https://www.presidency.ucsb.edu/taxonomy/term/199/all/feed", speaker: Donald Trump}
@@ -37,6 +39,7 @@ sections:
       - gnews: "site:mediamatters.org trans"
       - {name: Erin in the Morning, url: "https://www.erininthemorning.com/feed"}
       - gnews: "anti-trans bills"
+      - reddit: transgender
 
   finance:
     label: finance
@@ -45,6 +48,7 @@ sections:
       - {name: Google News Business, url: "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en"}
       - {name: Federal Reserve, url: "https://www.federalreserve.gov/feeds/press_all.xml"}
       - gnews: "site:fortune.com finance"
+      - reddit: Economics
 
   climate:
     label: climate
@@ -55,6 +59,7 @@ sections:
       - gnews: "site:insideclimatenews.org"
       - gnews: "Copernicus climate"
       - gnews: "EPA"
+      - reddit: climate
 
   wealth:
     label: wealth
@@ -63,6 +68,7 @@ sections:
       - gnews: "wealth inequality"
       - gnews: "billionaires"
       - gnews: "site:thestranger.com Slog AM"
+      - reddit: technology
 
 # Oligarchs are sampled from oligarchs.json each day (see _about there); each drawn
 # person becomes a Google News search in this section.
@@ -96,8 +102,45 @@ watched_people:
   - Kevin Warsh
   - Zeke Hausfather
 
-# Two headlines a day from outside this list on purpose.
+# Headlines from outside this list on purpose: a random country, or a random
+# GDELT theme (so non-US coverage of these topics comes in too).
 wildcards:
-  count: 2
-  gdelt_countries: [IN, NG, BR, MX, ZA, ID, PH, KE, TR, EG, AR, PK, BD, VN, CO, PL, UA, JP, KR, FR]
+  count: 4
+  gdelt_themes: [ENV_CLIMATECHANGE, LGBT, ECON_STOCKMARKET, MEDIA_SOCIAL]
+  gdelt_countries: [india, nigeria, brazil, mexico, southafrica, indonesia, philippines, kenya, turkey, egypt, argentina, pakistan, bangladesh, vietnam, colombia, poland, ukraine, japan, southkorea, china]
   gnews_editions: [GB, IN, AU, NG, ZA, CA, IE, KE, PH, SG, NZ, GH]
+
+# How the job corrects itself. Every change it makes is logged in state.json
+# (changes) and listed in a weekly GitHub issue; everything it adds expires.
+autotune:
+  outlet_share_max: 0.20      # an outlet above this share of the week's items gets down-weighted
+  person_daily_max: 2         # nobody is on more than this many items a day (by them or about them)
+  person_share_max: 0.10      # a person in more than this share of the week's items gets down-weighted
+  section_short_days: 3       # a section under quota this many days running gets a broader search
+  broaden:                    # ...today's best-matching news-tab term, or else this one, for 14 days
+    right_manosphere: right-wing media
+    anti_trans: transgender rights
+    finance: economy
+    climate: climate change
+    wealth: inequality
+  fail_disable: 5             # a source failing this many runs in a row is switched off
+  repeat_rate_max: 0.15       # above this, fetch more sources and wildcards for a while
+  max_boost: {fetch: 4, wildcards: 2}
+  trending:                   # a term spiking against its 30-day average is followed for a week
+    min_count: 5
+    ratio: 3
+    max_active: 5
+    days: 7
+    quota: {quotes: 2, headlines: 3, numbers: 1}
+  candidate_outlets: 3        # a new billionaire/founder/CEO name in this many outlets...
+  candidate_days: 14          # ...within this many days joins the oligarch list at tier 4
+  news_tab:                   # what everyone else is covering: used to broaden short sections,
+                              # follow trending terms that match a section, and count who's in the news
+    gnews_sections: [TOP, NATION, WORLD, BUSINESS, TECHNOLOGY, SCIENCE]
+    gnews_queries: ["China", "European Union"]
+    # English-language outlets based in China and the EU's largest members. Google is blocked in
+    # mainland China, so Google Trends has little for it; GDELT monitors Chinese outlets directly.
+    gdelt_countries: [china, germany, france]
+    # Searches trending on Google in the US and Ireland (an English-speaking EU member, so its terms
+    # can be matched against our English section vocabularies).
+    trends_geos: [US, IE]
