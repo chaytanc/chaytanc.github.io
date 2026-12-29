@@ -1,2326 +1,2381 @@
 {
- "fetched": "2026-12-28",
+ "fetched": "2026-12-29",
  "drawn": [
+  "Sergey Brin",
   "Larry Page",
   "Dario Amodei",
-  "Elon Musk",
-  "Mark Zuckerberg",
-  "Bernard Arnault",
-  "Jensen Huang"
+  "David Sacks",
+  "Bill Gates",
+  "Alex Karp"
  ],
  "quotes": [
+  [
+   "AXIOS",
+   "move forward",
+   "Dec 27, 2026",
+   "Trump says he'll let chip export bill … but won't sign it",
+   0
+  ],
+  [
+   "NICK FUENTES",
+   "Dude, who are my fans? Maybe I'm the problem.",
+   "Dec 27, 2026",
+   "A disturbing animation sent to Nick Fuentes during his stream made him reconsider his life choices. … It was like he met someone who was more him than him 🤣 Writer: Mhedi",
+   0
+  ],
+  [
+   "NICK FUENTES",
+   "Aliyah or the Gas Chambers",
+   "Dec 29, 2026",
+   "Guest Told Jewish Writer …",
+   0
+  ],
+  [
+   "JOE ROGAN",
+   "present themselves",
+   "Dec 25, 2026",
+   "‘The last days where life is still normal’: Joe Rogan thinks aliens are about to …",
+   0
+  ],
+  [
+   "IT'S GONE VIRAL",
+   "Nature Has Played A Cruel Trick On Me",
+   "Dec 28, 2026",
+   "Louis Theroux Shares Sad Health Update: …",
+   0
+  ],
+  [
+   "JOE ROGAN",
+   "The last days where life is still normal",
+   "Dec 25, 2026",
+   "Joe Rogan thinks aliens are about to ‘present themselves’",
+   0
+  ],
+  [
+   "AL JAZEERA",
+   "erroneous remarks",
+   "Dec 28, 2026",
+   "Taiwan rejects … after Trump calls it part of China",
+   0
+  ],
+  [
+   "NEW YORK POST",
+   "thought police",
+   "Dec 28, 2026",
+   "California’s maddening law spree for 2027: Booster seats for teens, more taxes and work …",
+   0
+  ],
+  [
+   "MARCA",
+   "Ha, ha, ha! I don't care.",
+   "Dec 29, 2026",
+   "Isn't that ironic? Overlooked on the list of the most viral athletes, Sophie Cunningham goes viral instantly anyway: …",
+   0
+  ],
+  [
+   "FORTUNE",
+   "We almost went out of business",
+   "Dec 27, 2026",
+   "Iconic Wall Street steakhouse Harry’s has a new lease on life in Florida after barely surviving the pandemic",
+   0
+  ],
+  [
+   "FORTUNE",
+   "What makes companies money tends to stick",
+   "Dec 27, 2026",
+   "Economist Nick Bloom explains why hybrid work survived",
+   0
+  ],
+  [
+   "FORTUNE",
+   "precision strike",
+   "Dec 28, 2026",
+   "Despite launching a … on Cuba overnight, Trump says the Fed ‘is our country’s biggest and most dangerous enemy’",
+   0
+  ],
+  [
+   "매일경제",
+   "I’m a Seoul Homeowner’s Kid, You’re a Jeonse Renter’s Kid",
+   "Dec 24, 2026",
+   "... Real Estate Drives 94% of Korea’s Wealth Gap",
+   0
+  ],
+  [
+   "EIA.MEDIA",
+   "We can destroy humanity.",
+   "Dec 27, 2026",
+   "Nikolai Buzin on education, AI and technological lag in Europe · EIA",
+   0
+  ],
+  [
+   "DAVID SACKS",
+   "2001: A Space Odyssey",
+   "Dec 28, 2026",
+   "Calls Anthropic The ‘Riskiest Superintelligence Company’ — Epic Games CEO Tim Sweeney Invokes Chilling … AI Warning",
+   0
+  ],
+  [
+   "DAVID SACKS",
+   "Producing Risk Faster Than We Can Assess It",
+   "Dec 25, 2026",
+   "Warning for Anthropic at $2.1 Trillion: It’s … per David Sacks",
+   0
+  ],
   [
    "MEDIA MATTERS",
    "breeding gulags",
    "Dec 28, 2026",
    "“Bitches,” “shrieking harpies,” and …: What did right-wing media say about women in 2026?",
-   0
+   1
   ],
   [
    "NICK FUENTES",
    "We actually oversold a little bit",
    "Dec 24, 2026",
    "Nick Fuentes says he might do three Fuentes Rallies in 2027, compares it with a Trump rally",
-   0
+   1
   ],
   [
    "BIZPAC REVIEW",
    "a** on the House floor",
    "Dec 22, 2026",
    "GOP congressman says he’d be kicking Massie’s … if he talked about his wife that way",
-   0
+   1
   ],
   [
    "TUCKER CARLSON",
    "fake garbage",
    "Dec 23, 2026",
    "\"Criminally reckless\" vs …: Pete Hegseth and Tucker Carlson trade barbs over Iran strike plan",
-   0
+   1
   ],
   [
    "NICK FUENTES",
    "was right about everything",
    "Dec 22, 2026",
    "Clavicular vs. Nick Fuentes: Net worths compared after latter says \"looksmaxxing\" influencer …",
-   0
+   1
   ],
   [
    "AOL.CA",
    "How she met Jeffrey Epstein",
    "Dec 22, 2026",
    "Katie Phang says Melania Trump should go on record in Congress and reveal Epstein and Ghislaine Maxwell connection",
-   0
+   1
   ],
   [
    "MEDIA MATTERS FOR AMERICA",
    "Full propaganda",
    "Dec 28, 2026",
    "“trash,” “TV for stupid people”: Right-wing media were mad at Fox in 2026",
-   0
+   1
   ],
   [
    "COLLEGE SPORTS NETWORK",
    "This pointing lady seems kinda cool!",
    "Dec 28, 2026",
    "WNBA Fans Abuzz After Sophie Cunningham Makes Special Appearance To Support Hometown Missouri Ice Hockey Team",
-   0
+   1
   ],
   [
    "ONE AMERICA NEWS NETWORK",
    "Home Alone 2",
    "Dec 25, 2026",
    "Newsom used SI to edit himself into Trump’s iconic … scene, despite his own laws",
-   0
+   1
   ],
   [
    "OREGONLIVE.COM",
    "Heavy hearts",
    "Dec 28, 2026",
    "'So sad it ended this way' — Blue Star Donuts closes all Portland shops after 14 years",
-   0
+   1
   ],
   [
    "BUSINESS INSIDER",
    "No one here is writing code anymore",
    "Dec 28, 2026",
    "This year AI coding went mainstream. 2027 will be even more disruptive.",
-   0
+   1
   ],
   [
    "REUTERS",
    "international cooperation",
    "Dec 28, 2026",
    "China submits draft AI bill to top legislature for first review, Xinhua reports",
-   0
+   1
   ],
   [
    "POP LOSER",
    "A Seat at the Table",
    "Dec 23, 2026",
    "Forget Christmas—I’m Celebrating the 10-Year Anniversary of Solange’s …",
-   0
+   1
   ],
   [
    "JENSEN HUANG",
    "Frontier AI Model Company.",
    "Dec 27, 2026",
    "Nvidia Is Going to Be a … Its Reported Biggest Customer, SpaceX, Becomes a Rival",
-   0
+   1
   ],
   [
    "JENSEN HUANG",
    "white heat of technology",
    "Dec 25, 2026",
    "King Charles hosted Jensen Huang in September. On Christmas he warned of the …",
-   0
+   1
   ],
   [
    "DARIO AMODEI",
    "Energy and ambition across India is incredible",
    "Dec 26, 2026",
    "Anthropic CEO Dario Amodei on country’s role in AI",
-   0
+   1
   ],
   [
    "FINANCIAL TIMES",
    "Irish dream",
    "Dec 24, 2026",
    "Buying a castle — the ultimate …",
-   0
+   1
   ],
   [
    "MARK ZUCKERBERG",
    "You get more done when you focus on long-term impact",
    "Dec 26, 2026",
    "entrepreneur: …",
-   0
+   1
   ],
   [
    "HITC",
    "super dead",
    "Dec 25, 2026",
    "Yaxel Lendeborg makes … admission about rookie year with Warriors",
-   0
+   1
   ],
   [
    "MEDIA MATTERS FOR AMERICA",
    "We succeeded wildly",
    "Dec 21, 2026",
    "White nationalist Patrick Casey: … in pressuring “the mainstream right,” including Turning Point USA, “into adopting our positions”",
-   1
+   2
   ],
   [
    "SOAP CENTRAL",
    "This is a distraction",
    "Dec 21, 2026",
    "Thomas Massie doubles down on Melania Trump Epstein comments after first lady demands apology",
-   1
+   2
   ],
   [
    "MEDIA MATTERS FOR AMERICA",
    "He's serving as an avatar for all these far-right ideas",
    "Dec 22, 2026",
    "On MS NOW’s The Weeknight, Angelo Carusone describes how John McEntee is capitalizing on “the frustration and the animosity” from MAGA audiences: …",
-   1
+   2
   ],
   [
    "AOL.CA",
    "Your accusations and innuendo are lies",
    "Dec 21, 2026",
    "Melania Trump demands apology and challenges Thomas Massie to quote a passage from the Epstein files backing his claim that they hold something ’embarrassing’ to her",
-   1
+   2
   ],
   [
    "NEWSBREAK: LOCAL NEWS & ALERTS",
    "Endless numbers of Cubans have swam and died",
    "Dec 27, 2026",
    "Robby Starbuck pushes back against Americans allegedly praising the communist regime",
-   1
+   2
   ],
   [
    "WHERE IS THE BUZZ",
    "Gateway Drug to the Left",
    "Dec 24, 2026",
    "Kyla Turner Jokes She’s a … and Conservative Men Keep Watching",
-   1
+   2
   ],
   [
    "NEWSBREAK: LOCAL NEWS & ALERTS",
    "Y’all Did James Cook So Dirty",
    "Dec 21, 2026",
    "“Not One Picture of Him”: NFL Fans React As Buffalo Bills Ditch Star RB From Celebratory Post After Winning AFC East",
-   1
+   2
   ],
   [
    "SPORTSKEEDA",
    "Bird is a traitor",
    "Dec 27, 2026",
    "\"Sue is a hater\" - WNBA Fans Lose It As Sophie Cunningham Gets Snubbed From Sue Bird & Alex Morgan's Viral Female Athletes List",
-   1
+   2
   ],
   [
    "THE VERGE",
    "a great responsibility",
    "Dec 27, 2026",
    "How China’s EVs became an existential threat to the US",
-   1
+   2
   ],
   [
    "SAM ALTMAN",
    "clear direction",
    "Dec 26, 2026",
    "Altman Wants New AI Agency",
-   1
+   2
   ],
   [
    "FORTUNE",
    "No more checks",
    "Dec 27, 2026",
    "Kevin O'Leary cut his kids off after college—but 71% of parents help their grown kids and pay for it in stress",
-   1
+   2
   ],
   [
    "WPR",
    "partisan political game",
    "Dec 22, 2026",
    "Evers administration calls GOP’s eleventh hour audits a …",
-   1
+   2
   ],
   [
    "THE HILL",
    "medically frail",
    "Dec 23, 2026",
    "Trump administration appeals ruling blocking strict Medicaid work rules for …",
-   1
+   2
   ],
   [
    "FORBES",
    "There Is Always Someone More In Need Than You",
    "Dec 21, 2026",
    "Christmas Lessons From A Twice-Homeless Billionaire",
-   1
+   2
   ],
   [
    "MICROSOFT CEO",
    "structural advantage",
    "Dec 21, 2026",
    "says must give defenders …",
-   1
+   2
   ],
   [
    "ELON MUSK",
    "side project",
    "Dec 27, 2026",
    "Why did billionaire Elon Musk say he started OpenAI as a …?",
-   1
+   2
   ],
   [
    "THE HILL",
    "performance politics",
    "Dec 24, 2026",
    "Rove dismisses McEntee’s TPUSA appearance, 2028 buzz as …",
-   2
+   3
   ],
   [
    "THE INDEPENDENT",
    "going down the tubes",
    "Dec 25, 2026",
    "Truth Social is … as its parent company makes ‘Hail Mary’ pivot",
-   2
+   3
   ],
   [
    "THEWRAP",
    "Exact Opposite of the TRUTH",
    "Dec 22, 2026",
    "Trump Accuses New York Times of Publishing … in New Social Media Rant",
-   2
+   3
   ],
   [
    "NEWSBREAK: LOCAL NEWS & ALERTS",
    "His Career Was Comedy Enough",
    "Dec 25, 2026",
    "Fans React as Antonio Brown Transitions to Stand-Up Comedy, Gets Surprise Cameo From Bill Belichick",
-   2
+   3
   ],
   [
    "THESTREET",
    "pretty much done",
    "Dec 25, 2026",
    "Taco Bell’s former sister chain … after closures",
-   2
+   3
   ],
   [
    "JAMIE DIMON",
    "our own stupid policies",
    "Dec 23, 2026",
    "says … are why you can’t afford a home and reveals a fix",
-   2
+   3
   ],
   [
    "JAMIE DIMON",
    "a Lot of Cards Are Canceled",
    "Dec 26, 2026",
    "Warns … Under Trump’s 10% Rate Cap. That’s Bad News for JPMorgan",
-   2
+   3
   ],
   [
    "DIGG",
    "side hustle.",
    "Dec 26, 2026",
    "Musk calls creating OpenAI a … Cue the ‘flex’ replies.",
-   2
+   3
   ],
   [
    "THE HILL",
    "traitor to the United States",
    "Dec 25, 2026",
    "Musk blasts House Democrat as … over Starlink probe",
-   2
+   3
   ],
   [
    "NEWSBREAK: LOCAL NEWS & ALERTS",
    "As Damaging as the Kawhi (Leonard) Situation",
    "Dec 22, 2026",
    "‘A Catastrophe’ – Bill Simmons Goes Off on Bucks GM After Gary Trent Jr. Controversy",
-   2
+   3
   ],
   [
    "BASKETBALL NETWORK",
    "No one robs the bank like him",
    "Dec 21, 2026",
    "Brendan Haywood calls Kawhi Leonard the biggest finesser in NBA history",
-   2
+   3
   ],
   [
    "JOE ROGAN",
    "I was a believer in all these scientists",
    "Dec 24, 2026",
    "Joe Rogan changed his mind on climate change",
-   3
+   4
   ],
   [
    "PRIMETIMER.COM",
    "Ban foreigners from serving as judges",
    "Dec 24, 2026",
    "Benny Johnson reacts after judge temporarily blocks deportation of Somali refugees",
-   3
+   4
   ],
   [
    "THE HILL",
    "The coolest of them all",
    "Dec 23, 2026",
    "Trump remembers Clint Eastwood: …",
-   3
+   4
   ],
   [
    "THE INDEPENDENT",
    "rarefied territory",
    "Dec 25, 2026",
    "Trump posts rambling Christmas Day tirade at ‘crime-infested’ cities before claiming America’s in …",
-   3
+   4
   ],
   [
    "FOX NEWS",
    "America is Great Again",
    "Dec 25, 2026",
    "Trump says … while calling out blue state crime in Christmas post",
-   3
+   4
   ],
   [
    "LA VOCE DI NEW YORK",
    "I Got Greenland and Venezuela",
    "Dec 23, 2026",
    "Christmas at Mar-a-Lago, Trump Rewrites the Year: …",
-   3
+   4
   ],
   [
    "JOE ROGAN",
    "That is such a crazy perspective",
    "Dec 19, 2026",
    "Even Joe Rogan is stunned by Tucker Carlson’s ISIS comments",
-   3
+   4
   ],
   [
    "FORTUNE",
    "All of us are going to pay",
    "Jan 1, 1970",
    "30% of Americans are taking out BNPL loans to pay for groceries, and it’s probably going to cost you",
-   3
+   4
   ],
   [
    "PBS",
    "pervert glasses",
    "Dec 24, 2026",
    "Dutch court orders immediate ban on sale of Meta glasses in the Netherlands over privacy concerns",
-   3
+   4
   ],
   [
    "KING5.COM",
    "Maybe a Christmas miracle will come",
    "Dec 25, 2026",
    "PSE warns thousands could still be in the dark through Christmas, as bills mount for customers",
-   3
+   4
   ],
   [
    "FOX13 MEMPHIS",
    "He lived a full life",
    "Dec 22, 2026",
    "Parents of Memphis football player Xavier Miles speak out following his sudden death",
-   3
+   4
   ],
   [
    "JD VANCE",
    "He never should have been vice president",
    "Dec 21, 2026",
    "Brian Kilmeade's year of outrage at JD Vance",
-   3
+   4
   ],
   [
    "BILL GATES",
    "Is Not a Favor to Them.",
    "Dec 21, 2026",
    "Said Leaving Kids Massive Amounts of Money … Here’s His Test for a 72-Year-Old With $1 Million and Two Grown Children",
-   3
+   4
   ],
   [
    "BILL GATES",
    "We need more ideas on how to make AI safer, we have to act now",
    "Dec 20, 2026",
    "Bill Gates: \"We need more ideas on how to make AI safer, we have to act now\"",
-   3
+   4
   ],
   [
    "MARK ZUCKERBERG",
    "Finding your purpose isn’t enough",
    "Dec 19, 2026",
    "Quote of the day by Mark Zuckerberg: …; what the Harvard dropout told graduating students about building a meaningful career",
-   3
+   4
   ],
   [
    "LGBTQ NATION",
    "Person of the Year.",
    "Dec 19, 2026",
    "Time named an AI CEO … But I know a few people would have been better picks.",
-   3
+   4
   ],
   [
    "PAGE SIX",
    "Very disappointing",
    "Dec 24, 2026",
    "Meghan Markle’s As Ever customers fuming over holiday shipping delays: …",
-   3
+   4
   ],
   [
    "BASKETBALL NETWORK",
    "What does it tell the next player?",
    "Dec 21, 2026",
    "Gilbert Arenas shuts down conspiracy theory about Kawhi Leonard's secret suspension",
-   3
+   4
   ],
   [
    "MEDIA MATTERS FOR AMERICA",
    "into adopting our positions",
    "Dec 21, 2026",
    "White nationalist Patrick Casey: “We succeeded wildly” in pressuring “the mainstream right,” including Turning Point USA, …",
-   4
+   5
   ],
   [
    "JOE ROGAN",
    "girl power",
    "Dec 23, 2026",
    "compares … to ‘white power’ after socialist LA mayor taps seven women for top jobs",
-   4
+   5
   ],
   [
    "MEDIA MATTERS FOR AMERICA",
    "the mainstream right",
    "Dec 21, 2026",
    "White nationalist Patrick Casey: “We succeeded wildly” in pressuring … including Turning Point USA, “into adopting our positions”",
-   4
+   5
   ],
   [
    "JD VANCE",
    "JD Vance, beware of Fox News. They are not your friend right now.",
    "Dec 22, 2026",
    "Newsmax host: …",
-   4
+   5
   ],
   [
    "THE HILL",
    "socialist agenda",
    "Dec 22, 2026",
    "Trump posts apparently edited video removing Levin attacking Vance over …",
-   4
+   5
   ],
   [
    "JOE ROGAN",
    "white power",
    "Dec 23, 2026",
    "compares ‘girl power’ to … after socialist LA mayor taps seven women for top jobs",
-   4
+   5
   ],
   [
    "MEDIA MATTERS FOR AMERICA",
    "the frustration and the animosity",
    "Dec 22, 2026",
    "On MS NOW’s The Weeknight, Angelo Carusone describes how John McEntee is capitalizing on … from MAGA audiences: \"He's serving as an avatar for all these far-right ideas\"",
-   4
+   5
   ],
   [
    "CALMATTERS",
    "but that's a pretty low bar",
    "Dec 24, 2026",
    "Newsom was \"one of the best governors\" on tribal issues — …",
-   4
+   5
   ],
   [
    "CALMATTERS",
    "one of the best governors",
    "Dec 24, 2026",
    "Newsom was … on tribal issues — \"but that's a pretty low bar\"",
-   4
+   5
   ],
   [
    "FORTUNE",
    "Rent forever, dude",
    "Dec 23, 2026",
    "Mega-investor Grant Cardone would tell his own kids to be tenants for life",
-   4
+   5
   ],
   [
    "CENTRAL FLORIDA PUBLIC MEDIA",
    "grave injustice",
    "Dec 24, 2026",
    "Environmental health advocates call EPA archive’s impending shutdown a …",
-   4
+   5
   ],
   [
    "THE GUARDIAN",
    "smear campaign",
    "Dec 21, 2026",
    "Ex-Olympian moves to sue Trump administration over reflecting pool …",
-   4
+   5
   ],
   [
    "JAMIE DIMON",
    "Fire extinguisher from the arsonists",
    "Dec 20, 2026",
    "Satya Nadella backs Jamie Dimon, calls for stronger cyber defence",
-   4
+   5
   ],
   [
    "SAM ALTMAN",
    "are now smarter than people",
    "Dec 24, 2026",
    "says AI models … and calls for ‘clear direction’ from the federal government",
-   4
+   5
   ],
   [
    "JAMIE DIMON",
    "Permanent Tax on the World",
    "Dec 21, 2026",
    "Compared AI Labs to Arsonists — Now Microsoft’s Satya Nadella Warns of a …",
-   4
+   5
   ],
   [
    "LARRY PAGE",
    "Does Not Seem to Care if the Humans Are Around",
    "Dec 22, 2026",
    "Elon Musk Says Larry Page … and Their Birthday Party Clash",
-   4
+   5
   ],
   [
    "KUOW",
    "cardinal sin",
    "Dec 24, 2026",
    "Remembering the … that pushed Amazon into DIY shipping",
-   4
+   5
   ],
   [
    "AL JAZEERA",
    "hope certificate",
    "Dec 21, 2026",
    "Trump says Iran given … after Pentagon funding bill fails",
-   5
+   6
   ],
   [
    "THE NEW YORK TIMES",
    "This Is Not the Garden of Heroes",
    "Dec 18, 2026",
    "but It Looks a Lot Like It",
-   5
+   6
   ],
   [
    "JOE ROGAN",
    "just drive fast",
    "Dec 21, 2026",
    "tells Hamilton to … in Musk wealth row",
-   5
+   6
   ],
   [
    "DEMOCRACY DOCKET",
    "election fraud",
    "Dec 21, 2026",
    "Trump posts barrage of false voting claims after promising … report",
-   5
+   6
   ],
   [
    "TUCKER CARLSON",
    "Shameless smear",
    "Dec 23, 2026",
    "Hegseth, Tucker Carlson clash in middle-of-the-night social media feud over Iran war plans: …",
-   5
+   6
   ],
   [
    "MS NOW",
    "the Trump graveyard",
    "Dec 21, 2026",
    "Trump brags he put GOP impeachment supporters in …",
-   5
+   6
   ],
   [
    "THE BULWARK",
    "an unforgivable amount of incompetence.",
    "Dec 22, 2026",
    "Former Commerce Secretary Tears Into Howard Lutnick’s Incompetence (w/ Gina Raimondo)",
-   5
+   6
   ],
   [
    "CALMATTERS",
    "massive failures",
    "Dec 17, 2026",
    "Newsom called out … in mental health. Will his own policies endure?",
-   5
+   6
   ],
   [
    "THE INDEPENDENT",
    "low moment",
    "Dec 23, 2026",
    "Newsom talks 2028 and the … that changed his approach to Trump in exit interview",
-   5
+   6
   ],
   [
    "REUTERS",
    "large-scale trade war",
    "Dec 23, 2026",
    "EXCLUSIVE: China weighs broader rare earth export curbs in showdown over US chip bill, sources say",
-   5
+   6
   ],
   [
    "FEDERAL TRADE COMMISSION (.GOV)",
    "A predator's buffet",
    "Dec 22, 2026",
    "FTC, States Sue Roblox for Putting Children at Risk of Online Sexual Predation, Deceiving Users about Safety and Control Features and Violating Children’s Privacy",
-   5
+   6
   ],
   [
    "THESTRANGER.COM",
    "The Facts of This Case Are Not Unusual",
    "Dec 22, 2026",
    "Says Judge Who Released Woman Arrested by ICE at Seattle-Tacoma International Airport",
-   5
+   6
   ],
   [
    "ELON MUSK",
    "1,000% go bankrupt",
    "Dec 19, 2026",
    "sends final warning to Americans before holidays amid chilling China news — will the US …?",
-   5
+   6
   ],
   [
    "아시아경제",
    "80% of Citizens Want Olympic Cancellation, Who Would Force It?",
    "Dec 22, 2026",
    "Son Jeong-ui Criticizes Japanese Government: …",
-   5
+   6
   ],
   [
    "SAM ALTMAN",
    "the things that matter",
    "Dec 21, 2026",
    "Andrew Garfield says playing Sam Altman reaffirmed his love for …",
-   5
+   6
   ],
   [
    "ELON MUSK",
    "Trump accounts",
    "Dec 21, 2026",
    "and SpaceX donate shares worth billions to … for children",
-   5
+   6
   ],
   [
    "SAM ALTMAN",
    "We can survive off-grid",
    "Dec 23, 2026",
    "Sam Altman has reinforced basements and a $2.2 million ranch power plan",
-   5
+   6
   ],
   [
    "CNBC",
    "no-fly zones",
    "Dec 22, 2026",
    "Jim Cramer identifies 5 stock market … for investors to avoid",
-   5
-  ],
-  [
-   "NICK FUENTES",
-   "like on Tucker Carlson and elsewhere",
-   "Dec 21, 2026",
-   "Karl Rove: It was a \"mistake\" to platform Nick Fuentes …",
-   6
-  ],
-  [
-   "CANDACE OWENS",
-   "instructed by his Epstein class masters",
-   "Dec 18, 2026",
-   "reacts after Congress overrides Trump's Epstein bill veto, claims POTUS will do as …",
-   6
-  ],
-  [
-   "MEDIA MATTERS FOR AMERICA",
-   "reminds me of that last scene in Reservoir Dogs where everybody shoots each other",
-   "Dec 18, 2026",
-   "Fox Business correspondent says Howard Lutnick’s testimony …",
-   6
-  ],
-  [
-   "LAURA LOOMER",
-   "Obsessed with the Epstein files",
-   "Dec 21, 2026",
-   "Laura Loomer targets Thomas Massie and brings up his late wife's autopsy",
-   6
-  ],
-  [
-   "MEDIA MATTERS FOR AMERICA",
-   "The most politically suicidal thing I've ever seen",
-   "Dec 17, 2026",
-   "Alex Jones on Trump vetoing the Epstein files bill: …",
-   6
-  ],
-  [
-   "JD VANCE",
-   "There's a very paranoid group over there around JD Vance",
-   "Dec 22, 2026",
-   "Fox host Brian Kilmeade: …",
-   6
-  ],
-  [
-   "TUCKER CARLSON",
-   "should have been impeached or removed from office",
-   "Dec 18, 2026",
-   "says Ron DeSantis … for \"signing a censorship law\"",
-   6
-  ],
-  [
-   "JENSEN HUANG",
-   "100% Back",
-   "Dec 22, 2026",
-   "Jensen Huang Says Nvidia Created Succession Plan for Emergencies",
-   6
-  ],
-  [
-   "SPACE",
-   "holy grail",
-   "Dec 22, 2026",
-   "SpaceX Starship Flight 16 live updates: TOWER CATCH! Starship landing nails 'holy grail of rocketry'",
-   6
-  ],
-  [
-   "CARBON BRIEF",
-   "not turn away from tackling",
-   "Dec 17, 2026",
-   "Q&A: What Andy Burnham’s UK ‘10-year plan’ means for climate, energy and nature",
-   6
-  ],
-  [
-   "MONEYWISE.COM",
-   "Like adding fuel to a fire",
-   "Dec 22, 2026",
-   "Tax expert says one key benefit is helping the wealthy leave the rest of us in the dust",
-   6
-  ],
-  [
-   "SATYA NADELLA",
-   "AI tax",
-   "Dec 21, 2026",
-   "warns of a permanent … on businesses, proposes cybersecurity reset",
-   6
-  ],
-  [
-   "SAM ALTMAN",
-   "hidden doomsday bunker",
-   "Dec 22, 2026",
-   "Inside Sam Altman’s $30-million California compound with a …",
-   6
-  ],
-  [
-   "FORTUNE",
-   "get some sleep over Christmas",
-   "Dec 17, 2026",
-   "Anthropic cofounder says … because 2027 will be 10 times as hard",
-   6
-  ],
-  [
-   "STEVE BALLMER",
-   "fall on sword",
-   "Dec 17, 2026",
-   "Clippers rumors: Adam Silver warned Steve Ballmer at Summer League to … in Kawhi Leonard scandal",
-   6
-  ],
-  [
-   "THEBANKER.COM",
-   "More flexibility",
-   "Dec 18, 2026",
-   "JPMorgan targets July for post-quantum encryption; … for lenders as FCA widens mortgage rules",
    6
   ]
  ],
  "headlines": [
   [
+   "\"site:gnet-research.org when:7d\" - Google News",
+   "Can IGAD’s Cyber Pillar Deliver? Assessing the 2026–2030 P/CVE Strategy’s Approach to Online Violent Extremism - Global Network on Extremism and Technology",
+   "Dec 23, 2026",
+   0
+  ],
+  [
+   "South China Morning Post",
+   "How exposed are China’s trade, energy and mineral ties in Cuba after US strikes?",
+   "Dec 29, 2026",
+   0
+  ],
+  [
+   "Reuters",
+   "China 'strongly condemns' US strike on Cuba, urges immediate stop to military operations",
+   "Dec 28, 2026",
+   0
+  ],
+  [
+   "el-observador.com",
+   "5 moments that reveal how Gavin Newsom changed criminal justice, from prisons to protests",
+   "Dec 25, 2026",
+   0
+  ],
+  [
+   "Erin in the Morning",
+   "Ohio Gov. Mike DeWine Signs Felony Drag Ban That Could Target Pride",
+   "Dec 17, 2026",
+   0
+  ],
+  [
+   "Fortune",
+   "First the Strait of Hormuz, now Straits of Florida: Cuba strike highlights another energy chokepoint",
+   "Dec 28, 2026",
+   0
+  ],
+  [
+   "CNBC",
+   "Corporate insiders used trusts to avoid gift tax and pass at least $178 billion to heirs, study finds",
+   "Dec 29, 2026",
+   0
+  ],
+  [
+   "Fortune",
+   "The Infatuation founder has survived 3 innovation waves. Now he’s working to make agents 'safe' for Chase",
+   "Dec 26, 2026",
+   0
+  ],
+  [
+   "USA Today",
+   "U.S. EPA approves listing of Iowa River segment as nitrate-impaired",
+   "Dec 24, 2026",
+   0
+  ],
+  [
+   "\"EPA when:7d\" - Google News",
+   "EPA Revises How it Evaluates Chemical Risks Under TSCA - National Marine Manufacturers Association",
+   "Dec 23, 2026",
+   0
+  ],
+  [
+   "Reuters",
+   "How we estimated Europe’s death toll from heat waves",
+   "Dec 23, 2026",
+   0
+  ],
+  [
+   "Fortune",
+   "Billionaire CEO gives $1,000 checks to college grads every year, but have to give half to charity",
+   "Dec 26, 2026",
+   0
+  ],
+  [
+   "TheStranger.com",
+   "Dear Hendrix",
+   "Dec 22, 2026",
+   0
+  ],
+  [
+   "TradingView",
+   "Weekly Recap: Palantir revenue rises 96% and FAA plans single-source deal",
+   "Dec 28, 2026",
+   0
+  ],
+  [
+   "Meridian Star",
+   "How did Tesla grow from a small startup into the best-known electric car maker?",
+   "Dec 23, 2026",
+   0
+  ],
+  [
+   "Celebplanes",
+   "Sergey Brin’s Gulfstream G650ER flies from Big Whale Cay to North Cat Cay",
+   "Dec 25, 2026",
+   0
+  ],
+  [
+   "Inshorts",
+   "Which billionaires gained and lost the most wealth in 2026? | Elon Musk remained the world's richest man | Inshorts",
+   "Dec 24, 2026",
+   0
+  ],
+  [
+   "The Business Journals",
+   "Rising shipping, food and labor costs weigh on Hawaii restaurants as longtime favorites close in 2026",
+   "Dec 29, 2026",
+   0
+  ],
+  [
+   "CBS News",
+   "Stock market sinks after U.S. airstrikes against Cuba",
+   "Dec 28, 2026",
+   0
+  ],
+  [
+   "Yahoo Finance",
+   "Moderna's 700% moonshot and Nvidia's $1.2 trillion free fall are making 2026 the stock market's wildest ride in years",
+   "Dec 24, 2026",
+   0
+  ],
+  [
+   "philstar.com",
+   "BARMM officials assure support for new regional police chief",
+   "Dec 29, 2026",
+   0
+  ],
+  [
+   "philstar.com",
+   "Mikee Quintos misses Thea Tolentino wedding due to PBB stint",
+   "Dec 29, 2026",
+   0
+  ],
+  [
+   "manilatimes.net",
+   "Majority of Filipinos say 2026 was difficult survey",
+   "Dec 29, 2026",
+   0
+  ],
+  [
+   "philstar.com",
+   "All I want for Christmas is food : How to keep your gut happy this holiday season",
+   "Dec 29, 2026",
+   0
+  ],
+  [
+   "philstar.com",
+   "Why Me , God ?",
+   "Dec 29, 2026",
+   0
+  ],
+  [
+   "sunstar.com.ph",
+   "PhilRice Maps El Niño Rice Risk Areas in Davao Region",
+   "Dec 29, 2026",
+   0
+  ],
+  [
    "Politico",
    "Far-right allies push McEntee toward a 2028 presidential bid",
    "Dec 22, 2026",
-   0
+   1
   ],
   [
    "Media Matters for America",
    "How Apple’s partner Newsmax covered the news in 2026: Conspiracy theories, hate, and deranged takes",
    "Dec 23, 2026",
-   0
+   1
   ],
   [
    "Media Matters for America",
    "Fox News co-host on US striking Cuba: \"Remember when we didn't know if it was drones or aliens in New Jersey? We don't have any intel connecting that, but I can almost guarantee you it's connected.\"",
    "Dec 28, 2026",
-   0
+   1
   ],
   [
    "NewsBreak: Local News & Alerts",
    "“It just looks dumb” – Linda Cohn Doesn’t Hold Back As Sophie Cunningham Gets Overlooked On Viral Female Athletes List",
    "Dec 28, 2026",
-   0
+   1
   ],
   [
    "NewsBreak: Local News & Alerts",
    "Sue Bird Comes Under Fire as Her Media Venture Allegedly Excludes Sophie Cunningham From Viral List Over Her Stance on Trans Athlete Eligibility",
    "Dec 27, 2026",
-   0
+   1
   ],
   [
    "New York Post",
    "Worst US airlines of 2026 revealed in new survey — check before booking them",
    "Dec 28, 2026",
-   0
+   1
   ],
   [
    "AP News",
    "Equifax credit score settlement deadline is here. Consumers may receive up to $280",
    "Dec 28, 2026",
-   0
+   1
   ],
   [
    "Fortune",
    "The US naval blockade is strangling Iran's economy, and Tehran's budget assumes zero oil revenue",
    "Dec 27, 2026",
-   0
+   1
   ],
   [
    "Los Angeles Times",
    "‘It’s outrageous’: Trump administration takes away funding from L.A. River revitalization",
    "Dec 23, 2026",
-   0
+   1
   ],
   [
    "https://eu-space.europa.eu/",
    "Record-breaking El Niño 2026",
    "Dec 26, 2026",
-   0
+   1
   ],
   [
    "Inside Climate News",
    "Rare Earths Versus Reindeer",
    "Dec 25, 2026",
-   0
+   1
   ],
   [
    "동아일보",
    "Unchecked inequality puts the future at risk",
    "Dec 24, 2026",
-   0
+   1
   ],
   [
    "TheStranger.com",
    "Pop Loser: Forget Christmas—I’m Celebrating the 10-Year Anniversary of Solange’s ‘A Seat at the Table’",
    "Dec 23, 2026",
-   0
+   1
   ],
   [
    "Gizmodo",
    "2026 Was the Year AI Stopped Making Sense",
    "Dec 24, 2026",
-   0
+   1
   ],
   [
    "The Japan Times",
    "Meta smart glasses may face Dutch ban amid privacy backlash",
    "Dec 24, 2026",
-   0
+   1
   ],
   [
    "Forbes",
    "SpaceX's Reported $250 Billion Nvidia Chip Buying Plan Includes Discounts And Priority Access",
    "Dec 23, 2026",
-   0
+   1
   ],
   [
    "Yahoo Finance",
    "Elon Musk is getting the Nvidia treatment that most companies can only dream of",
    "Dec 28, 2026",
-   0
+   1
   ],
   [
    "NPR",
    "2 SpaceX shares arrive in millions of Trump Accounts for children",
    "Dec 22, 2026",
-   0
+   1
   ],
   [
    "Yahoo Sports",
    "'I'd love to see': Kawhi Leonard sits atop Stephen A. Smith's list of Christmas wishes",
    "Dec 25, 2026",
-   0
+   1
   ],
   [
    "Yahoo Finance",
    "Musk says millions of newly claimed Trump Accounts will get free SpaceX stock 'as soon as possible'",
    "Dec 28, 2026",
-   0
+   1
   ],
   [
    "niezalezna.pl",
    "Joński zmieniał zdanie ws . Kuby wpis po wpisie . Internauci pytają : ″ kierownik dał pstryczka ?″",
    "Dec 28, 2026",
-   0
+   1
   ],
   [
    "money.pl",
    "Czekasz na OKI , a Twoje oszczędności nie pracują ? Sprawdź , jak możesz oszczędzać jeszcze przed jego uruchomieniem",
    "Dec 28, 2026",
-   0
+   1
   ],
   [
    "niezalezna.pl",
    "Polacy wybrali polityka mijającego roku . Prezydent Karol Nawrocki z wyraźną przewagą nad Tuskiem",
    "Dec 28, 2026",
-   0
+   1
   ],
   [
    "niezalezna.pl",
    "Koniec kadencji sędziego TK , Jarosława Wyrembaka . W Sejmie - dwie kandydatury",
    "Dec 28, 2026",
-   0
+   1
   ],
   [
    "money.pl",
    "Ile kosztuje dolar ? Kurs dolara do złotego PLN / USD 28 . 12 . 2026",
    "Dec 28, 2026",
-   0
+   1
   ],
   [
    "pomponik.pl",
    "Rolnik szuka żony 13 . Wiktor i Małgosia pokazali , jak spędzili święta . Fani gratulują w komentarzach",
    "Dec 28, 2026",
-   0
+   1
   ],
   [
    "The Nature Conservancy",
    "Supporting the Farm Bill",
    "Dec 21, 2026",
-   1
+   2
   ],
   [
    "Middle East Eye",
    "Hegseth denies pushing for new Iran strikes to pay mortgage on Tennessee home",
    "Dec 23, 2026",
-   1
+   2
   ],
   [
    "Lex Fridman Podcast",
    "#507 – Anthropic, Claude, Claude Code, AI Agents & the Future of Programming",
    "Dec 20, 2026",
-   1
+   2
   ],
   [
    "Washington Examiner",
    "Gavin Newsom edits himself into Home Alone 2 despite his own AI laws",
    "Dec 26, 2026",
-   1
+   2
   ],
   [
    "Media Matters for America",
    "Fox and Newsmax set the stage for the Trump admin's Somali deportation directive",
    "Dec 23, 2026",
-   1
+   2
   ],
   [
    "Fox News",
    "Christmas Day shooting at Mississippi Waffle House leaves one dead, another injured",
    "Dec 26, 2026",
-   1
+   2
   ],
   [
    "Fortune",
    "Canadians rushed to take out so much cash after cyber warnings that some ATMs and branches ran out",
    "Dec 26, 2026",
-   1
+   2
   ],
   [
    "Federal Reserve",
    "Federal Reserve issues FOMC statement",
    "Dec 9, 2026",
-   1
+   2
   ],
   [
    "Grist",
    "At ‘Disasterville,’ the National Guard uses VR to take teenagers to the climate front lines",
    "Dec 21, 2026",
-   1
+   2
   ],
   [
    "Law.com",
    "Sidley Promotes Largest Partner Class to Date Amid Broader Growth",
    "Dec 22, 2026",
-   1
+   2
   ],
   [
    "GovInfoSecurity",
    "Securonix Eyes Broader Threat Data in $800M OpenText Deal",
    "Dec 24, 2026",
-   1
+   2
   ],
   [
    "Forbes",
    "Forbes Daily: Billionaires Give To Colleges—With Strings Attached",
    "Dec 23, 2026",
-   1
+   2
   ],
   [
    "LSE Blogs",
    "2026 in Review: Ten \"Big Ideas\" about Inequality",
    "Dec 22, 2026",
-   1
+   2
   ],
   [
    "https://ascendants.in/",
    "Elon Musk Calls OpenAI a ‘Side Hustle’, Revives Larry Page AI Safety Dispute",
    "Dec 26, 2026",
-   1
+   2
   ],
   [
    "Open Magazine",
    "Satya Nadella's AI cyberattack warning: Is Big Tech making the world more expensive to keep safe?",
    "Dec 21, 2026",
-   1
+   2
   ],
   [
    "TheStreet",
    "Jamie Dimon says ‘our own stupid policies’ are why you can’t afford a home and reveals a fix",
    "Dec 23, 2026",
-   1
+   2
   ],
   [
    "Yeni Safak English",
    "SoftBank's Saudi ties in focus as CEO Son makes first appearance since journalist murder",
    "Dec 21, 2026",
-   1
+   2
   ],
   [
    "NewsBreak: Local News & Alerts",
    "‘As Damaging as the Kawhi (Leonard) Situation,’ ‘A Catastrophe’ – Bill Simmons Goes Off on Bucks GM After Gary Trent Jr. Controversy",
    "Dec 22, 2026",
-   1
+   2
   ],
   [
    "Cleveland.com",
    "Leonard Trawick Obituary (07/04/1933 - 11/29/2026) - Cleveland Heights, OH",
    "Dec 23, 2026",
-   1
+   2
   ],
   [
    "Axios",
    "SpaceX shares hit Trump Accounts today",
    "Dec 21, 2026",
-   1
+   2
   ],
   [
    "HuffPost UK",
    "Donald Trump Branded 'A Russian Asset' After Denying Moscow Was Behind Munitions Factory Blast",
    "Dec 25, 2026",
-   1
+   2
   ],
   [
    "BBC",
    "What we know about the sale of Red Cross headquarters to the Trump library foundation",
    "Dec 23, 2026",
-   1
+   2
   ],
   [
    "SA Trucker",
    "Shannon Cline: Viral Christmas Eve Kenworth Police Chase",
    "Dec 27, 2026",
-   1
+   2
   ],
   [
    "CNN",
    "Potential bomb cyclone nor’easter threatens heavy rain, snow and wind across Northeast",
    "Dec 26, 2026",
-   1
+   2
   ],
   [
    "Visual Capitalist",
    "Ranked: The Average Age of First-Time Mothers by Country",
    "Dec 25, 2026",
-   1
+   2
   ],
   [
    "Reuters",
    "Chilean court orders extension of shutdown at Anglo American's copper mine",
    "Dec 27, 2026",
-   1
+   2
   ],
   [
    "Reuters",
    "US, China agree to extend trade truce for six months despite chip tensions",
    "Dec 24, 2026",
-   2
+   3
   ],
   [
    "Mashable",
    "'SNL' sees Jeremy Culhane's Tucker Carlson return to 'Weekend Update' with holiday misery",
    "Dec 21, 2026",
-   2
+   3
   ],
   [
    "The Daily Beast",
    "Melania Reacts to Stunning Claim She Worked for Epstein",
    "Dec 19, 2026",
-   2
+   3
   ],
   [
    "Erin in the Morning",
    "SCOTUS Refuses To Force Trans Sports Bans On Blue States As Alito Rants About Trans “Sexual Urges”",
    "Dec 16, 2026",
-   2
+   3
   ],
   [
    "News On AIR",
    "West Bengal govt to sign MoUs for four airports to boost regional air connectivity | Akashvani News",
    "Dec 26, 2026",
-   2
+   3
   ],
   [
    "Reuters",
    "Brookfield sells stake in Google-linked hydropower plants valued at $3.4 billion",
    "Dec 22, 2026",
-   2
+   3
   ],
   [
    "CTech",
    "Varonis shareholders approve $6.3 billion Proofpoint acquisition after challenge to sale price",
    "Dec 23, 2026",
-   2
+   3
   ],
   [
    "Fortune",
    "‘Buy the home you can afford': Kevin O’Leary doubles down on telling $140,000 couples to think smaller",
    "Dec 22, 2026",
-   2
+   3
   ],
   [
    "Reuters",
    "Trump administration backs antitrust challenge to Bayer's corn seed practices",
    "Dec 22, 2026",
-   2
+   3
   ],
   [
    "\"EPA when:7d\" - Google News",
    "Repowering a Historic Landmark - U.S. Environmental Protection Agency (.gov)",
    "Dec 22, 2026",
-   2
+   3
   ],
   [
    "DTN Progressive Farmer",
    "Trump Orders Faster EPA Reviews of Four Widely Used Pesticides",
    "Dec 24, 2026",
-   2
+   3
   ],
   [
    "thestranger.com",
    "Find Our 2025 Guide to Seattle",
    "Aug 12, 2026",
-   2
+   3
   ],
   [
    "thestranger.com",
    "Hannah Sims Archives",
    "Dec 23, 2026",
-   2
+   3
   ],
   [
    "WSJ",
    "SpaceX Shares Donated by Elon Musk Land in Trump Accounts",
    "Dec 21, 2026",
-   2
+   3
   ],
   [
    "Business Insider",
    "Elon Musk's SpaceX stock donation to Trump Accounts comes with a little shameless self-promo",
    "Dec 21, 2026",
-   2
+   3
   ],
   [
    "New York Post",
    "Anthropic is increasingly run by an army of AI agents – leaving human workers scrambling to keep up: report",
    "Dec 23, 2026",
-   2
+   3
   ],
   [
    "Chosunbiz",
    "Microsoft CEO calls for early AI access for cyber defenders",
    "Dec 21, 2026",
-   2
+   3
   ],
   [
    "Just Blog Baby",
    "Raiders' defense fails again as Rob Leonard earns a D grade against Broncos",
    "Dec 21, 2026",
-   2
+   3
   ],
   [
    "KUOW",
    "Remembering the ‘cardinal sin’ that pushed Amazon into DIY shipping",
    "Dec 24, 2026",
-   2
+   3
   ],
   [
    "Leonard Funeral Home & Crematory",
    "Obituary for Nicholas J. Hoffmann",
    "Dec 23, 2026",
-   2
+   3
   ],
   [
    "Pindula News",
    "Mabvuku Interchange to open to traffic by 31 December",
    "Dec 22, 2026",
-   2
+   3
   ],
   [
    "Daily Maverick",
    "The people we lost in 2026 — remembering lives of service, compassion and creativity",
    "Dec 23, 2026",
-   2
+   3
   ],
   [
    "Pindula News",
    "Ministry of Education backtracks, says English still compulsory at O’ Level",
    "Dec 26, 2026",
-   2
+   3
   ],
   [
    "Pindula News",
    "Zimbabwe orders freeze on assets linked to Iran and North Korea",
    "Dec 23, 2026",
-   2
+   3
   ],
   [
    "BBC",
    "Hiking in Kenya: More taking to the mountains despite risks",
    "Dec 20, 2026",
-   2
+   3
   ],
   [
    "Herald.co.zw",
    "ZANU PF, CPC deepen ties",
    "Dec 23, 2026",
-   2
+   3
   ],
   [
    "The Bulwark",
    "Happy XMas (War Is Coming?)",
    "Dec 23, 2026",
-   3
+   4
   ],
   [
    "The i Paper",
    "Trump’s 6ft 9in son with Maga instincts – and a big choice to make",
    "Dec 23, 2026",
-   3
+   4
   ],
   [
    "ScreenRant",
    "John Wick Director’s New Heist Thriller Officially Confirms Streaming Release Date",
    "Dec 21, 2026",
-   3
+   4
   ],
   [
    "Erin in the Morning",
    "After Far-Right Resurgence In Spain, Conservative Government May End Legal Gender Self-Determination",
    "Dec 10, 2026",
-   3
+   4
   ],
   [
    "CalMatters",
    "By the numbers: A look back at Gavin Newsom’s climate legacy",
    "Dec 21, 2026",
-   3
+   4
   ],
   [
    "New York Post",
    "First psychedelic med to fight depression may be endorsed by FDA next year",
    "Dec 24, 2026",
-   3
+   4
   ],
   [
    "The Record from Recorded Future News",
    "City of Omaha confirms ransomware attack as states declare cyber emergencies",
    "Dec 23, 2026",
-   3
+   4
   ],
   [
    "Fortune",
    "Canada said to hold cash amid cyber threats. A bank backstop said deposits aren’t covered in a hack",
    "Dec 21, 2026",
-   3
+   4
   ],
   [
    "Balkanweb.com",
    "Copernicus raises alarm: 2026 is expected to be the second hottest year in history, the world crosses the 1.5°C threshold",
    "Dec 21, 2026",
-   3
+   4
   ],
   [
    "Inside Climate News",
    "Caught, Sold, Caged, Shipped: How Exotic Animals End Up in the US",
    "Dec 22, 2026",
-   3
+   4
   ],
   [
    "JD Supra",
    "EPA Retiring Online Archive Documents and Search Tool — Older EPA Documents May Be Impossible to Find",
    "Dec 21, 2026",
-   3
+   4
   ],
   [
    "The Commercial Appeal",
    "Memphis' Penny Hardaway calls Xavier Miles' death 'devastating'",
    "Dec 23, 2026",
-   3
+   4
   ],
   [
    "Business Insider",
    "I was a butler for the uber-rich and help billionaires hire staff. This is how they run their households.",
    "Dec 25, 2026",
-   3
+   4
   ],
   [
    "WHYY",
    "Ink",
    "Dec 23, 2026",
-   3
+   4
   ],
   [
    "The Cool Down",
    "Two AI researchers take aim at Sam Altman and Dario Amodei at Paris summit",
    "Dec 20, 2026",
-   3
+   4
   ],
   [
    "Newser",
    "Vance May Have a Rupert Murdoch Problem",
    "Dec 21, 2026",
-   3
+   4
   ],
   [
    "Yahoo Tech",
    "From Mark Zuckerberg's smart glasses backlash to Jensen Huang scrutiny, how much of 2026's tech news do you remember? Take our end of year quiz",
    "Dec 21, 2026",
-   3
+   4
   ],
   [
    "ESPN",
    "Ryan Leonard scores goal for Capitals",
    "Dec 21, 2026",
-   3
+   4
   ],
   [
    "CNBC",
    "Jim Cramer identifies 5 stock market ‘no-fly zones’ for investors to avoid",
    "Dec 22, 2026",
-   3
+   4
   ],
   [
    "Bloomberg.com",
    "US Stock Futures Steady Ahead of Inflation Report: Markets Wrap",
    "Dec 22, 2026",
-   3
+   4
   ],
   [
    "World - Latest - Google News",
    "Russian attack kills two, threatening fragile truce with Ukraine - ABC News & Headlines – Australian Broadcasting Corporation",
    "Dec 25, 2026",
-   3
+   4
   ],
   [
    "SMH.com.au",
    "Tourists chasing Santa and Northern Lights push Finnish city to its limit",
    "Dec 24, 2026",
-   3
+   4
   ],
   [
    "CNN",
    "Out of office, Netanyahu takes the campaign against Eisenkot’s new government to the streets",
    "Dec 19, 2026",
-   3
+   4
   ],
   [
    "CODE Sports",
    "‘He looked fresh’: Inside Cummins, Hazlewood Boxing Day Test bid",
    "Dec 22, 2026",
-   3
+   4
   ],
   [
    "The Conversation",
    "Is the UN still fit for purpose, and how do we fix it?",
    "Dec 22, 2026",
-   3
+   4
   ],
   [
    "SMH.com.au",
    "King warns against tech ‘eclipse’ of humanity in Christmas message",
    "Dec 25, 2026",
-   3
+   4
   ],
   [
    "The Bulwark",
    "Former Commerce Secretary Tears Into Howard Lutnick’s Incompetence (w/ Gina Raimondo)",
    "Dec 22, 2026",
-   4
+   5
   ],
   [
    "Media Matters for America",
    "Media error: Format(s) not supported or source(s) not found",
    "Dec 22, 2026",
-   4
+   5
   ],
   [
    "inkl",
    "Thomas Massie Admits He 'Speculated' About Melania Trump and Epstein Files but Still Refuses To Apologise on NBC",
    "Dec 20, 2026",
-   4
+   5
   ],
   [
    "OutSports",
    "Russell Wilson paints ‘BEARS’ on his nails to support Caleb Williams",
    "Dec 20, 2026",
-   4
+   5
   ],
   [
    "HR Dive",
    "7 state and local updates to know from 2026",
    "Dec 23, 2026",
-   4
+   5
   ],
   [
    "Fortune",
    "Even central bankers are urging people to hold cash as the financial sector faces more cyberattacks",
    "Dec 19, 2026",
-   4
+   5
   ],
   [
    "Federal Reserve",
    "Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances",
    "Nov 20, 2026",
-   4
+   5
   ],
   [
    "Fortune",
    "Kalshi’s $40 billion sports-betting empire faces a Supreme Court reckoning as soon as June",
    "Dec 20, 2026",
-   4
+   5
   ],
   [
    "\"EPA when:7d\" - Google News",
    "US EPA Loosens Emission Regulations for Heavy-Duty Trucks - New Jersey Business & Industry Association",
    "Dec 21, 2026",
-   4
+   5
   ],
   [
    "Carbon Brief",
    "Climate change will drive ‘catastrophic’ mass coral bleaching over next six months",
    "Dec 16, 2026",
-   4
+   5
   ],
   [
    "The Guardian",
    "Eleven former officials sue Trump administration for revoking security clearances",
    "Dec 18, 2026",
-   4
+   5
   ],
   [
    "Businesskorea",
    "Young Koreans’ Net Worth Gap Reaches 58.5 Times, Far Exceeding Income Divide",
    "Dec 24, 2026",
-   4
+   5
   ],
   [
    "WLRN",
    "Healthier patients or richer billionaires? Two authors on AI’s promise",
    "Dec 22, 2026",
-   4
+   5
   ],
   [
    "Fort Worth Report",
    "JPMorgan CEO bullish on Fort Worth, Texas with growing presence",
    "Dec 21, 2026",
-   4
+   5
   ],
   [
    "Bitcoin Magazine",
    "JPMorgan Says Bitcoin Positioning Turns Bearish on Quantum Fears as Dimon Sets July Target",
    "Dec 18, 2026",
-   4
+   5
   ],
   [
    "Marketing4eCommerce",
    "Mark Zuckerberg becomes a father again as Meta limits scrolling",
    "Dec 18, 2026",
-   4
+   5
   ],
   [
    "The Defiant",
    "JPMorgan Halts Tech Work to Counter AI Hacks: WSJ",
    "Dec 21, 2026",
-   4
+   5
   ],
   [
    "Bloomberg.com",
    "US Stocks Soar on Exuberance Around AI Trade: Markets Wrap",
    "Dec 17, 2026",
-   4
+   5
   ],
   [
    "NPR",
    "What to know about Trump Accounts — and their $1,000 gift",
    "Dec 20, 2026",
-   4
+   5
   ],
   [
    "SLAM Online",
    "Kawhi Leonard Sidelined Until At Least After All-Star Break",
    "Dec 18, 2026",
-   4
+   5
   ],
   [
    "The Australian",
    "Trump and new Israeli PM align on Iran, Gaza and Syria",
    "Dec 23, 2026",
-   4
+   5
   ],
   [
    "Japan Today",
    "Japan enacts law for largest postwar cut in lower house seats",
    "Dec 23, 2026",
-   4
+   5
   ],
   [
    "The Age",
    "Ukraine strikes halt all transport across Crimean bridge, Kyiv says",
    "Dec 20, 2026",
-   4
+   5
   ],
   [
    "World - Latest - Google News",
    "A decade-old book is horrifyingly prescient about our global outlook - ABC News & Headlines – Australian Broadcasting Corporation",
    "Dec 18, 2026",
-   4
+   5
   ],
   [
    "The Straits Times",
    "BN quits Anwar’s government: Political blow or breathing space?",
    "Dec 21, 2026",
-   4
+   5
   ],
   [
    "Reuters",
    "Iran's security chief promises revenge for 'hasty assassinations'",
    "Dec 22, 2026",
-   4
+   5
   ],
   [
    "Reuters",
    "China records first shipment of gallium to the US since 2023",
    "Dec 20, 2026",
-   5
+   6
   ],
   [
    "Ynetnews",
    "Tucker Carlson claims Hegseth pushed Eisenkot to launch new strikes on Iran",
    "Dec 23, 2026",
-   5
+   6
   ],
   [
    "Lex Fridman Podcast",
    "#486 – Michael Levin: Hidden Reality of Alien Intelligence & Biological Life",
    "Nov 30, 2025",
-   5
+   6
   ],
   [
    "Advocate.com",
    "Ohio Republicans vote to protect parents who reject trans children but fall short on LGBTQ+ book restrictions",
    "Dec 17, 2026",
-   5
+   6
   ],
   [
    "Yahoo",
    "California beauty products to change forever under new law — including shampoo",
    "Dec 18, 2026",
-   5
+   6
   ],
   [
    "Fortune",
    "Gold ETFs pulled in $50 billion from U.S. investors in 2025 while bar and coin demand fell 25%",
    "Dec 19, 2026",
-   5
+   6
   ],
   [
    "Fortune",
    "Current price of oil as of Dec. 22, 2026",
    "Dec 22, 2026",
-   5
+   6
   ],
   [
    "Fortune",
    "Top CD rates from major banks Dec. 22, 2026: Chase CDs, Bank of America CDs, Citibank CDs, and more",
    "Dec 22, 2026",
-   5
+   6
   ],
   [
    "Carbon Brief",
    "Explainer: How climate change is affecting the Earth’s ‘carbon sinks’",
    "Dec 8, 2026",
-   5
+   6
   ],
   [
    "Inside Climate News",
    "Data Centers Are Coming to a Drought-Prone Texas County. How Much Water Will They Need?",
    "Dec 21, 2026",
-   5
+   6
   ],
   [
    "EnergyTransition.org",
    "1: Combating the climate crisis",
    "Dec 18, 2026",
-   5
+   6
   ],
   [
    "TheStranger.com",
    "Take The Stranger’s 2027 Sex Survey",
    "Dec 22, 2026",
-   5
+   6
   ],
   [
    "thestranger.com",
    "Insomnia Archives",
    "Mar 31, 2026",
-   5
+   6
   ],
   [
    "TechStory",
    "Founder Mode On: Sergey Brin Steps Up on AI as Hassabis",
    "Dec 19, 2026",
-   5
+   6
   ],
   [
    "The Economic Times",
    "Anthropic CEO Dario Amodei says ‘we could have crushed our competitors’ with Mythos AI model",
    "Dec 18, 2026",
-   5
+   6
   ],
   [
    "International Business Times Australia",
    "Nikkei 225 Stocks to Watch in 2027: SoftBank, Kioxia and MUFG Lead a Watchlist as Japan Battles a Bear Market",
    "Dec 19, 2026",
-   5
+   6
   ],
   [
    "Yahoo Tech",
    "Anthropic CEO Dario Amodei Says AI Is Building Its Own Successors and ‘Ten Generations’ Nobody Understands: Ready to ‘Snowball’",
    "Dec 16, 2026",
-   5
+   6
   ],
   [
    "Yahoo Sports",
    "Raptors Get Brutal News About Kawhi Leonard’s Injury",
    "Dec 18, 2026",
-   5
+   6
   ],
   [
    "Business Insurance",
    "Houthis threaten attacks on Saudi shipping hubs",
    "Dec 21, 2026",
-   5
+   6
   ],
   [
    "WSJ",
    "The Search for Value in the Stock Market Has Become Really Weird",
    "Dec 18, 2026",
-   5
+   6
   ],
   [
    "haberler.com",
    "Tartışma yaratan görüntü ! İzleyen herkes Bakanlığı etiketleyip sordu : Bu kim ?",
    "Dec 23, 2026",
-   5
+   6
   ],
   [
    "61saat.com",
    "Mithat Pala Trabzonspora gelmek istiyor mu ? Takas ihtimali gündemde",
    "Dec 23, 2026",
-   5
+   6
   ],
   [
    "yeniasir.com.tr",
    "BİREYSEL EMEKLİLİK SON DURUM 2027 | BES kesintisi ne kadar olacak ? BES aylık ne kadar ?",
    "Dec 23, 2026",
-   5
+   6
   ],
   [
    "yeniasir.com.tr",
    "Kırmızı ve yeşilin büyüsü evleri sarıyor ! Yılbaşı dekorasyonlarında yeni yıl esintisi",
    "Dec 23, 2026",
-   5
+   6
   ],
   [
    "haberler.com",
    "Eşref Tek kaç sezon olacak , toplam kaç sezon çekilecek ?",
    "Dec 23, 2026",
-   5
+   6
   ],
   [
    "haber1.com",
    "Çorumda İlk Çağlardan Günümüze Sıfır Atık Sergisi açıldı",
    "Dec 23, 2026",
-   5
-  ],
-  [
-   "Lex Fridman Podcast",
-   "#470 – James Holland: World War II, Hitler, Churchill, Stalin & Biggest Battles",
-   "May 24, 2025",
-   6
-  ],
-  [
-   "Mediaite",
-   "WATCH: Nick Fuentes Coordinated Efforts for His Fans to Heckle JD Vance at TPUSA Event",
-   "Dec 20, 2026",
-   6
-  ],
-  [
-   "Yahoo News New Zealand",
-   "Manosphere Influencer 'Clavicular' Pleads Not Guilty To Rape Charges",
-   "Dec 21, 2026",
-   6
-  ],
-  [
-   "Advocate.com",
-   "Anti-trans Alabama governor-elect Tommy Tuberville was the lone senator to vote against releasing more Epstein files",
-   "Dec 18, 2026",
-   6
-  ],
-  [
-   "Erin in the Morning",
-   "The Colorado Trans Sports Ban May Go Unchallenged. This Is A Mistake.",
-   "Dec 7, 2026",
-   6
-  ],
-  [
-   "Federal Reserve",
-   "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
-   "Nov 12, 2026",
-   6
-  ],
-  [
-   "Fortune",
-   "Two weeks after Masterworks bought Rally, its co-founder launches a new collectibles firm",
-   "Dec 17, 2026",
-   6
-  ],
-  [
-   "Federal Reserve",
-   "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
-   "Nov 24, 2026",
-   6
-  ],
-  [
-   "Inside Climate News",
-   "Aman Azhar",
-   "Dec 21, 2026",
-   6
-  ],
-  [
-   "Grist",
-   "How Trump’s science cuts rippled across the Great Lakes",
-   "Dec 15, 2026",
-   6
-  ],
-  [
-   "Inside Climate News",
-   "The Metals Company",
-   "Dec 19, 2026",
-   6
-  ],
-  [
-   "Equitable Growth",
-   "Expert Focus: Intersections between racial equity and disaggregation of data",
-   "Dec 19, 2026",
-   6
-  ],
-  [
-   "Fox Business",
-   "Lone Star exodus? Wealthy Texans eye booming Florida billionaire hub after state turns blue, execs say",
-   "Dec 17, 2026",
-   6
-  ],
-  [
-   "ClutchPoints",
-   "Clippers rumors: Adam Silver warned Steve Ballmer at Summer League to ‘fall on sword’ in Kawhi Leonard scandal",
-   "Dec 17, 2026",
-   6
-  ],
-  [
-   "Yahoo Finance",
-   "Jamie Dimon Compared AI Labs to Arsonists — Now Microsoft’s Satya Nadella Warns of a ‘Permanent Tax on the World’",
-   "Dec 21, 2026",
-   6
-  ],
-  [
-   "NewsBytes",
-   "Sergey Brin's return to Google fuels AI strategy debates",
-   "Dec 21, 2026",
-   6
-  ],
-  [
-   "Benzinga",
-   "‘They’re Above the Law’: Anthropic’s Dario Amodei Takes a Dig at Nvidia CEO Jensen Huang — ‘So Important’",
-   "Dec 18, 2026",
-   6
-  ],
-  [
-   "eluniversal.com.mx",
-   "Yo no estoy ni a favor ni en contra : Sheinbaum sobre que alcaldes pueden reelegirse en 2027",
-   "Dec 22, 2026",
-   6
-  ],
-  [
-   "elfinanciero.com.mx",
-   "¿ Qué sorprende a los CEO de hacer negocios en China ? Esto revelan los ejecutivos",
-   "Dec 22, 2026",
-   6
-  ],
-  [
-   "elfinanciero.com.mx",
-   "Fofo Márquez recibe un amparo para reducir su condena : ¿ Cuándo saldrá de prisión ? – El Financiero",
-   "Dec 22, 2026",
-   6
-  ],
-  [
-   "excelsior.com.mx",
-   "Asesinan a balazos a un hombre en calles del Centro Histórico de CDMX",
-   "Dec 21, 2026",
-   6
-  ],
-  [
-   "tiempo.com.mx",
-   "Salió de su casa en Las Malvinas y no volvió , buscan a Carlos Ramírez",
-   "Dec 21, 2026",
-   6
-  ],
-  [
-   "elfinanciero.com.mx",
-   "Peso mexicano , sin regalo de Navidad : Retrocede ante cautela por tensiones geopolíticas – El Financiero",
-   "Dec 22, 2026",
    6
   ]
  ],
  "numbers": [
   [
+   "$10",
+   "The New York Times",
+   "Dec 28, 2026",
+   "Bill Gates Has Donated at Least $10 Billion to a New Nonprofit",
+   0
+  ],
+  [
+   "$10B",
+   "GeekWire",
+   "Dec 29, 2026",
+   "Bill Gates has a new $10B nonprofit with more leeway than the Gates Foundation",
+   0
+  ],
+  [
+   "$400",
+   "New Santa Ana",
+   "Dec 28, 2026",
+   "Gov. Newsom and California Democrats approve health care tax that could cost families $400 more",
+   0
+  ],
+  [
+   "$6.6 billion",
+   "Reuters",
+   "Dec 23, 2026",
+   "UK watchdog accepts Brink's remedies, clears $6.6 billion NCR Atleos acquisition",
+   0
+  ],
+  [
+   "$332 billion",
+   "CNBC",
+   "Dec 25, 2026",
+   "Copper faces a $332 billion mining investment gap even as prices slide",
+   0
+  ],
+  [
+   "94%",
+   "매일경제",
+   "Dec 24, 2026",
+   "“I’m a Seoul Homeowner’s Kid, You’re a Jeonse Renter’s Kid”... Real Estate Drives 94% of Korea’s Wealth Gap",
+   0
+  ],
+  [
+   "$169 billion",
+   "Fortune",
+   "Dec 29, 2026",
+   "Oracle’s Larry Ellison and LVMH's Bernard Arnault have lost a combined $169 billion in 2026",
+   0
+  ],
+  [
+   "$1.6",
+   "36Kr",
+   "Dec 29, 2026",
+   "Top 10 Billionaires with the Largest Wealth Growth in 2026: Their Combined Average Daily Wealth Gain Reaches $1.6 Billion USD",
+   0
+  ],
+  [
+   "$625",
+   "Utah Money Watch",
+   "Dec 28, 2026",
+   "PART ONE: Could Google Invest Over $625 Billion in Rural Utah? Newly Released Government Documents Reveal That Possibility and a Proposed $6.137 Billion Tax Incentive",
+   0
+  ],
+  [
+   "$30M",
+   "Yahoo Sports",
+   "Dec 23, 2026",
+   "BREAKING: NBA Suspends Clippers Owner, Fines Team $30M & More",
+   0
+  ],
+  [
    "$30",
    "The Times of India",
    "Dec 22, 2026",
    "Sam Altman is building a suspected 'doomsday bunker' for AI apocalypse as OpenAI CEO spends over $30 mill",
-   0
+   1
   ],
   [
    "$1.4 trillion",
    "Fortune",
    "Dec 24, 2026",
    "Trump shocked by the size of his own $1.4 trillion farm bill: 'If I heard that, I probably wouldn't have approved it'",
-   0
+   1
   ],
   [
    "100%",
    "NewsBreak: Local News & Alerts",
    "Dec 24, 2026",
    "“100%” – Jessica Pegula Vows To Keep Wild Promise If Buffalo Bills Reach Super Bowl",
-   0
+   1
   ],
   [
    "$280",
    "AP News",
    "Dec 28, 2026",
    "Equifax credit score settlement deadline is here. Consumers may receive up to $280",
-   0
+   1
   ],
   [
    "$2 billion",
    "Reuters",
    "Dec 23, 2026",
    "Senegal secures $2 billion IMF rescue, paving way for debt restructuring",
-   0
+   1
   ],
   [
    "$20",
    "Inside Climate News",
    "Dec 28, 2026",
    "Immigration Crackdown Undermines a $20 Million Bid to Revive Texas Fishery",
-   0
+   1
   ],
   [
    "7%",
    "Seeking Alpha",
    "Dec 24, 2026",
    "Red Cat Holdings climbs 7% as broader market ETFs gain (RCAT)",
-   0
+   1
   ],
   [
    "3,302",
    "Nation Thailand",
    "Dec 28, 2026",
    "China leads net gains as global billionaire count hits 3,302",
-   0
+   1
   ],
   [
    "1%",
    "Chosunbiz",
    "Dec 27, 2026",
    "Korea's real estate wealth gap widens as top 1% threshold hits 3.4 billion won",
-   0
+   1
   ],
   [
    "$7,",
    "Observer",
    "Dec 23, 2026",
    "For $7, Dario Amodei and Six Co-Founders Kept a Majority of Anthropic’s Votes",
-   0
+   1
   ],
   [
    "$20 billion",
    "Yahoo Finance",
    "Dec 22, 2026",
    "Musk, SpaceX begin donating $20 billion to Trump Accounts for children",
-   0
+   1
   ],
   [
    "$607 billion",
    "Fortune",
    "Dec 25, 2026",
    "Trump's farm bill lets farmers borrow nearly twice as much, just as their debt heads for $607 billion",
-   1
+   2
   ],
   [
    "40%",
    "AgWeb",
    "Dec 23, 2026",
    "New Farm Bill Hikes Loan Caps 40% to 80% and Overhauls Critical Tax Rules",
-   1
+   2
   ],
   [
    "3,000",
    "WMUR",
    "Dec 27, 2026",
    "Global billionaire count tops 3,000 for the first time. Here's the country that had the most",
-   1
+   2
   ],
   [
    "$118 billion",
    "Fortune",
    "Dec 24, 2026",
    "Nvidia put its name behind $118 billion in guarantees for the AI boom. S&P just cut its debt rating, outlook negative",
-   1
+   2
   ],
   [
    "$50K",
    "Seeking Alpha",
    "Dec 24, 2026",
    "Bitcoin rebounds to near $50K amid broader market rise, easing quantum worries (BTC-USD)",
-   1
+   2
   ],
   [
    "$800M",
    "GovInfoSecurity",
    "Dec 24, 2026",
    "Securonix Eyes Broader Threat Data in $800M OpenText Deal",
-   1
+   2
   ],
   [
    "$776M",
    "FourWeekMBA",
    "Dec 26, 2026",
    "Google’s Sergey Brin Gave Away $776M of Stock in 2026",
-   1
+   2
   ],
   [
    "$1,000",
    "WSJ",
    "Dec 24, 2026",
    "Your $1,000-a-Night Hotel Bill Is the Stock Market’s New Winning Trade",
-   1
+   2
   ],
   [
    "5%",
    "Fortune",
    "Dec 23, 2026",
    "YouTuber Marina Mogilko sold 5% of 30 years of earnings for $1.7 million. She'd do it again, on new terms",
-   2
+   3
   ],
   [
    "$6.3",
    "The Hacker News",
    "Dec 21, 2026",
    "FBI Exposes North Korea-Linked Fake Blockchain Firm Linked to $6.3 Billion Binance Heist",
-   2
+   3
   ],
   [
    "91,000",
    "NYC.gov",
    "Dec 22, 2026",
    "Mamdani Administration Releases 91,000 Additional September 11th Records, Including Long-Sought DEP Reports to Mayors Giuliani and Bloomberg",
-   2
+   3
   ],
   [
    "$57.7 million",
    "Bushwick Daily",
    "Dec 22, 2026",
    "Billionaires’ Row owners owe $57.7 million toward Hochul’s $500 million pied-à-terre tax goal as Jan. 4 deadline nears",
-   2
+   3
   ],
   [
    "$700",
    "WSJ",
    "Dec 24, 2026",
    "Ex-Wife of Korean Tycoon Gets $700 Million in Latest Tech Billionaire Divorce",
-   2
+   3
   ],
   [
    "$1,000",
    "Fortune",
    "Dec 26, 2026",
    "Billionaire CEO gives $1,000 checks to college grads every year, but have to give half to charity",
-   2
+   3
   ],
   [
    "10%",
    "TechRadar",
    "Dec 19, 2026",
    "Anthropic CEO Amodei rejects a 10% chance that AI will wipe out humanity",
-   2
+   3
   ],
   [
    "4%",
    "Nasdaq",
    "Dec 22, 2026",
    "Stock Market Midday, Dec. 22: Nvidia Drops 4%, Marvell Plunges 9% as New China Chip Restrictions Rattle Wall Street",
-   2
+   3
   ],
   [
    "10%",
    "Howl.link",
    "Dec 23, 2026",
    "Credit Card Rate Cap at 10% — Who Gets Turned Down?",
-   3
+   4
   ],
   [
    "$1.46",
    "WSJ",
    "Dec 22, 2026",
    "Shell to Sell Stake in Silicon Ranch to Apollo for $1.46 Billion",
-   3
+   4
   ],
   [
    "$10,000",
    "Yahoo Finance",
    "Dec 24, 2026",
    "Prediction: A $10,000 Investment in SpaceX Made Now Would Be Worth This Much by the End of 2027 if It Adds 20 Gigawatts of Compute Capacity",
-   3
+   4
   ],
   [
    "$93.5",
    "Native News Online",
    "Dec 23, 2026",
    "Trump Administration Diverts $93.5 Million From New Mexico Tribal Water Infrastructure Project to Florida",
-   3
+   4
   ],
   [
    "$7",
    "The New York Times",
    "Dec 19, 2026",
    "Trump Administration Bypasses Congress to Advance Nearly $7 Billion in Arms to Israel",
-   3
+   4
   ],
   [
    "94%",
    "BigGo Finance",
    "Dec 24, 2026",
    "South Korea's Youth Net Worth Gap Hits 58-Fold; Real Estate Explains 94% of Net Worth Inequality",
-   3
+   4
   ],
   [
    "$320,000",
    "The Times",
    "Dec 25, 2026",
    "The $320,000 job that’s safe from AI: cooking for its billionaires",
-   3
+   4
   ],
   [
    "$12.5 billion",
    "Fortune",
    "Dec 25, 2026",
    "Billionaire behind $12.5 billion BlackRock deal has hunted 50 years for the Harvard worker who helped him",
-   3
+   4
   ],
   [
    "300,000",
    "MarketBeat",
    "Dec 23, 2026",
    "Samsara (NYSE:IOT) Stock: Insider Marc Andreessen Sells 300,000 Shares",
-   3
+   4
   ],
   [
    "$10M",
    "Sports World News",
    "Dec 19, 2026",
    "The Clippers' fine went from $10M to $30M, and Kawhi Leonard's own signature meant they couldn't appeal it.",
-   3
+   4
   ],
   [
    "$2.2 million",
    "Fortune",
    "Dec 23, 2026",
    "‘We can survive off-grid’: Sam Altman has reinforced basements and a $2.2 million ranch power plan",
-   4
+   5
   ],
   [
    "22%",
    "Fortune",
    "Dec 22, 2026",
    "Social Security's 22% cut, state by state: Connecticut retirees would lose the most, $6,094 a year",
-   4
+   5
   ],
   [
    "$140,000",
    "Fortune",
    "Dec 22, 2026",
    "‘Buy the home you can afford': Kevin O’Leary doubles down on telling $140,000 couples to think smaller",
-   4
+   5
   ],
   [
    "4,400",
    "EWTN News",
    "Dec 23, 2026",
    "U.S. bishops’ migration committee criticizes Trump administration plan to deport 4,400 Somalis",
-   4
+   5
   ],
   [
    "$1.22B",
    "ESG Dive",
    "Dec 18, 2026",
    "New York, other states sue Trump administration over $1.22B offshore wind buyback",
-   4
+   5
   ],
   [
    "$6.3M",
    "The Highlands Current",
    "Dec 19, 2026",
    "Billionaire Donates $6.3M to Food Bank",
-   4
+   5
   ],
   [
    "$203bn",
    "Al Jazeera",
    "Dec 23, 2026",
    "World’s richest man Elon Musk increases his wealth by $203bn in 2026",
-   4
+   5
   ],
   [
    "$275M",
    "Globest",
    "Dec 23, 2026",
    "Gencom Continues NYC Hotel Investments With $275M Refi on Billionaires' Row",
-   4
+   5
   ],
   [
    "$1",
    "AFR",
    "Dec 21, 2026",
    "Single-digit salary won’t hurt Huang’s fortune that swings $1b a day",
-   4
+   5
   ],
   [
    "$20",
    "The New York Times",
    "Dec 21, 2026",
    "Musk and SpaceX Donate $20 Billion to Children’s Investment Accounts",
-   4
+   5
   ],
   [
    "2,000",
    "azcentral.com and The Arizona Republic",
    "Dec 20, 2026",
    "White supremacist Nick Fuentes draws protests and 2,000 to Mesa rally",
-   5
+   6
   ],
   [
    "$25M",
    "FOX 5 DC",
    "Dec 22, 2026",
    "President Trump defends $25M sale of DC Red Cross headquarters amid backlash",
-   5
+   6
   ],
   [
    "$2.7 million",
    "CBS News",
    "Dec 21, 2026",
    "Marin County gets $2.7 million in state funding to mitigate sea level rise",
-   5
+   6
   ],
   [
    "$15.75 million",
    "California State Portal | CA.gov",
    "Dec 22, 2026",
    "Governor Newsom’s administration fines 30 mortgage lenders $15.75 million for stonewalling LA fire survivors",
-   5
+   6
   ],
   [
    "8,000",
    "California State Portal | CA.gov",
    "Dec 21, 2026",
    "Governor Newsom delivers California’s biggest year ever for clean energy: 8,000+ megawatts added as pollution falls and the economy grows",
-   5
+   6
   ],
   [
    "4.3%",
    "Fox Business",
    "Dec 23, 2026",
    "US economy grew at a 4.3% pace in third quarter",
-   5
+   6
   ],
   [
    "$500K",
    "Fortune",
    "Dec 20, 2026",
    "Founder racked up $500K in debt after starting a cleaning company at 19 and paid it off in 8 years",
-   5
+   6
   ],
   [
    "$46T",
    "Dealroom",
    "Dec 23, 2026",
    "Masayoshi Son forecasts $46T superintelligence economy by 2040 and warns on open-source AI",
-   5
+   6
   ],
   [
    "$1,000",
    "NPR",
    "Dec 20, 2026",
    "What to know about Trump Accounts — and their $1,000 gift",
-   5
-  ],
-  [
-   "$371M",
-   "9to5Mac",
-   "Dec 22, 2026",
-   "Massive AT&T data breach to cost carrier $371M, customers get $177M of it",
-   6
-  ],
-  [
-   "$45",
-   "Futurism",
-   "Dec 21, 2026",
-   "$45 Billion Data Center Collapses in on Itself During High Winds",
-   6
-  ],
-  [
-   "$400",
-   "Inside Climate News",
-   "Dec 22, 2026",
-   "Residents Prevail in Zoning Lawsuit Over $400 Million Liquefied Natural Gas Plant",
-   6
-  ],
-  [
-   "$275M",
-   "Commercial Observer",
-   "Dec 22, 2026",
-   "Gencom Secures $275M Refinancing for Billionaires’ Row Hotel",
-   6
-  ],
-  [
-   "$30M",
-   "New York Post",
-   "Dec 22, 2026",
-   "Sam Altman’s $30M doomsday compound sparks calls for AI crackdown: ‘This isn’t normal’",
    6
   ]
  ],
  "failed": [
-  "news-tab:gdelt:china (HTTPError: HTTP Error 429: Too Many Requests)"
+  "gnews:Trump \"Truth Social\" post (HTTPError: HTTP Error 429: Too Many Requests)",
+  "news-tab:gdelt:china (HTTPError: HTTP Error 429: Too Many Requests)",
+  "news-tab:gdelt:germany (HTTPError: HTTP Error 429: Too Many Requests)"
  ]
 }
