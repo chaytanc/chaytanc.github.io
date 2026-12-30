@@ -87,16 +87,43 @@ function change(pts, unit) {
 }
 const CHOICES = { layout: ['Overview', 'Full scroll', 'One trend'], chart: ['Bars', 'Line', 'Area'], news: ['First', 'Tucked away', 'Off'], look: ['Dark', 'Paper'] };
 const LABELS = { layout: 'Layout', chart: 'Charts', news: 'Headlines', look: 'Look' };
-let opts = { layout: 'Overview', chart: 'Bars', history: '1 year', news: 'Tucked away', look: 'Dark' };
+let opts = { layout: 'Overview', chart: 'Bars', history: '1 year', news: 'Tucked away', look: 'Dark', filter: 'Smart' };
 try { opts = { ...opts, ...JSON.parse(localStorage.getItem('cc-opts2') || '{}') }; } catch (e) {}
 let openTrend = null, page = 'Trends', query = '', content = null, data = null, notice = '';
 function buttons(parent, label, names, isOn, pick) {
   const row = el('div', '', parent, 'chips'); if (label) el('small', label, row);
   for (const name of names) { const b = el('button', name, row); b.setAttribute('aria-pressed', String(isOn(name))); b.onclick = () => pick(name); }
 }
+const EDIT_URL = 'https://github.com/chaytanc/chaytanc.github.io/edit/command-center/_command_center/searches.json';
+const googleNews = (q) => 'https://news.google.com/search?q=' + encodeURIComponent(q + ' when:7d');
+const rating = (outlet) => data?.outlets?.[outlet] || content.outlets[outlet] || 'unrated, new to my list';
 function headlineList(news, out) {
   const ul = el('ul', '', out);
-  for (const n of news) { const li = el('li', '', ul); link(n.title, n.url, li); el('small', ' · ' + n.outlet + ' · ' + n.date + ' · reputability: ' + (content.outlets[n.outlet] || 'unrated, new to my list'), li); }
+  for (const n of news) {
+    const li = el('li', '', ul); link(n.title, n.url, li);
+    el('small', ' · ' + n.outlet + ' · ' + n.date + ' · reputability: ' + rating(n.outlet) + (n.outlets > 1 ? ' · ' + n.outlets + ' outlets' : ''), li);
+  }
+}
+// What a trend shows under the current filter: smart picks, or the newest raw results.
+function stories(id) {
+  if (opts.filter === 'Raw') return [['Newest results', data?.news?.[id] || []]];
+  return [['Big', data?.smart?.[id]?.big || []], ['You might miss', data?.smart?.[id]?.miss || []]];
+}
+function searchesBox(id, out) {
+  const spec = data?.searches?.[id];
+  if (!spec) return;
+  const box = el('details', '', out); el('summary', 'Searches behind these headlines', box);
+  for (const [label, list] of [['Main', spec.main], ['Wider net, for things you might miss', spec.wider]]) {
+    el('small', label, box);
+    const ul = el('ul', '', box);
+    for (const q of list) {
+      const li = el('li', '', ul);
+      const input = el('input', '', li); input.value = q; input.setAttribute('aria-label', 'Search wording'); input.style.width = '100%'; input.style.boxSizing = 'border-box';
+      const a = link('Try on Google News', googleNews(q), li);
+      input.oninput = () => { a.href = googleNews(input.value); };
+    }
+  }
+  const p = el('div', '', box); link('Change the saved searches on GitHub', EDIT_URL, p);
 }
 function source(m, card) {
   const line = el('div', '', card); el('small', 'Source: ' + m.publisher + ' via ', line); link('FRED', 'https://fred.stlouisfed.org/series/' + m.series, line); el('small', ' · reputability: ' + m.rating, line);
@@ -158,6 +185,7 @@ function draw() {
   if (notice) el('small', notice, out);
   buttons(out, '', ['All', 'International', 'National', 'State', 'Seattle'], (n) => n === scope, (n) => { scope = n; openTrend = null; draw(); });
   if (page === 'Trends') buttons(out, 'History', Object.keys(MONTHS), (n) => opts.history === n, (n) => { opts.history = n; save(); });
+  buttons(out, 'Headline filter', ['Smart', 'Raw'], (n) => opts.filter === n, (n) => { opts.filter = n; save(); });
   const design = el('details', '', out); design.open = window.designOpen === true; design.ontoggle = () => { window.designOpen = design.open; };
   el('summary', 'Design options', design);
   for (const key of Object.keys(CHOICES)) buttons(design, LABELS[key], CHOICES[key], (n) => opts[key] === n, (n) => { opts[key] = n; openTrend = null; save(); });
@@ -166,13 +194,23 @@ function draw() {
   const trends = content.trends.map((t) => {
     const whole = !query || hit(t.name) || hit(t.question);
     const metrics = t.metrics.filter((m) => (scope === 'All' || m.scope === scope) && (whole || hit(m.name) || hit(m.publisher)));
-    const news = (scope === 'All' || t.scopes.includes(scope) ? data?.news?.[t.id] || [] : []).filter((n) => whole || hit(n.title) || hit(n.outlet));
-    return { t, metrics, news, whole };
-  }).filter((x) => x.metrics.length || x.news.length);
+    const lists = (scope === 'All' || t.scopes.includes(scope) ? stories(t.id) : []).map(([label, l]) => [label, l.filter((n) => whole || hit(n.title) || hit(n.outlet))]);
+    const news = lists.flatMap((x) => x[1]);
+    return { t, metrics, news, lists, whole };
+  }).filter((x) => x.metrics.length || x.news.length || (!query && scope === 'All'));
   if (!trends.length) return el('p', 'Nothing matches.', out);
 
   if (page === 'Headlines') {
-    for (const { t, news } of trends) if (news.length) { el('h2', t.name, out); headlineList(news, out); }
+    if (opts.filter === 'Smart' && !query && scope === 'All') {
+      const top = trends.flatMap((x) => x.lists[0][1]).sort((a, b) => b.score - a.score).slice(0, 5);
+      if (top.length) { el('h2', 'Top five', out); headlineList(top, out); }
+    }
+    for (const { t, lists } of trends) {
+      el('h2', t.name, out);
+      for (const [label, list] of lists) if (list.length) { el('h3', label, out); headlineList(list, out); }
+      if (!lists.some((x) => x[1].length)) el('small', 'Nothing new.', out);
+      searchesBox(t.id, out);
+    }
     return;
   }
   if (opts.layout === 'Overview' && !openTrend && !query) {
@@ -182,7 +220,7 @@ function draw() {
       el('h3', t.name, card);
       const m = metrics[0]; const pts = m && data?.metrics?.[m.id];
       if (pts?.length) { el('div', m.name, card); el('div', fmt(pts.at(-1)[1]) + m.unit, card, 'big'); chart(windowed(pts).pts, m.unit, card); }
-      else el('small', news.length + ' headlines this week', card);
+      else el('small', news.length + ' headlines', card);
       el('button', 'Open', card, 'open').onclick = () => { openTrend = t.id; draw(); window.scrollTo(0, 0); };
     }
     return;
@@ -196,11 +234,16 @@ function draw() {
     shown = trends.filter((x) => x.t.id === openTrend);
     el('button', '← All trends', out).onclick = () => { openTrend = null; draw(); };
   }
-  for (const { t, metrics, news, whole } of shown) {
+  for (const { t, metrics, news, lists, whole } of shown) {
     el('h2', t.name, out);
     const tags = el('div', '', out); for (const s of t.scopes) el('span', s, tags, 'tag');
     el('p', t.question, out);
-    const headlines = () => { if (!news.length || opts.news === 'Off') return; const box = el('details', '', out); box.open = opts.news === 'First' || Boolean(query); el('summary', 'Headlines, past week (' + news.length + ')', box); headlineList(news, box); };
+    const headlines = () => {
+      if (opts.news === 'Off') return;
+      const box = el('details', '', out); box.open = opts.news === 'First' || Boolean(query); el('summary', 'Headlines (' + news.length + ')', box);
+      for (const [label, list] of lists) if (list.length) { el('h3', label, box); headlineList(list, box); }
+      searchesBox(t.id, box);
+    };
     if (opts.news === 'First') headlines();
     const grid = el('div', '', out, 'grid');
     if (whole && scope === 'All') for (const dg of t.diagrams || []) diagram(dg, t, grid);

@@ -1,0 +1,101 @@
+{
+ "ai_work": {
+  "main": [
+   "AI replacing jobs layoffs automation"
+  ],
+  "wider": [
+   "site:restofworld.org AI workers",
+   "site:404media.co AI jobs"
+  ]
+ },
+ "living": {
+  "main": [
+   "wages cost of living inflation US"
+  ],
+  "wider": [
+   "health insurance premiums medical costs",
+   "rent groceries affordability report"
+  ]
+ },
+ "inequality": {
+  "main": [
+   "wealth inequality redistribution tax policy"
+  ],
+  "wider": [
+   "site:inequality.org",
+   "wealth tax land reform study"
+  ]
+ },
+ "china_tech": {
+  "main": [
+   "China US chips AI export controls rare earths"
+  ],
+  "wider": [
+   "site:scmp.com chips export",
+   "site:restofworld.org China technology"
+  ]
+ },
+ "robots": {
+  "main": [
+   "humanoid robots"
+  ],
+  "wider": [
+   "site:therobotreport.com deployment",
+   "robot factory workers union"
+  ]
+ },
+ "industry": {
+  "main": [
+   "mining manufacturing US factories critical minerals"
+  ],
+  "wider": [
+   "site:mining.com critical minerals",
+   "copper lithium mine approval"
+  ]
+ },
+ "democracy": {
+  "main": [
+   "courts elections rule of law democracy"
+  ],
+  "wider": [
+   "site:democracydocket.com",
+   "press freedom democratic backsliding report"
+  ]
+ },
+ "demographics": {
+  "main": [
+   "population birth rate aging migration"
+  ],
+  "wider": [
+   "fertility rate record low country",
+   "Washington state population migration"
+  ]
+ },
+ "world": {
+  "main": [
+   "Iran war oil Strait of Hormuz trade truce"
+  ],
+  "wider": [
+   "site:aljazeera.com energy shipping",
+   "global trade tariffs shipping disruption"
+  ]
+ },
+ "power": {
+  "main": [
+   "Big Tech lobbying"
+  ],
+  "wider": [
+   "site:opensecrets.org",
+   "antitrust ruling technology company"
+  ]
+ },
+ "local": {
+  "main": [
+   "Seattle economy"
+  ],
+  "wider": [
+   "site:thestranger.com jobs OR housing",
+   "site:washingtonstatestandard.com economy"
+  ]
+ }
+}
