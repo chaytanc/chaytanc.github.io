@@ -153,5 +153,69 @@
    "site:politico.eu election",
    "Germany Italy Poland politics economy"
   ]
+ },
+ "q_bubble": {
+  "main": [
+   "AI bubble data center spending slowdown",
+   "data center moratorium OR limits vote",
+   "dollar falls food prices"
+  ],
+  "wider": []
+ },
+ "q_grid": {
+  "main": [
+   "data center electricity demand grid",
+   "who pays data center power costs ratepayers",
+   "Washington data center moratorium county"
+  ],
+  "wider": []
+ },
+ "q_hiring": {
+  "main": [
+   "AI entry level jobs college graduates",
+   "employers blame AI layoffs"
+  ],
+  "wider": []
+ },
+ "q_dollar": {
+  "main": [
+   "dollar reserve currency decline",
+   "bank stress deposits unrealized losses"
+  ],
+  "wider": []
+ },
+ "q_wealth_tax": {
+  "main": [
+   "Washington millionaires tax",
+   "Seattle business tax companies leaving",
+   "wealthy moving to avoid state tax"
+  ],
+  "wider": []
+ },
+ "q_redistribution": {
+  "main": [
+   "wealth redistribution results study",
+   "community land trust OR public power OR guaranteed income results"
+  ],
+  "wider": []
+ },
+ "q_europe_right": {
+  "main": [
+   "far right poll France Germany",
+   "why far right gaining voters Europe"
+  ],
+  "wider": []
+ },
+ "q_guesses": {
+  "main": [
+   "Rubio 2028 poll",
+   "Harris 2028 decision",
+   "Google PAC donations Republicans",
+   "Chinese open-weight model coding benchmark",
+   "ASML export rules China",
+   "China rare earth export restrictions",
+   "Agility Robotics Digit deliveries"
+  ],
+  "wider": []
  }
 }

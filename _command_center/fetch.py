@@ -85,6 +85,12 @@ SERIES = {
     'euro_inflation': ('CP0000EZ19M086NEST', 'yoy'),
     'euro_gas': ('PNGASEUUSDM', None),
     'euro_dollar': ('DEXUSEU', None),
+    'dollar_index': ('DTWEXBGS', None),
+    'food_prices': ('CPIUFDSL', 'yoy'),
+    'tech_stocks': ('NASDAQCOM', None),
+    'power_output': ('IPG2211S', 'yoy'),
+    'grad_unemployment': ('CGBD2024', None),
+    'bank_stress': ('STLFSI4', None),
 }
 
 def real_wages():
@@ -113,6 +119,8 @@ METRICS.update({
 })
 # Figures with no free feed, typed in from the publisher's own report. Add a row when a new one comes out.
 BY_HAND = {
+    # Challenger, Gray & Christmas: job cuts where the employer cited AI, January through November of each year.
+    'ai_layoffs': [('2025-11-01', 54694), ('2026-11-01', 142393)],
     # Bright Line Watch expert rating of US democracy, 0 to 100, by survey month.
     'democracy_experts': [('2020-10-01', 61), ('2021-11-01', 66), ('2024-12-01', 67), ('2025-09-01', 54), ('2026-01-01', 58),
                           ('2026-02-01', 57), ('2026-07-01', 60), ('2026-10-01', 61), ('2026-11-01', 69)],
@@ -303,6 +311,8 @@ def flag_overlap(smart):
     """A story picked under two trends stays under the first one and is tagged with the other."""
     kept = []  # (trend, story)
     for trend, lists in smart.items():
+        if trend.startswith('q_'):
+            continue
         for name, chosen in lists.items():
             stay = []
             for story in chosen:
@@ -335,6 +345,8 @@ def headlines(out_dir, result):
         seen = [s for s in state.get(key, []) if s[0] >= oldest]
         result['smart'][key] = pick(found['main'], found['wider'], seen, today)
         result['news'][key] = sorted(found['main'], key=lambda x: x['date'], reverse=True)[:8]
+        if key.startswith('q_'):  # an open question: the two newest results for each of its searches
+            result['news'][key] = [n for q in spec['main'] for n in sorted((x for x in found['main'] if x['search'] == q), key=lambda x: x['date'], reverse=True)[:2]]
         state[key] = [list(x) for x in {(day, tuple(words)) for day, words in seen}]
     flag_overlap(result['smart'])
     state_file.write_text(json.dumps(state))

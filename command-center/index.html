@@ -18,7 +18,7 @@ svg{width:100%;height:80px;display:block;touch-action:pan-y}
 .bar{display:flex;gap:2px;height:18px}.bar i{border-radius:3px}.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
 a{color:var(--link)}.unrated{color:#05070d;background:#ffd21f;border-radius:4px;padding:0 5px;font-weight:700}small{color:var(--mut)}h2{margin:28px 0 8px;border-bottom:1px solid var(--edge)}
 ul{padding-left:18px}li{margin:7px 0}summary{cursor:pointer;margin:12px 0 6px}
-.name{border:0;background:none;padding:0;text-align:left;color:var(--mut);font-size:13px}.one svg{height:260px}.egg{margin:10px 0;align-items:center;text-align:center;animation:egg .6s ease-out}.egg img{width:72px;height:72px}@keyframes egg{from{transform:scale(.6);opacity:0}}@media (prefers-reduced-motion:reduce){.egg{animation:none}}.flag{color:#ffd21f;font-weight:700}.signs{margin:10px 0;gap:4px}.signs h3{font-size:15px}.signs .name{color:var(--ink);font-size:14px}.plot{display:flex;gap:6px;align-self:stretch}.plot svg{flex:1;min-width:0}.axis{position:relative;width:48px;flex:none}.axis small{position:absolute;right:0;transform:translateY(-50%);font-size:12px}.history{margin:0;gap:4px}.history button{padding:4px 10px;font-size:13px}.toned{border-top:4px solid var(--tone)}h2.toned{padding-top:8px}.strip{display:flex;align-self:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
+.name{border:0;background:none;padding:0;text-align:left;color:var(--mut);font-size:13px}.one svg{height:260px}main>div>details>summary{font-weight:600}.egg{margin:10px 0;align-items:center;text-align:center;animation:egg .6s ease-out}.egg img{width:72px;height:72px}@keyframes egg{from{transform:scale(.6);opacity:0}}@media (prefers-reduced-motion:reduce){.egg{animation:none}}.flag{color:#ffd21f;font-weight:700}.signs{margin:10px 0;gap:4px}.signs h3{font-size:15px}.signs .name{color:var(--ink);font-size:14px}.plot{display:flex;gap:6px;align-self:stretch}.plot svg{flex:1;min-width:0}.axis{position:relative;width:48px;flex:none}.axis small{position:absolute;right:0;transform:translateY(-50%);font-size:12px}.history{margin:0;gap:4px}.history button{padding:4px 10px;font-size:13px}.toned{border-top:4px solid var(--tone)}h2.toned{padding-top:8px}.strip{display:flex;align-self:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
 </style></head><body>
 <form id="f"><h1>Locked</h1><input id="p" type="password" autocomplete="current-password" aria-label="Password" required> <button>Open</button><p id="m" role="status"></p></form>
 <main id="out"></main>
@@ -100,6 +100,7 @@ function change(pts, unit) {
 }
 let opts = { history: '1 year', chart: 'Bars', news: 'Tucked away', filter: 'Smart', graphs: 'All together' };
 let at = 0;
+let openQuestion = null;
 let ranges = {}; // history picked under one graph, by metric id; other graphs keep the page default
 // Colors group the trends by theme; the name is always written too, so color is never the only clue.
 const FAMILIES = [
@@ -175,6 +176,25 @@ function glance(trends, out) {
   const near = all.filter((s) => !s.on && s.gap !== undefined).sort((a, b) => a.gap - b.gap).filter((s, i, l) => l.findIndex((o) => o.t === s.t) === i).slice(0, 3);
   if (near.length) el('small', 'Closest to happening', box);
   for (const s of near) row(s, '○');
+}
+// Open questions: each gathers its numbers, whichever trend they belong to, and its own headlines.
+function questions(out, hit) {
+  const metrics = new Map(content.trends.flatMap((t) => t.metrics.map((m) => [m.id, m])));
+  const list = content.questions.filter((q) => !query || hit(q.q));
+  if (!list.length) return el('p', 'Nothing matches.', out);
+  for (const q of list) {
+    const box = el('details', '', out); box.open = openQuestion === q.id || Boolean(query);
+    box.ontoggle = () => { if (box.open && openQuestion !== q.id) { openQuestion = q.id; draw(); } };
+    el('summary', q.q, box);
+    if (!box.open) continue;
+    if (q.note) el('p', q.note, box);
+    const grid = el('div', '', box, 'grid');
+    for (const id of q.metrics) if (metrics.has(id)) metricCard(metrics.get(id), grid);
+    const news = data?.news?.[q.id] || [];
+    el('h3', 'Latest on this', box);
+    if (news.length) headlineList(news, box); else el('small', 'Nothing yet.', box);
+    searchesBox(q.id, box);
+  }
 }
 function searchesBox(id, out) {
   const spec = data?.searches?.[id];
@@ -261,7 +281,7 @@ function draw() {
   const out = $('view'); out.textContent = '';
   $('stamp').textContent = (data ? 'Data collected ' + new Date(data.fetched).toLocaleString() : 'Live data has not loaded yet') + '. Ratings are Claude’s judgment.';
   const top = el('div', '', out, 'chips');
-  for (const name of ['Trends', 'Headlines']) { const b = el('button', name, top); b.setAttribute('aria-pressed', String(page === name)); b.onclick = () => { page = name; openTrend = null; draw(); }; }
+  for (const name of ['Trends', 'Headlines', ...(content.questions ? ['My questions'] : [])]) { const b = el('button', name, top); b.setAttribute('aria-pressed', String(page === name)); b.onclick = () => { page = name; openTrend = null; draw(); }; }
   el('button', '↻ Refresh', top).onclick = refresh;
   if (notice) el('small', notice, out);
   const design = el('details', '', out); design.open = window.designOpen === true; design.ontoggle = () => { window.designOpen = design.open; };
@@ -277,6 +297,7 @@ function draw() {
   if (secret) egg(secret, out.lastElementChild);
 
   const hit = (text) => text.toLowerCase().includes(query);
+  if (page === 'My questions') return questions(out, hit);
   const trends = content.trends.map((t) => {
     const whole = !query || hit(t.name) || hit(t.question);
     const metrics = t.metrics.filter((m) => (scope === 'All' || m.scope === scope) && (whole || hit(m.name) || hit(m.publisher)));
