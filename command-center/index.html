@@ -78,7 +78,7 @@ function buttons(parent, label, names, isOn, pick) {
 }
 function headlineList(news, d, out) {
   const ul = el('ul', '', out);
-  for (const n of news) { const li = el('li', '', ul); link(n.title, n.url, li); el('small', ' · ' + n.outlet + ' · ' + n.date + ' · reputability: ' + (d.outlets[n.outlet] || 'unrated, not on my list'), li); }
+  for (const n of news) { const li = el('li', '', ul); link(n.title, n.url, li); el('small', ' · ' + n.outlet + ' · ' + n.date + ' · reputability: ' + (d.outlets[n.outlet] || 'unrated, new to my list'), li); }
 }
 function metricCard(m, live, grid) {
   const card = el('div', '', grid, 'card'); el('span', m.scope, card, 'tag'); el('div', m.name, card);
