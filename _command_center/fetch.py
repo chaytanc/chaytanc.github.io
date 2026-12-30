@@ -63,6 +63,7 @@ SERIES = {
     'labor_share': ('PRS85006173', None),
     'china_imports': ('IMPCH', None),
     'china_exports': ('EXPCH', None),
+    'chip_output': ('IPG3344S', 'yoy'),
     'sea_freight': ('WPU301301', 'yoy'),
     'oil_volatility': ('OVXCLS', None),
     'commodities': ('PALLFNFINDEXM', None),
@@ -84,6 +85,68 @@ def series(code, transform):
 
 METRICS = {key: series(*spec) for key, spec in SERIES.items()}
 METRICS['real_wages'] = real_wages
+METRICS.update({
+    'exploited_flaws': lambda: exploited_flaws(),
+    'robot_stocks': lambda: robot_stocks(),
+    'robot_installations': lambda: robot_installations(),
+    'democracy_us': lambda: vdem('USA'),
+    'democracy_world': lambda: vdem('OWID_WRL'),
+    'protest_world': lambda: protest_coverage('theme:PROTEST'),
+    'protest_us': lambda: protest_coverage('theme:PROTEST sourcecountry:US'),
+    'major_strikes': lambda: major_strikes(),
+    'profit_share': lambda: profit_share(),
+})
+def monthly(pairs, combine):
+    """Group (date, value) pairs by month, leaving out the month still in progress."""
+    months = {}
+    for date, value in pairs:
+        months.setdefault(date[:7], []).append(value)
+    this_month = dt.date.today().isoformat()[:7]
+    return [(m + '-01', round(combine(v), 4)) for m, v in sorted(months.items()) if m < this_month]
+
+def exploited_flaws():
+    """Software flaws CISA newly confirmed as being used in attacks, per month."""
+    data = json.loads(get('https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json'))
+    return monthly([(v['dateAdded'], 1) for v in data['vulnerabilities'] if v['dateAdded'] >= '2022-01-01'], sum)
+
+def robot_stocks():
+    """A robotics fund (BOTZ) against the whole US market (SPY), starting at 100."""
+    def closes(symbol):
+        url = f'https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=10y&interval=1mo'
+        r = json.loads(get(url))['chart']['result'][0]
+        return monthly([(dt.date.fromtimestamp(t).isoformat(), v) for t, v in zip(r['timestamp'], r['indicators']['adjclose'][0]['adjclose']) if v], lambda v: v[-1])
+    fund, market = closes('BOTZ'), dict(closes('SPY'))
+    ratio = [(d, v / market[d]) for d, v in fund if d in market]
+    return [(d, round(v / ratio[0][1] * 100, 1)) for d, v in ratio]
+
+def vdem(code):
+    """V-Dem liberal democracy index (0 to 1), via Our World in Data."""
+    rows = csv.DictReader(io.StringIO(get('https://ourworldindata.org/grapher/liberal-democracy-index.csv?v=1&csvType=full&useColumnShortNames=true')))
+    column = next(c for c in rows.fieldnames if 'libdem' in c and 'low' not in c and 'high' not in c)
+    key = next(c for c in rows.fieldnames if c.lower() == 'code')
+    return [(r[rows.fieldnames[2]] + '-01-01', round(float(r[column]), 3)) for r in rows if r[key] == code and r[column]]
+
+def protest_coverage(query):
+    """Share of the world's news coverage (%) that is about protest, by month, from GDELT."""
+    url = 'https://api.gdeltproject.org/api/v2/doc/doc?' + urllib.parse.urlencode({'query': query, 'mode': 'timelinevol', 'format': 'json', 'timespan': '36months'})
+    time.sleep(8)  # GDELT refuses rapid requests
+    data = json.loads(get(url))['timeline'][0]['data']
+    return monthly([(f"{p['date'][:4]}-{p['date'][4:6]}-{p['date'][6:8]}", p['value']) for p in data], lambda v: sum(v) / len(v))
+
+def major_strikes():
+    """Strikes and lockouts of 1,000 or more workers beginning each month (BLS WSU100)."""
+    data = json.loads(get('https://api.bls.gov/publicAPI/v1/timeseries/data/WSU100'))['Results']['series'][0]['data']
+    return sorted((f"{r['year']}-{r['period'][1:]}-01", float(r['value'])) for r in data if r['period'] != 'M13')
+
+def profit_share():
+    """After-tax corporate profits as a share of the whole economy."""
+    gdp = dict(fred('GDP'))
+    return [(d, round(v / gdp[d] * 100, 2)) for d, v in fred('CP') if d in gdp]
+
+def robot_installations():
+    # Entered by hand from the IFR World Robotics executive summaries (2025 and 2026 editions).
+    return [('2024-01-01', 542076), ('2025-01-01', 603307)]
+
 HERE = Path(__file__).parent
 SEARCHES = json.loads((HERE / 'searches.json').read_text(encoding='utf-8'))
 OUTLETS = json.loads((HERE / 'outlets.json').read_text(encoding='utf-8'))
@@ -185,7 +248,7 @@ def main(out):
         try:
             result['metrics'][key] = [p for p in fn() if p[0] >= cutoff]
         except Exception as e:
-            result['failed'].append(f'{key}: {type(e).__name__}')
+            result['failed'].append(f'{key}: {type(e).__name__} {str(e)[:80]}')
         time.sleep(1)
     headlines(out.parent, result)
     out.write_text(json.dumps(result))

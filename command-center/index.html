@@ -18,6 +18,7 @@ svg{width:100%;height:80px;display:block;touch-action:pan-y}
 .bar{display:flex;gap:2px;height:18px}.bar i{border-radius:3px}.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
 a{color:var(--link)}.unrated{color:#05070d;background:#ffd21f;border-radius:4px;padding:0 5px;font-weight:700}small{color:var(--mut)}h2{margin:28px 0 8px;border-bottom:1px solid var(--edge)}
 ul{padding-left:18px}li{margin:7px 0}summary{cursor:pointer;margin:12px 0 6px}
+.strip{display:flex;align-self:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
 </style></head><body>
 <form id="f"><h1>Locked</h1><input id="p" type="password" autocomplete="current-password" aria-label="Password" required> <button>Open</button><p id="m" role="status"></p></form>
 <main id="out"></main>
@@ -125,7 +126,7 @@ function searchesBox(id, out) {
   const p = el('div', '', box); link('Change the saved searches on GitHub', EDIT_URL, p);
 }
 function source(m, card) {
-  const line = el('div', '', card); el('small', 'Source: ' + m.publisher + ' via ', line); link('FRED', 'https://fred.stlouisfed.org/series/' + m.series, line); el('small', ' · reputability: ' + m.rating, line);
+  const line = el('div', '', card); el('small', 'Source: ' + m.publisher + ' via ', line); link(m.via || 'FRED', m.url || 'https://fred.stlouisfed.org/series/' + m.series, line); el('small', ' · reputability: ' + m.rating, line);
 }
 function metricCard(m, grid) {
   const card = el('div', '', grid, 'card'); el('span', m.scope, card, 'tag'); el('div', m.name, card);
@@ -135,6 +136,7 @@ function metricCard(m, grid) {
     el('div', change(pts, m.unit), card);
     const w = windowed(pts); chart(w.pts, m.unit, card); if (w.note) el('small', w.note, card);
   } else el('small', 'No data yet', card);
+  if (m.why) el('small', 'Why watch it: ' + m.why, card);
   source(m, card);
 }
 function diagram(dg, t, grid) {
@@ -216,9 +218,18 @@ function draw() {
     const grid = el('div', '', out, 'grid compact');
     for (const { t, metrics, news } of trends) {
       const card = el('div', '', grid, 'card'); el('h3', t.name, card);
-      const m = metrics[0]; const pts = m && data?.metrics?.[m.id];
-      if (pts?.length) { el('small', m.name, card); el('div', fmt(pts.at(-1)[1]) + m.unit, card, 'big'); chart(windowed(pts).pts, m.unit, card); card.querySelector('svg').nextSibling.remove(); }
-      else el('small', news.length + (news.length === 1 ? ' headline' : ' headlines'), card);
+      const strip = el('div', '', card, 'strip');
+      for (const m of metrics) {
+        const slide = el('div', '', strip, 'slide'); el('small', m.name, slide);
+        const pts = data?.metrics?.[m.id];
+        if (pts?.length) { el('div', fmt(pts.at(-1)[1]) + m.unit, slide, 'big'); chart(windowed(pts).pts, m.unit, slide); slide.querySelector('svg').nextSibling.remove(); }
+        else el('small', 'No data yet', slide);
+      }
+      if (metrics.length > 1) {
+        const count = el('small', '1 of ' + metrics.length + ' · swipe', card);
+        strip.onscroll = () => { count.textContent = (Math.round(strip.scrollLeft / strip.clientWidth) + 1) + ' of ' + metrics.length + ' · swipe'; };
+      }
+      if (!metrics.length) el('small', news.length + (news.length === 1 ? ' headline' : ' headlines'), card);
       el('button', 'Open', card, 'open').onclick = () => { openTrend = t.id; draw(); window.scrollTo(0, 0); };
     }
     return;
