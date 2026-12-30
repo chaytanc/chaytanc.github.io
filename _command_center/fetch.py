@@ -387,7 +387,13 @@ def fred_places(codes, retry=True):
             try:
                 one = fred_places({place: codes[place]}, retry=False)
             except (OSError, ValueError):
-                continue
+                # Some states only publish this job count without seasonal adjustment (series id ending in N).
+                if not codes[place].endswith(('MFG', 'INFO')):
+                    continue
+                try:
+                    one = fred_places({place: codes[place] + 'N'}, retry=False)
+                except (OSError, ValueError):
+                    continue
             now.update(one[0]); dates.append(one[2])
             for n, values in one[1].items():
                 past[n].update(values)
@@ -516,8 +522,8 @@ MAPS = [
     state_map('state_house_prices', 'living', ['seattle_homes'], 'House prices by state', '', 'percent', 'Federal Housing Finance Agency via FRED', '{st}STHPI', level=False),
     state_map('state_hourly_pay', 'living', ['real_wages'], 'Hourly pay by state', ' USD', 'percent', 'Bureau of Labor Statistics via FRED', 'SMU{fips}000000500000003', note='Before inflation.'),
     state_map('state_income', 'inequality', ['real_wages'], 'Middle household income by state, after inflation', ' USD', 'percent', 'Census Bureau via FRED', 'MEHOINUS{st}A672N'),
-    state_map('state_factory_jobs', 'industry', ['factory_jobs', 'wa_factory_jobs'], 'Factory jobs by state', 'k', 'percent', 'Bureau of Labor Statistics via FRED', '{st}MFG', level=False),
-    state_map('state_info_jobs', 'ai_work', ['ai_info_jobs'], 'Information industry jobs by state', 'k', 'percent', 'Bureau of Labor Statistics via FRED', '{st}INFO', level=False),
+    state_map('state_factory_jobs', 'industry', ['factory_jobs', 'wa_factory_jobs'], 'Factory jobs by state', 'k', 'percent', 'Bureau of Labor Statistics via FRED', '{st}MFG', level=False, note='A few states are not seasonally adjusted.'),
+    state_map('state_info_jobs', 'ai_work', ['ai_info_jobs'], 'Information industry jobs by state', 'k', 'percent', 'Bureau of Labor Statistics via FRED', '{st}INFO', level=False, note='A few states are not seasonally adjusted.'),
     state_map('state_postings', 'ai_work', ['ai_software_jobs', 'openings'], 'Job postings by state (all jobs, Feb 2020 = 100)', '', 'percent', 'Indeed via FRED', 'IHLIDXUS{st}', note='All kinds of jobs, not only software.', rating='Medium-high: private data or research index'),
     state_map('state_population', 'demographics', ['us_pop_growth', 'wa_population', 'seattle_population'], 'Population by state', 'k', 'percent', 'Census Bureau via FRED', '{st}POP', level=False),
     state_map('state_farm_output', 'industry', ['farm_prices'], 'Farm, forestry and fishing output by state', ' M USD', 'percent', 'Bureau of Economic Analysis via FRED', '{st}AGRNQGSP', level=False, note='Before inflation, so prices are part of the change.'),
