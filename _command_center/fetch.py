@@ -57,7 +57,7 @@ SERIES = {
     'fertility_us': ('SPDYNTFRTINUSA', None),
     'fertility_china': ('SPDYNTFRTINCHN', None),
     'us_over65': ('SPPOP65UPTOZSUSA', None),
-    'us_pop_growth': ('SPPOPGRWUSA', None),
+    'us_pop_growth': ('SPPOPGROWUSA', None),
     'wa_population': ('WAPOP', None),
     'seattle_population': ('STWPOP', None),
     'labor_share': ('PRS85006173', None),
