@@ -18,7 +18,7 @@ svg{width:100%;height:80px;display:block;touch-action:pan-y}
 .bar{display:flex;gap:2px;height:18px}.bar i{border-radius:3px}.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
 a{color:var(--link)}.unrated{color:#05070d;background:#ffd21f;border-radius:4px;padding:0 5px;font-weight:700}small{color:var(--mut)}h2{margin:28px 0 8px;border-bottom:1px solid var(--edge)}
 ul{padding-left:18px}li{margin:7px 0}summary{cursor:pointer;margin:12px 0 6px}
-.strip{display:flex;align-self:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
+.name{border:0;background:none;padding:0;text-align:left;color:var(--mut);font-size:13px}.one svg{height:260px}.toned{border-top:4px solid var(--tone)}h2.toned{padding-top:8px}.strip{display:flex;align-self:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
 </style></head><body>
 <form id="f"><h1>Locked</h1><input id="p" type="password" autocomplete="current-password" aria-label="Password" required> <button>Open</button><p id="m" role="status"></p></form>
 <main id="out"></main>
@@ -36,7 +36,7 @@ function thin(points, max) {
   if (points.length <= max) return points;
   return Array.from({ length: max }, (_, i) => points[Math.round((i * (points.length - 1)) / (max - 1))]);
 }
-function chart(all, unit, parent) {
+function chart(all, unit, parent, short) {
   const NS = 'http://www.w3.org/2000/svg';
   const bars = opts.chart !== 'Area';
   const points = thin(all, bars ? 60 : 300);
@@ -50,20 +50,23 @@ function chart(all, unit, parent) {
   const mk = (tag, attrs) => { const n = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v)); svg.appendChild(n); return n; };
   if (!bars) {
     const line = vals.map((v, i) => x(i) + ',' + y(v)).join(' ');
-    mk('polygon', { points: '0,80 ' + line + ' 300,80', fill: 'var(--s1)', 'fill-opacity': 0.18 });
-    mk('polyline', { points: line, fill: 'none', stroke: 'var(--s1)', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke' });
-  } else vals.forEach((v, i) => mk('rect', { x: i * step + step * 0.12, width: step * 0.76, y: Math.min(y(0), y(v)), height: Math.max(Math.abs(y(v) - y(0)), 0.5), fill: 'var(--s1)' }));
+    mk('polygon', { points: '0,80 ' + line + ' 300,80', fill: 'var(--tone,var(--s1))', 'fill-opacity': 0.18 });
+    mk('polyline', { points: line, fill: 'none', stroke: 'var(--tone,var(--s1))', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke' });
+  } else vals.forEach((v, i) => mk('rect', { x: i * step + step * 0.12, width: step * 0.76, y: Math.min(y(0), y(v)), height: Math.max(Math.abs(y(v) - y(0)), 0.5), fill: 'var(--tone,var(--s1))' }));
   const cross = mk('line', { y1: 0, y2: 80, stroke: 'var(--mut)', 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke', visibility: 'hidden' });
   parent.appendChild(svg);
-  const idle = all[0][0] + ' to ' + all.at(-1)[0] + ' · low ' + fmt(Math.min(...all.map((p) => p[1]))) + unit + ', high ' + fmt(Math.max(...all.map((p) => p[1]))) + unit;
+  const idle = short ? 'Point at the graph for dates' : all[0][0] + ' to ' + all.at(-1)[0] + ' · low ' + fmt(Math.min(...all.map((p) => p[1]))) + unit + ', high ' + fmt(Math.max(...all.map((p) => p[1]))) + unit;
   const read = el('small', idle, parent);
-  svg.addEventListener('pointermove', (ev) => {
+  const show = (ev) => {
     const r = svg.getBoundingClientRect(); const f = (ev.clientX - r.left) / r.width;
     const i = Math.max(0, Math.min(points.length - 1, bars ? Math.floor(f * points.length) : Math.round(f * (points.length - 1))));
     cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
     read.textContent = points[i][0] + ': ' + fmt(points[i][1]) + unit;
-  });
-  svg.addEventListener('pointerleave', () => { cross.setAttribute('visibility', 'hidden'); read.textContent = idle; });
+  };
+  svg.addEventListener('pointermove', show);
+  svg.addEventListener('pointerdown', show);
+  // A finger "leaves" as soon as it lifts, so only a mouse clears the date.
+  svg.addEventListener('pointerleave', (ev) => { if (ev.pointerType === 'mouse') { cross.setAttribute('visibility', 'hidden'); read.textContent = idle; } });
 }
 const MONTHS = { '3 months': 3, '6 months': 6, '1 year': 12, '5 years': 60, 'All': Infinity };
 function windowed(pts) {
@@ -84,7 +87,17 @@ function change(pts, unit) {
   const word = diff > 0 ? '▲ up ' : diff < 0 ? '▼ down ' : 'unchanged';
   return word + (diff ? Math.abs(diff).toLocaleString() + (unit === '%' ? ' points' : unit) : '') + ' from a year earlier';
 }
-let opts = { history: '1 year', chart: 'Bars', news: 'Tucked away', filter: 'Smart' };
+let opts = { history: '1 year', chart: 'Bars', news: 'Tucked away', filter: 'Smart', graphs: 'All together' };
+let at = 0;
+// Colors group the trends by theme; the name is always written too, so color is never the only clue.
+const FAMILIES = [
+  ['Tech', '--s1', ['ai_work', 'robots']],
+  ['Money and work', '--s4', ['living', 'inequality', 'industry']],
+  ['World', '--s3', ['china_tech', 'world', 'demographics']],
+  ['Power and place', '--s2', ['democracy', 'protests', 'power', 'local']],
+];
+const family = (id) => Math.max(0, FAMILIES.findIndex((f) => f[2].includes(id)));
+const tint = (node, id) => { node.style.setProperty('--tone', 'var(' + FAMILIES[family(id)][1] + ')'); node.classList.add('toned'); };
 try { opts = { ...opts, ...JSON.parse(localStorage.getItem('cc-opts2') || '{}') }; } catch (e) {}
 let openTrend = null, page = 'Trends', query = '', content = null, data = null, notice = '';
 function buttons(parent, label, names, isOn, pick) {
@@ -184,12 +197,13 @@ function draw() {
   el('button', '↻ Refresh', top).onclick = refresh;
   if (notice) el('small', notice, out);
   const design = el('details', '', out); design.open = window.designOpen === true; design.ontoggle = () => { window.designOpen = design.open; };
-  el('summary', 'Filters · ' + (scope === 'All' ? 'everywhere' : scope) + ', ' + opts.history + ', ' + opts.filter.toLowerCase() + ' headlines', design);
+  el('summary', 'Filters · ' + (scope === 'All' ? 'everywhere' : scope) + ', ' + opts.filter.toLowerCase() + ' headlines', design);
   buttons(design, 'Place', ['All', 'International', 'National', 'State', 'Seattle'], (n) => n === scope, (n) => { scope = n; openTrend = null; draw(); });
-  buttons(design, 'History', Object.keys(MONTHS), (n) => opts.history === n, (n) => { opts.history = n; save(); });
   buttons(design, 'Headline filter', ['Smart', 'Raw'], (n) => opts.filter === n, (n) => { opts.filter = n; save(); });
   buttons(design, 'Charts', ['Bars', 'Area'], (n) => opts.chart === n, (n) => { opts.chart = n; save(); });
   buttons(design, 'Headlines in a trend', ['First', 'Tucked away', 'Off'], (n) => opts.news === n, (n) => { opts.news = n; save(); });
+
+  if (page === 'Trends') buttons(out, 'History', Object.keys(MONTHS), (n) => opts.history === n, (n) => { opts.history = n; save(); });
 
   const hit = (text) => text.toLowerCase().includes(query);
   const trends = content.trends.map((t) => {
@@ -215,14 +229,18 @@ function draw() {
     return;
   }
   if (!openTrend && !query) {
+    const legend = el('div', '', out, 'chips');
+    FAMILIES.forEach((f) => { if (!trends.some((x) => FAMILIES[family(x.t.id)] === f)) return; const item = el('small', '', legend); el('span', '', item, 'key').style.background = 'var(' + f[1] + ')'; el('span', f[0], item); });
     const grid = el('div', '', out, 'grid compact');
-    for (const { t, metrics, news } of trends) {
-      const card = el('div', '', grid, 'card'); el('h3', t.name, card);
+    for (const { t, metrics, news } of [...trends].sort((a, b) => family(a.t.id) - family(b.t.id))) {
+      const card = el('div', '', grid, 'card'); tint(card, t.id); el('h3', t.name, card);
       const strip = el('div', '', card, 'strip');
       for (const m of metrics) {
-        const slide = el('div', '', strip, 'slide'); el('small', m.name, slide);
+        const slide = el('div', '', strip, 'slide');
+        const name = el('button', m.name + ' ⤢', slide, 'name'); name.title = 'Look at just this graph';
+        name.onclick = () => { openTrend = t.id; at = metrics.indexOf(m); opts.graphs = 'One at a time'; save(); window.scrollTo(0, 0); };
         const pts = data?.metrics?.[m.id];
-        if (pts?.length) { el('div', fmt(pts.at(-1)[1]) + m.unit, slide, 'big'); chart(windowed(pts).pts, m.unit, slide); slide.querySelector('svg').nextSibling.remove(); }
+        if (pts?.length) { el('div', fmt(pts.at(-1)[1]) + m.unit, slide, 'big'); chart(windowed(pts).pts, m.unit, slide, true); }
         else el('small', 'No data yet', slide);
       }
       if (metrics.length > 1) {
@@ -230,7 +248,7 @@ function draw() {
         strip.onscroll = () => { count.textContent = (Math.round(strip.scrollLeft / strip.clientWidth) + 1) + ' of ' + metrics.length + ' · swipe'; };
       }
       if (!metrics.length) el('small', news.length + (news.length === 1 ? ' headline' : ' headlines'), card);
-      el('button', 'Open', card, 'open').onclick = () => { openTrend = t.id; draw(); window.scrollTo(0, 0); };
+      el('button', 'Open', card, 'open').onclick = () => { openTrend = t.id; at = 0; draw(); window.scrollTo(0, 0); };
     }
     return;
   }
@@ -240,7 +258,7 @@ function draw() {
     el('button', '← All trends', out).onclick = () => { openTrend = null; draw(); };
   }
   for (const { t, metrics, news, lists, whole } of shown) {
-    el('h2', t.name, out);
+    tint(el('h2', t.name, out), t.id);
     const tags = el('div', '', out); for (const s of t.scopes) el('span', s, tags, 'tag');
     el('p', t.question, out);
     const headlines = () => {
@@ -250,9 +268,21 @@ function draw() {
       searchesBox(t.id, box);
     };
     if (opts.news === 'First') headlines();
+    const single = !query && opts.graphs === 'One at a time' && metrics.length > 1;
+    if (!query && metrics.length > 1) buttons(out, 'Graphs', ['All together', 'One at a time'], (n) => opts.graphs === n, (n) => { opts.graphs = n; save(); });
+    if (single) {
+      at = (at + metrics.length) % metrics.length;
+      const nav = el('div', '', out, 'chips');
+      el('button', '‹ Previous', nav).onclick = () => { at -= 1; draw(); };
+      el('small', (at + 1) + ' of ' + metrics.length, nav);
+      el('button', 'Next ›', nav).onclick = () => { at += 1; draw(); };
+      const one = el('div', '', out, 'one'); metricCard(metrics[at], one); tint(one.firstChild, t.id);
+      if (opts.news !== 'First') headlines();
+      continue;
+    }
     const grid = el('div', '', out, 'grid');
     if (whole && scope === 'All') for (const dg of t.diagrams || []) diagram(dg, t, grid);
-    for (const m of metrics) metricCard(m, grid);
+    for (const m of metrics) { metricCard(m, grid); tint(grid.lastChild, t.id); }
     if (opts.news !== 'First') headlines();
   }
 }
