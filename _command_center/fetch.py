@@ -5,8 +5,14 @@ from email.utils import parsedate_to_datetime
 
 def get(url):
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (compatible; command-center)', 'Accept': '*/*'})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        return r.read().decode('utf-8')
+    for attempt in (1, 2, 3):
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return r.read().decode('utf-8')
+        except OSError:
+            if attempt == 3:
+                raise
+            time.sleep(5 * attempt)
 
 def fred(series):
     rows = list(csv.reader(io.StringIO(get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}'))))[1:]
@@ -64,10 +70,10 @@ NEWS = {
     'living': 'wages cost of living inflation US',
     'inequality': 'wealth inequality redistribution tax policy',
     'china_tech': 'China US chips AI export controls rare earths',
-    'robots': 'humanoid robots factory deployment',
+    'robots': 'humanoid robots',
     'world': 'Iran war oil Strait of Hormuz trade truce',
-    'power': 'tech companies political spending antitrust lobbying',
-    'local': 'Seattle OR "Washington state" economy layoffs policy',
+    'power': 'Big Tech lobbying',
+    'local': 'Seattle economy',
 }
 
 def headlines(query):
