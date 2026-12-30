@@ -377,8 +377,9 @@ def fred_places(codes):
         raise ValueError(f'only {len(now)} of {len(codes)} places answered')
     return now, past, max(dates)
 
-def owid_countries(chart):
-    """Each country's newest finished year from an Our World in Data chart, and the years before it."""
+def owid_countries(chart, lag=2):
+    """Each country's newest finished year from an Our World in Data chart, and the years before it.
+    Countries whose newest year is more than lag years behind the newest of all are left out."""
     rows = csv.DictReader(io.StringIO(get(f'https://ourworldindata.org/grapher/{chart}.csv?v=1&csvType=full&useColumnShortNames=true')))
     names = {c.lower(): c for c in rows.fieldnames}
     skip = ('entity', 'code', 'year', 'day', 'owid_region', 'time')
@@ -393,19 +394,21 @@ def owid_countries(chart):
     now, past = {}, {str(n): {} for n in AGO}
     for code, values in series.items():
         year = max(values)
-        if year < newest - 2:
+        if year < newest - lag:
             continue
         now[code] = round(values[year], 3)
         for n in AGO:
             if year - n in values:
                 past[str(n)][code] = round(values[year - n], 3)
+    if len(now) < 5:
+        raise ValueError(f'only {len(now)} countries in the data')
     return now, past, f'{newest}-01-01'
 
 def states(pattern):
     return lambda: fred_places({s: pattern.format(st=s, fips=FIPS[s]) for s in STATES})
 
-def countries(chart):
-    return lambda: owid_countries(chart)
+def countries(chart, lag=2):
+    return lambda: owid_countries(chart, lag)
 
 # Long-term government bond yields that FRED carries, by three-letter and two-letter country code.
 BOND_COUNTRIES = dict(pair.split(':') for pair in 'AUS:AU AUT:AT BEL:BE CAN:CA CHL:CL CZE:CZ DNK:DK FIN:FI FRA:FR DEU:DE GRC:GR HUN:HU ISL:IS IRL:IE ISR:IL ITA:IT JPN:JP KOR:KR LUX:LU MEX:MX NLD:NL NZL:NZ NOR:NO POL:PL PRT:PT SVK:SK SVN:SI ESP:ES SWE:SE CHE:CH GBR:GB USA:US'.split())
@@ -419,9 +422,9 @@ def state_map(key, trend, metrics, name, unit, change, publisher, pattern, level
     return dict(id=key, trend=trend, metrics=metrics, name=name, unit=unit, change=change, level=level, note=note, geo='us', publisher=publisher,
                 rating=rating, url='https://fred.stlouisfed.org/series/' + pattern.format(st='WA', fips='53'), fn=states(pattern))
 
-def world_map(key, trend, metrics, name, unit, change, publisher, chart, rating=COMPILED, note=''):
+def world_map(key, trend, metrics, name, unit, change, publisher, chart, rating=COMPILED, note='', lag=2):
     return dict(id=key, trend=trend, metrics=metrics, name=name, unit=unit, change=change, level=True, note=note, geo='world', publisher=publisher + ' via Our World in Data',
-                rating=rating, url='https://ourworldindata.org/grapher/' + chart, fn=countries(chart))
+                rating=rating, url='https://ourworldindata.org/grapher/' + chart, fn=countries(chart, lag))
 
 def drought_rows(area, aoi, start, end):
     """U.S. Drought Monitor: percent of each area in each drought level, one row per area per week."""
@@ -499,9 +502,8 @@ MAPS = [
     state_map('state_factory_output', 'industry', ['factory_output'], 'Manufacturing output by state', ' M USD', 'percent', 'Bureau of Economic Analysis via FRED', '{st}MANNQGSP', level=False, note='Before inflation, so prices are part of the change.'),
     dict(id='state_drought', trend='climate', metrics=['drought_us'], name='Share of each state in drought', unit='%', change='points', level=True, note='Moderate drought or worse.', geo='us',
          publisher='U.S. Drought Monitor', rating=FRED_HIGH, url='https://droughtmonitor.unl.edu/', fn=state_drought),
-    world_map('world_farm_share', 'industry', ['farm_prices', 'world_food_prices'], 'Farming as a share of each economy', '%', 'points', 'World Bank', 'agriculture-share-gdp', ESTIMATE),
-    world_map('world_farm_jobs', 'industry', ['farm_prices'], 'Share of workers in farming', '%', 'points', 'International Labour Organization', 'share-of-agriculture-in-total-employment', ESTIMATE),
-    world_map('world_manufacturing', 'industry', ['factory_jobs', 'factory_output'], 'Manufacturing as a share of each economy', '%', 'points', 'World Bank', 'manufacturing-value-added-to-gdp', ESTIMATE),
+    world_map('world_farm_share', 'industry', ['farm_prices', 'world_food_prices'], 'Farming as a share of each economy', '%', 'points', 'World Bank', 'agriculture-share-gdp', ESTIMATE, note='A few countries report late, so their number can be some years old.', lag=5),
+    world_map('world_manufacturing', 'industry', ['factory_jobs', 'factory_output'], 'Manufacturing as a share of each economy', '%', 'points', 'World Bank', 'manufacturing-value-added-to-gdp', ESTIMATE, note='A few countries report late, so their number can be some years old.', lag=5),
     world_map('world_cereals', 'industry', ['farm_prices', 'world_food_prices'], 'Grain grown by country', ' t', 'percent', 'UN Food and Agriculture Organization', 'cereal-production', ESTIMATE),
     world_map('world_hunger', 'climate', ['hunger_world', 'world_food_prices'], 'Share of people who go hungry, by country', '%', 'points', 'UN Food and Agriculture Organization', 'prevalence-of-undernourishment', ESTIMATE),
     world_map('world_unemployment', 'living', ['unemployment'], 'Unemployment by country', '%', 'points', 'ILO and World Bank', 'unemployment-rate', ESTIMATE),
