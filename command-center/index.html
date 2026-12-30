@@ -18,7 +18,7 @@ svg{width:100%;height:80px;display:block;touch-action:pan-y}
 .bar{display:flex;gap:2px;height:18px}.bar i{border-radius:3px}.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
 a{color:var(--link)}.unrated{color:#05070d;background:#ffd21f;border-radius:4px;padding:0 5px;font-weight:700}small{color:var(--mut)}h2{margin:28px 0 8px;border-bottom:1px solid var(--edge)}
 ul{padding-left:18px}li{margin:7px 0}summary{cursor:pointer;margin:12px 0 6px}
-.name{border:0;background:none;padding:0;text-align:left;color:var(--mut);font-size:13px}.one svg{height:260px}.history{margin:0;gap:4px}.history button{padding:4px 10px;font-size:13px}.toned{border-top:4px solid var(--tone)}h2.toned{padding-top:8px}.strip{display:flex;align-self:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
+.name{border:0;background:none;padding:0;text-align:left;color:var(--mut);font-size:13px}.one svg{height:260px}.plot{display:flex;gap:6px;align-self:stretch}.plot svg{flex:1;min-width:0}.axis{position:relative;width:48px;flex:none}.axis small{position:absolute;right:0;transform:translateY(-50%);font-size:12px}.history{margin:0;gap:4px}.history button{padding:4px 10px;font-size:13px}.toned{border-top:4px solid var(--tone)}h2.toned{padding-top:8px}.strip{display:flex;align-self:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
 </style></head><body>
 <form id="f"><h1>Locked</h1><input id="p" type="password" autocomplete="current-password" aria-label="Password" required> <button>Open</button><p id="m" role="status"></p></form>
 <main id="out"></main>
@@ -36,7 +36,7 @@ function thin(points, max) {
   if (points.length <= max) return points;
   return Array.from({ length: max }, (_, i) => points[Math.round((i * (points.length - 1)) / (max - 1))]);
 }
-function chart(all, unit, parent, short) {
+function chart(all, unit, parent, short, scale) {
   const NS = 'http://www.w3.org/2000/svg';
   const bars = opts.chart !== 'Area';
   const points = thin(all, bars ? 60 : 300);
@@ -54,7 +54,16 @@ function chart(all, unit, parent, short) {
     mk('polyline', { points: line, fill: 'none', stroke: 'var(--tone,var(--s1))', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke' });
   } else vals.forEach((v, i) => mk('rect', { x: i * step + step * 0.12, width: step * 0.76, y: Math.min(y(0), y(v)), height: Math.max(Math.abs(y(v) - y(0)), 0.5), fill: 'var(--tone,var(--s1))' }));
   const cross = mk('line', { y1: 0, y2: 80, stroke: 'var(--mut)', 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke', visibility: 'hidden' });
-  parent.appendChild(svg);
+  if (scale) {
+    // The numbers are page text beside the drawing, so stretching the graph never stretches them.
+    const row = el('div', '', parent, 'plot'), axis = el('div', '', row, 'axis');
+    for (const v of [hi, (hi + lo) / 2, lo]) {
+      el('small', v.toLocaleString(undefined, { notation: Math.abs(v) >= 1000000 ? 'compact' : 'standard', maximumFractionDigits: Math.abs(v) >= 1000 ? 0 : 2 }), axis).style.top = (y(v) / 80) * 100 + '%';
+      const grid = mk('line', { x1: 0, x2: 300, y1: y(v), y2: y(v), stroke: 'var(--edge)', 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke' });
+      svg.insertBefore(grid, svg.firstChild);
+    }
+    row.appendChild(svg);
+  } else parent.appendChild(svg);
   const idle = short ? 'Point at the graph for dates' : all[0][0] + ' to ' + all.at(-1)[0] + ' · low ' + fmt(Math.min(...all.map((p) => p[1]))) + unit + ', high ' + fmt(Math.max(...all.map((p) => p[1]))) + unit;
   const read = el('small', idle, parent);
   const show = (ev) => {
@@ -141,13 +150,13 @@ function searchesBox(id, out) {
 function source(m, card) {
   const line = el('div', '', card); el('small', 'Source: ' + m.publisher + ' via ', line); link(m.via || 'FRED', m.url || 'https://fred.stlouisfed.org/series/' + m.series, line); el('small', ' · reputability: ' + m.rating, line);
 }
-function metricCard(m, grid) {
+function metricCard(m, grid, scale) {
   const card = el('div', '', grid, 'card'); el('span', m.scope, card, 'tag'); el('div', m.name, card);
   const pts = data?.metrics?.[m.id];
   if (pts?.length) {
     el('div', fmt(pts.at(-1)[1]) + m.unit, card, 'big');
     el('div', change(pts, m.unit), card);
-    const w = windowed(pts); chart(w.pts, m.unit, card); if (w.note) el('small', w.note, card);
+    const w = windowed(pts); chart(w.pts, m.unit, card, false, scale); if (w.note) el('small', w.note, card);
     buttons(card, '', Object.keys(MONTHS), (n) => opts.history === n, (n) => { opts.history = n; save(); });
     const row = card.lastChild; row.classList.add('history'); row.setAttribute('aria-label', 'History');
     for (const b of row.querySelectorAll('button')) b.textContent = b.textContent.replace(' months', 'M').replace(' years', 'Y').replace(' year', 'Y');
@@ -279,7 +288,7 @@ function draw() {
       el('button', '‹ Previous', nav).onclick = () => { at -= 1; draw(); };
       el('small', (at + 1) + ' of ' + metrics.length, nav);
       el('button', 'Next ›', nav).onclick = () => { at += 1; draw(); };
-      const one = el('div', '', out, 'one'); metricCard(metrics[at], one); tint(one.firstChild, t.id);
+      const one = el('div', '', out, 'one'); metricCard(metrics[at], one, true); tint(one.firstChild, t.id);
       if (opts.news !== 'First') headlines();
       continue;
     }
