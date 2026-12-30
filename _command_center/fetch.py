@@ -326,6 +326,62 @@ def flag_overlap(smart):
                     kept.append((trend, story))
             lists[name] = stay
 
+STATES = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split()
+
+def fred_states(suffix, change):
+    """Latest value for every state from FRED series named <state><suffix>; change=True gives percent change from a year earlier."""
+    out, dates = {}, []
+    for i in range(0, len(STATES), 10):
+        ids = ','.join(s + suffix for s in STATES[i:i + 10])
+        rows = list(csv.DictReader(io.StringIO(get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={ids}'))))
+        for state in STATES[i:i + 10]:
+            points = [(r['observation_date'], float(r[state + suffix])) for r in rows if r.get(state + suffix) not in (None, '', '.')]
+            if change:
+                points = yoy(points)
+            if points:
+                out[state] = points[-1][1]
+                dates.append(points[-1][0])
+        time.sleep(1)
+    return out, max(dates)
+
+def owid_countries(chart):
+    """Each country's newest yearly value from an Our World in Data chart."""
+    rows = csv.DictReader(io.StringIO(get(f'https://ourworldindata.org/grapher/{chart}.csv?v=1&csvType=full&useColumnShortNames=true')))
+    names = {c.lower(): c for c in rows.fieldnames}
+    column = next(c for c in rows.fieldnames if c.lower() not in ('entity', 'code', 'year', 'owid_region') and '_low' not in c and '_high' not in c)
+    data = [(r[names['code']], int(r[names['year']]), float(r[column])) for r in rows if len(r[names['code']]) == 3 and r[column]]
+    newest = max(year for _, year, _ in data)
+    return {code: round(value, 3) for code, year, value in data if year == newest}, f'{newest}-01-01'
+
+def state_map(suffix, change=False):
+    return lambda: fred_states(suffix, change)
+
+def country_map(chart):
+    return lambda: owid_countries(chart)
+
+# (id, trend it appears under, title, unit, which map, publisher, rating, source link, how to fetch)
+FRED_HIGH = 'High: official statistics'
+MAPS = [
+    ('state_unemployment', 'local', 'Unemployment by state', '%', 'us', 'Bureau of Labor Statistics via FRED', FRED_HIGH, 'https://fred.stlouisfed.org/series/WAUR', state_map('UR')),
+    ('state_house_prices', 'living', 'House prices by state, change from a year earlier', '%', 'us', 'Federal Housing Finance Agency via FRED', FRED_HIGH, 'https://fred.stlouisfed.org/series/WASTHPI', state_map('STHPI', True)),
+    ('state_factory_jobs', 'industry', 'Factory jobs by state, change from a year earlier', '%', 'us', 'Bureau of Labor Statistics via FRED', FRED_HIGH, 'https://fred.stlouisfed.org/series/WAMFG', state_map('MFG', True)),
+    ('state_population', 'demographics', 'Population change by state over a year', '%', 'us', 'Census Bureau via FRED', FRED_HIGH, 'https://fred.stlouisfed.org/series/WAPOP', state_map('POP', True)),
+    ('world_democracy', 'democracy', 'Liberal democracy score by country (0 to 1)', '', 'world', 'V-Dem via Our World in Data', 'Medium-high: academic expert survey', 'https://ourworldindata.org/grapher/liberal-democracy-index', country_map('liberal-democracy-index')),
+    ('world_renewables', 'climate', 'Share of electricity from renewables', '%', 'world', 'Ember and Energy Institute via Our World in Data', 'Medium-high: research compilation', 'https://ourworldindata.org/grapher/share-electricity-renewables', country_map('share-electricity-renewables')),
+    ('world_conflict', 'wars', 'Deaths in armed conflicts by where they happened', '', 'world', 'Uppsala Conflict Data Program via Our World in Data', 'High: academic conflict data', 'https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country', country_map('deaths-in-armed-conflicts-by-country')),
+]
+
+def maps(last, failed):
+    out = []
+    for key, trend, name, unit, geo, publisher, rating, url, fn in MAPS:
+        try:
+            values, date = fn()
+            out.append({'id': key, 'trend': trend, 'name': name, 'unit': unit, 'geo': geo, 'publisher': publisher, 'rating': rating, 'url': url, 'date': date, 'values': values})
+        except Exception as e:
+            failed.append(f'{key}: {type(e).__name__} {str(e)[:80]}')
+            out += [m for m in last if m['id'] == key]
+    return out
+
 def headlines(out_dir, result):
     state_file = out_dir / 'state.json'
     state = json.loads(state_file.read_text()) if state_file.exists() else {}
@@ -361,8 +417,10 @@ def main(out):
         except Exception as e:
             result['failed'].append(f'{key}: {type(e).__name__} {str(e)[:80]}')
         time.sleep(1)
-    if out.exists():  # a source that fails today keeps its last numbers instead of going blank
-        last = json.loads(out.read_text()).get('metrics', {})
+    previous = json.loads(out.read_text()) if out.exists() else {}
+    result['maps'] = maps(previous.get('maps', []), result['failed'])
+    if previous:  # a source that fails today keeps its last numbers instead of going blank
+        last = previous.get('metrics', {})
         for key in METRICS:
             if key not in result['metrics'] and key in last:
                 result['metrics'][key] = last[key]
@@ -370,6 +428,7 @@ def main(out):
     out.write_text(json.dumps(result))
     print('metrics', {k: len(v) for k, v in result['metrics'].items()})
     print('smart', {k: (len(v['big']), len(v['miss']), [g['outlets'] for g in v['big']]) for k, v in result['smart'].items()})
+    print('maps', {m['id']: (len(m['values']), m['date'], m['values'].get('WA', m['values'].get('USA'))) for m in result['maps']})
     print('failed', result['failed'])
 
 if __name__ == '__main__':

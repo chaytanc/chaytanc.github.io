@@ -20,3 +20,5 @@ Adding a trend takes an entry in `searches.json`, any new series in `fetch.py`, 
 
 - `BY_HAND` in `fetch.py` holds figures with no free feed. Add a row when the publisher releases a new one.
 - "Signs of change" live in the encrypted content, per trend: a number crossing a line, or a headline matching a pattern.
+- Maps: `MAPS` in `fetch.py` lists each one; shapes are in `command-center/maps.json` (from the us-atlas and world-atlas packages).
+- Keys in `searches.json` starting with `q_` belong to the My questions tab, not to a trend.

@@ -18,7 +18,7 @@ svg{width:100%;height:80px;display:block;touch-action:pan-y}
 .bar{display:flex;gap:2px;height:18px}.bar i{border-radius:3px}.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
 a{color:var(--link)}.unrated{color:#05070d;background:#ffd21f;border-radius:4px;padding:0 5px;font-weight:700}small{color:var(--mut)}h2{margin:28px 0 8px;border-bottom:1px solid var(--edge)}
 ul{padding-left:18px}li{margin:7px 0}summary{cursor:pointer;margin:12px 0 6px}
-.name{border:0;background:none;padding:0;text-align:left;color:var(--mut);font-size:13px}.one svg{height:260px}main>div>details>summary{font-weight:600}.egg{margin:10px 0;align-items:center;text-align:center;animation:egg .6s ease-out}.egg img{width:72px;height:72px}@keyframes egg{from{transform:scale(.6);opacity:0}}@media (prefers-reduced-motion:reduce){.egg{animation:none}}.flag{color:#ffd21f;font-weight:700}.signs{margin:10px 0;gap:4px}.signs h3{font-size:15px}.signs .name{color:var(--ink);font-size:14px}.plot{display:flex;gap:6px;align-self:stretch}.plot svg{flex:1;min-width:0}.axis{position:relative;width:48px;flex:none}.axis small{position:absolute;right:0;transform:translateY(-50%);font-size:12px}.history{margin:0;gap:4px}.history button{padding:4px 10px;font-size:13px}.toned{border-top:4px solid var(--tone)}h2.toned{padding-top:8px}.strip{display:flex;align-self:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
+.name{border:0;background:none;padding:0;text-align:left;color:var(--mut);font-size:13px}.one svg{height:260px}.map{margin:10px 0}.map svg{height:auto;align-self:stretch}.map h3{font-size:16px}main>div>details>summary{font-weight:600}.egg{margin:10px 0;align-items:center;text-align:center;animation:egg .6s ease-out}.egg img{width:72px;height:72px}@keyframes egg{from{transform:scale(.6);opacity:0}}@media (prefers-reduced-motion:reduce){.egg{animation:none}}.flag{color:#ffd21f;font-weight:700}.signs{margin:10px 0;gap:4px}.signs h3{font-size:15px}.signs .name{color:var(--ink);font-size:14px}.plot{display:flex;gap:6px;align-self:stretch}.plot svg{flex:1;min-width:0}.axis{position:relative;width:48px;flex:none}.axis small{position:absolute;right:0;transform:translateY(-50%);font-size:12px}.history{margin:0;gap:4px}.history button{padding:4px 10px;font-size:13px}.toned{border-top:4px solid var(--tone)}h2.toned{padding-top:8px}.strip{display:flex;align-self:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
 </style></head><body>
 <form id="f"><h1>Locked</h1><input id="p" type="password" autocomplete="current-password" aria-label="Password" required> <button>Open</button><p id="m" role="status"></p></form>
 <main id="out"></main>
@@ -196,6 +196,46 @@ function questions(out, hit) {
     searchesBox(q.id, box);
   }
 }
+// Maps: one color, brighter means higher. Five groups with about the same number of places in each.
+const SHADES = ['#173a5e', '#1f5a94', '#2d7fd0', '#62aaf5', '#b9dcff'];
+let shapes = null, mapShown = {};
+function mapView(trend, out) {
+  const list = (data?.maps || []).filter((m) => m.trend === trend);
+  if (!list.length) return;
+  if (!shapes) {
+    shapes = {};
+    fetch('maps.json').then((r) => r.json()).then((j) => { shapes = j; draw(); }).catch(() => { shapes = null; });
+    return;
+  }
+  if (!shapes.us) return;
+  const m = list.find((x) => x.id === mapShown[trend]) || list[0];
+  const geo = shapes[m.geo], home = m.geo === 'us' ? 'WA' : 'USA';
+  const card = el('div', '', out, 'card map'); el('h3', m.name, card);
+  if (list.length > 1) buttons(card, 'Map', list.map((x) => x.name), (n) => n === m.name, (n) => { mapShown[trend] = list.find((x) => x.name === n).id; draw(); });
+  const ranked = Object.entries(m.values).filter(([code]) => geo.shapes[code]).sort((a, b) => b[1] - a[1]);
+  const values = ranked.map((r) => r[1]).reverse();
+  const cuts = [1, 2, 3, 4].map((i) => values[Math.floor((i * values.length) / 5)]);
+  const shade = (v) => SHADES[cuts.filter((c) => v >= c).length];
+  const say = (code) => geo.shapes[code][0] + ': ' + (code in m.values ? fmt(m.values[code]) + m.unit : 'no data');
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', geo.box); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', m.name);
+  card.appendChild(svg);
+  const read = el('div', say(home), card);
+  for (const [code, [, d]] of Object.entries(geo.shapes).sort((a) => (a[0] === home ? 1 : -1))) {
+    const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.dataset.code = code;
+    p.setAttribute('fill', code in m.values ? shade(m.values[code]) : '#242c3a');
+    p.setAttribute('stroke', code === home ? '#ffd21f' : '#05070d'); p.setAttribute('stroke-width', code === home ? 2.5 : 1); p.setAttribute('vector-effect', 'non-scaling-stroke');
+    p.onpointerenter = p.onpointerdown = () => { read.textContent = say(code); };
+    svg.appendChild(p);
+  }
+  const key = el('div', '', card, 'chips');
+  SHADES.forEach((c, i) => { const item = el('small', '', key); el('span', '', item, 'key').style.background = c; el('span', i === 0 ? 'under ' + fmt(cuts[0]) + m.unit : fmt(cuts[i - 1]) + m.unit + ' and up', item); });
+  const at = ranked.findIndex((r) => r[0] === home);
+  if (at >= 0) el('small', geo.shapes[home][0] + ' is ' + (at + 1) + ' of ' + ranked.length + ', highest first.', card);
+  el('small', 'Highest: ' + ranked.slice(0, 3).map((r) => say(r[0])).join('; '), card);
+  el('small', 'Lowest: ' + ranked.slice(-3).reverse().map((r) => say(r[0])).join('; '), card);
+  const line = el('div', '', card); el('small', 'As of ' + m.date.slice(0, 7) + ' · Source: ', line); link(m.publisher, m.url, line); el('small', ' · reputability: ' + m.rating, line);
+}
 function searchesBox(id, out) {
   const spec = data?.searches?.[id];
   if (!spec) return;
@@ -357,6 +397,7 @@ function draw() {
     const tags = el('div', '', out); for (const s of t.scopes) el('span', s, tags, 'tag');
     el('p', t.question, out);
     if (!query) signList(t, out);
+    if (!query && (scope === 'All' || t.scopes.includes(scope))) mapView(t.id, out);
     const headlines = () => {
       if (opts.news === 'Off') return;
       const box = el('details', '', out); box.open = opts.news === 'First' || Boolean(query); el('summary', 'Headlines (' + news.length + ')', box);
