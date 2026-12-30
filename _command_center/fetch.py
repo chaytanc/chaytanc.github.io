@@ -128,9 +128,21 @@ def vdem(code):
 
 def protest_coverage(query):
     """Share of the world's news coverage (%) that is about protest, by month, from GDELT."""
-    url = 'https://api.gdeltproject.org/api/v2/doc/doc?' + urllib.parse.urlencode({'query': query, 'mode': 'timelinevol', 'format': 'json', 'timespan': '36months'})
-    time.sleep(8)  # GDELT refuses rapid requests
-    data = json.loads(get(url))['timeline'][0]['data']
+    now = dt.datetime.now(dt.timezone.utc)
+    url = 'https://api.gdeltproject.org/api/v2/doc/doc?' + urllib.parse.urlencode({'query': query, 'mode': 'timelinevol', 'format': 'json',
+        'startdatetime': f'{now.year - 2}0101000000', 'enddatetime': now.strftime('%Y%m%d%H%M%S')})
+    for wait in (10, 45, 90):  # GDELT refuses rapid requests from shared servers
+        time.sleep(wait)
+        try:
+            text = get(url)
+            data = json.loads(text)['timeline'][0]['data']
+            break
+        except (OSError, ValueError, KeyError, IndexError) as e:
+            error = f'{type(e).__name__} {str(e)[:60]}'
+    else:
+        raise RuntimeError(error)
+    if not data:
+        raise RuntimeError('GDELT returned no points')
     return monthly([(f"{p['date'][:4]}-{p['date'][4:6]}-{p['date'][6:8]}", p['value']) for p in data], lambda v: sum(v) / len(v))
 
 def major_strikes():
