@@ -92,7 +92,6 @@ METRICS.update({
     'democracy_us': lambda: vdem('USA'),
     'democracy_world': lambda: vdem('OWID_WRL'),
     'protest_world': lambda: protest_coverage('theme:PROTEST'),
-    'protest_us': lambda: protest_coverage('theme:PROTEST sourcecountry:US'),
     'major_strikes': lambda: major_strikes(),
     'profit_share': lambda: profit_share(),
 })
