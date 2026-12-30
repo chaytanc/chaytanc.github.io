@@ -3,7 +3,7 @@ name: Command center data
 
 on:
   schedule:
-    - cron: "41 13 * * *"
+    - cron: "41 */6 * * *"
   workflow_dispatch:
   push:
     branches: [command-center]

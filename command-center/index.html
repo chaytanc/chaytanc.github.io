@@ -1,22 +1,24 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Locked</title>
 <style>
-:root{color-scheme:dark;--ink:#e8fbff;--mut:#8fa3c8;--line:#3987e5}
-body{margin:0 auto;max-width:1100px;padding:16px;background:#05070d;color:var(--ink);font:15px/1.45 system-ui,sans-serif}
-input,button{font:inherit;padding:9px 12px;border-radius:6px;border:1px solid #356;background:#0b1620;color:inherit}
-button[aria-pressed=true]{border-color:#6ffaff;background:#12303c}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+:root{color-scheme:dark;--ink:#e8fbff;--mut:#8fa3c8;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--card:#0a111b;--edge:#1d3550;--btn:#0b1620;--on:#12303c;--onedge:#6ffaff;--link:#ffb43d;--bg:#05070d}
+body[data-look=paper]{color-scheme:light;--ink:#14171a;--mut:#555f6b;--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--card:#fff;--edge:#ddd;--btn:#fff;--on:#e3eefb;--onedge:#257de0;--link:#1d5fae;--bg:#fcfcfb;font-family:Georgia,serif}
+body{margin:0 auto;max-width:1100px;padding:16px;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+body[data-look=paper]{font-family:Georgia,serif}
+input,button{font:inherit;font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid var(--edge);background:var(--btn);color:inherit}
+button[aria-pressed=true]{border-color:var(--onedge);background:var(--on)}
+input[type=search]{width:100%;box-sizing:border-box;font-size:16px;margin:10px 0 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.card{border:1px solid #1d3550;border-radius:10px;padding:10px 12px;background:#0a111b;min-width:0}
+.card{border:1px solid var(--edge);border-radius:10px;padding:12px;background:var(--card);min-width:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.card svg,.card .bar{align-self:stretch}.card h3{margin:0}
+.card button.open{margin-top:auto;align-self:stretch}
 .big{font-size:30px;font-weight:700;line-height:1.2}
-.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid #456;border-radius:99px;padding:1px 7px;color:var(--mut);margin-right:4px}
+.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--edge);border-radius:99px;padding:1px 7px;color:var(--mut);margin-right:4px}
 svg{width:100%;height:80px;display:block;touch-action:pan-y}
-a{color:#ffb43d}small{color:var(--mut)}h2{margin:28px 0 8px;border-bottom:1px solid #1d3550}
-ul{padding-left:18px}li{margin:7px 0}table{width:100%;font-size:13px}td+td{text-align:right}
-body[data-look=paper]{color-scheme:light;--ink:#14171a;--mut:#555f6b;--line:#2a78d6;background:#fcfcfb;font-family:Georgia,serif}
-body[data-look=paper] .card{background:#fff;border-color:#ddd}body[data-look=paper] h2{border-color:#14171a}
-body[data-look=paper] a{color:#1d5fae}body[data-look=paper] button{background:#fff;border-color:#bbb}body[data-look=paper] button[aria-pressed=true]{background:#e3eefb;border-color:#2a78d6}
-.tabs button{font-size:13px}summary{cursor:pointer;margin:12px 0 6px}
+.bar{display:flex;gap:2px;height:18px}.bar i{border-radius:3px}.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+a{color:var(--link)}small{color:var(--mut)}h2{margin:28px 0 8px;border-bottom:1px solid var(--edge)}
+ul{padding-left:18px}li{margin:7px 0}summary{cursor:pointer;margin:12px 0 6px}
 </style></head><body>
 <form id="f"><h1>Locked</h1><input id="p" type="password" autocomplete="current-password" aria-label="Password" required> <button>Open</button><p id="m" role="status"></p></form>
 <main id="out"></main>
@@ -29,28 +31,49 @@ function link(name, url, parent) {
   if (!/^https:\/\//.test(url)) return el('span', name, parent);
   const a = el('a', name, parent); a.href = url; a.rel = 'noopener noreferrer'; a.target = '_blank'; return a;
 }
-function chart(points, unit, parent) {
+function fmt(v) { return v.toLocaleString(undefined, { maximumFractionDigits: 2 }); }
+function thin(points, max) {
+  if (points.length <= max) return points;
+  return Array.from({ length: max }, (_, i) => points[Math.round((i * (points.length - 1)) / (max - 1))]);
+}
+function chart(all, unit, parent) {
   const NS = 'http://www.w3.org/2000/svg';
+  const bars = opts.chart === 'Bars';
+  const points = thin(all, bars ? 60 : 300);
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('viewBox', '0 0 300 80'); svg.setAttribute('preserveAspectRatio', 'none');
-  const vals = points.map((p) => p[1]); const bars = opts.chart === 'Bars';
+  const vals = points.map((p) => p[1]);
   const lo = bars ? Math.min(0, ...vals) : Math.min(...vals), hi = bars ? Math.max(0, ...vals) : Math.max(...vals);
-  const x = (i) => (i / Math.max(points.length - 1, 1)) * 300; const y = (v) => 74 - ((v - lo) / ((hi - lo) || 1)) * 68;
+  const step = 300 / points.length;
+  const x = (i) => (bars ? (i + 0.5) * step : (i / Math.max(points.length - 1, 1)) * 300);
+  const y = (v) => 76 - ((v - lo) / ((hi - lo) || 1)) * 72;
   const mk = (tag, attrs) => { const n = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v)); svg.appendChild(n); return n; };
-  const style = opts.chart;
-  if (style === 'Bars') vals.forEach((v, i) => mk('line', { x1: x(i), x2: x(i), y1: y(0), y2: y(v), stroke: 'var(--line)', 'stroke-width': Math.max(1, 240 / vals.length), 'vector-effect': 'non-scaling-stroke' }));
-  if (style === 'Area') mk('polygon', { points: '0,80 ' + vals.map((v, i) => x(i) + ',' + y(v)).join(' ') + ' 300,80', fill: 'var(--line)', 'fill-opacity': 0.18 });
-  if (style !== 'Bars') mk('polyline', { points: vals.map((v, i) => x(i) + ',' + y(v)).join(' '), fill: 'none', stroke: 'var(--line)', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke' });
-  const cross = mk('line', { y1: 0, y2: 80, stroke: '#8fa3c8', 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke', visibility: 'hidden' });
+  const line = vals.map((v, i) => x(i) + ',' + y(v)).join(' ');
+  if (bars) vals.forEach((v, i) => mk('rect', { x: i * step + step * 0.12, width: step * 0.76, y: Math.min(y(0), y(v)), height: Math.max(Math.abs(y(v) - y(0)), 0.5), fill: 'var(--s1)' }));
+  else {
+    if (opts.chart === 'Area') mk('polygon', { points: '0,80 ' + line + ' 300,80', fill: 'var(--s1)', 'fill-opacity': 0.18 });
+    mk('polyline', { points: line, fill: 'none', stroke: 'var(--s1)', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke' });
+  }
+  const cross = mk('line', { y1: 0, y2: 80, stroke: 'var(--mut)', 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke', visibility: 'hidden' });
   parent.appendChild(svg);
-  const read = el('small', points[0][0] + ' to ' + points.at(-1)[0] + ' · low ' + lo + unit + ', high ' + hi + unit, parent);
-  const idle = read.textContent;
+  const idle = all[0][0] + ' to ' + all.at(-1)[0] + ' · low ' + fmt(Math.min(...all.map((p) => p[1]))) + unit + ', high ' + fmt(Math.max(...all.map((p) => p[1]))) + unit;
+  const read = el('small', idle, parent);
   svg.addEventListener('pointermove', (ev) => {
-    const r = svg.getBoundingClientRect(); const i = Math.max(0, Math.min(points.length - 1, Math.round(((ev.clientX - r.left) / r.width) * (points.length - 1))));
+    const r = svg.getBoundingClientRect(); const f = (ev.clientX - r.left) / r.width;
+    const i = Math.max(0, Math.min(points.length - 1, bars ? Math.floor(f * points.length) : Math.round(f * (points.length - 1))));
     cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
-    read.textContent = points[i][0] + ': ' + points[i][1] + unit;
+    read.textContent = points[i][0] + ': ' + fmt(points[i][1]) + unit;
   });
   svg.addEventListener('pointerleave', () => { cross.setAttribute('visibility', 'hidden'); read.textContent = idle; });
+}
+const MONTHS = { '3 months': 3, '6 months': 6, '1 year': 12, '5 years': 60, 'All': Infinity };
+function windowed(pts) {
+  const months = MONTHS[opts.history];
+  if (months === Infinity) return { pts, note: '' };
+  const d = new Date(pts.at(-1)[0] + 'T00:00:00Z'); d.setUTCMonth(d.getUTCMonth() - months);
+  const inside = pts.filter((p) => p[0] >= d.toISOString().slice(0, 10));
+  if (inside.length >= 4) return { pts: inside, note: pts[0][0] > d.toISOString().slice(0, 10) ? 'Data only starts ' + pts[0][0] + '.' : '' };
+  return { pts: pts.slice(-4), note: 'Updated too rarely for ' + opts.history + ', so this shows the last 4 points.' };
 }
 let scope = 'All';
 function change(pts, unit) {
@@ -62,76 +85,126 @@ function change(pts, unit) {
   const word = diff > 0 ? '▲ up ' : diff < 0 ? '▼ down ' : 'unchanged';
   return word + (diff ? Math.abs(diff).toLocaleString() + (unit === '%' ? ' points' : unit) : '') + ' from a year earlier';
 }
-const PRESETS = {
-  'Mission control': { layout: 'Overview', chart: 'Line', history: '5 years', news: 'Tucked away', look: 'Dark' },
-  'Morning paper': { layout: 'Full scroll', chart: 'Line', history: '1 year', news: 'First', look: 'Paper' },
-  'Observatory': { layout: 'One trend', chart: 'Area', history: '5 years', news: 'Tucked away', look: 'Dark' },
-};
-const CHOICES = { layout: ['Overview', 'Full scroll', 'One trend'], chart: ['Line', 'Area', 'Bars'], history: ['1 year', '5 years'], news: ['First', 'Tucked away', 'Off'], look: ['Dark', 'Paper'] };
-const LABELS = { layout: 'Layout', chart: 'Charts', history: 'History', news: 'Headlines', look: 'Look' };
-let opts = { ...PRESETS['Mission control'] };
-try { opts = { ...opts, ...JSON.parse(localStorage.getItem('cc-opts') || '{}') }; } catch (e) {}
-let openTrend = null;
+const CHOICES = { layout: ['Overview', 'Full scroll', 'One trend'], chart: ['Bars', 'Line', 'Area'], news: ['First', 'Tucked away', 'Off'], look: ['Dark', 'Paper'] };
+const LABELS = { layout: 'Layout', chart: 'Charts', news: 'Headlines', look: 'Look' };
+let opts = { layout: 'Overview', chart: 'Bars', history: '1 year', news: 'Tucked away', look: 'Dark' };
+try { opts = { ...opts, ...JSON.parse(localStorage.getItem('cc-opts2') || '{}') }; } catch (e) {}
+let openTrend = null, page = 'Trends', query = '', content = null, data = null, notice = '';
 function buttons(parent, label, names, isOn, pick) {
-  const row = el('div', '', parent, 'chips tabs'); if (label) el('small', label, row);
+  const row = el('div', '', parent, 'chips'); if (label) el('small', label, row);
   for (const name of names) { const b = el('button', name, row); b.setAttribute('aria-pressed', String(isOn(name))); b.onclick = () => pick(name); }
 }
-function headlineList(news, d, out) {
+function headlineList(news, out) {
   const ul = el('ul', '', out);
-  for (const n of news) { const li = el('li', '', ul); link(n.title, n.url, li); el('small', ' · ' + n.outlet + ' · ' + n.date + ' · reputability: ' + (d.outlets[n.outlet] || 'unrated, new to my list'), li); }
+  for (const n of news) { const li = el('li', '', ul); link(n.title, n.url, li); el('small', ' · ' + n.outlet + ' · ' + n.date + ' · reputability: ' + (content.outlets[n.outlet] || 'unrated, new to my list'), li); }
 }
-function metricCard(m, live, grid) {
-  const card = el('div', '', grid, 'card'); el('span', m.scope, card, 'tag'); el('div', m.name, card);
-  let pts = live?.metrics?.[m.id];
-  if (pts?.length) {
-    el('div', pts.at(-1)[1].toLocaleString() + m.unit, card, 'big');
-    el('div', change(pts, m.unit), card);
-    if (opts.history === '1 year') { const from = (Number(pts.at(-1)[0].slice(0, 4)) - 1) + pts.at(-1)[0].slice(4); pts = pts.filter((p) => p[0] >= from); }
-    chart(pts, m.unit, card);
-  } else el('small', 'No data yet', card);
+function source(m, card) {
   const line = el('div', '', card); el('small', 'Source: ' + m.publisher + ' via ', line); link('FRED', 'https://fred.stlouisfed.org/series/' + m.series, line); el('small', ' · reputability: ' + m.rating, line);
 }
-function render(d, live) {
+function metricCard(m, grid) {
+  const card = el('div', '', grid, 'card'); el('span', m.scope, card, 'tag'); el('div', m.name, card);
+  const pts = data?.metrics?.[m.id];
+  if (pts?.length) {
+    el('div', fmt(pts.at(-1)[1]) + m.unit, card, 'big');
+    el('div', change(pts, m.unit), card);
+    const w = windowed(pts); chart(w.pts, m.unit, card); if (w.note) el('small', w.note, card);
+  } else el('small', 'No data yet', card);
+  source(m, card);
+}
+function diagram(dg, t, grid) {
+  const rows = dg.parts.map((p) => ({ label: p.label, point: data?.metrics?.[p.id]?.at(-1) })).filter((r) => r.point);
+  if (rows.length !== dg.parts.length) return;
+  const card = el('div', '', grid, 'card'); el('div', dg.title, card);
+  const unit = dg.type === 'split' ? '%' : dg.unit;
+  if (dg.type === 'split') {
+    const bar = el('div', '', card, 'bar');
+    rows.forEach((r, i) => { const seg = el('i', '', bar); seg.style.flex = r.point[1] + ' 0 0'; seg.style.background = 'var(--s' + (i + 1) + ')'; seg.title = r.label + ' ' + fmt(r.point[1]) + unit; });
+  }
+  const max = Math.max(...rows.map((r) => r.point[1]));
+  rows.forEach((r, i) => {
+    const line = el('div', '', card);
+    if (dg.type === 'split') el('span', '', line, 'key').style.background = 'var(--s' + (i + 1) + ')';
+    el('span', r.label + ': ' + fmt(r.point[1]) + unit, line); el('small', ' (' + r.point[0].slice(0, 7) + ')', line);
+    if (dg.type === 'compare') { const bar = el('div', '', card, 'bar'); const seg = el('i', '', bar); seg.style.width = (r.point[1] / max) * 100 + '%'; seg.style.background = 'var(--s1)'; }
+  });
+  const src = t.metrics.find((m) => m.id === dg.parts[0].id) || t.metrics[0];
+  el('small', 'Same source family as this trend’s charts: ' + (src ? src.publisher : 'see charts') + ' via FRED', card);
+}
+function save() { try { localStorage.setItem('cc-opts2', JSON.stringify(opts)); } catch (e) {} draw(); }
+async function refresh() {
+  if (window.SNAPSHOT) { notice = 'This prototype is a fixed snapshot, so it cannot fetch. Refresh works on the website version.'; return draw(); }
+  notice = 'Refreshing…'; draw();
+  try { const r = await fetch(DATA_URL + '?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error(); data = await r.json(); notice = 'Loaded the newest collected data.'; }
+  catch (e) { notice = 'Could not load new data.'; }
+  draw();
+}
+function render(d, live) { content = d; data = live; shell(); draw(); }
+// The header is built once so the search box keeps focus while typing.
+function shell() {
   const out = $('out'); out.textContent = '';
+  el('h1', content.title, out);
+  el('small', '', out).id = 'stamp';
+  const search = el('input', '', out); search.type = 'search'; search.placeholder = 'Search trends, numbers and headlines'; search.setAttribute('aria-label', 'Search');
+  search.oninput = () => { query = search.value.trim().toLowerCase(); draw(); };
+  el('div', '', out).id = 'view';
+}
+function draw() {
+  const out = $('view'); out.textContent = '';
   document.body.dataset.look = opts.look.toLowerCase();
-  const again = () => { try { localStorage.setItem('cc-opts', JSON.stringify(opts)); } catch (e) {} render(d, live); };
-  el('h1', d.title, out);
-  el('small', (live ? 'Data fetched ' + live.fetched.slice(0, 10) : 'Live data has not loaded yet') + '. Ratings are Claude’s judgment.', out);
+  $('stamp').textContent = (data ? 'Data collected ' + new Date(data.fetched).toLocaleString() : 'Live data has not loaded yet') + '. Ratings are Claude’s judgment.';
+  const top = el('div', '', out, 'chips');
+  for (const name of ['Trends', 'Headlines']) { const b = el('button', name, top); b.setAttribute('aria-pressed', String(page === name)); b.onclick = () => { page = name; openTrend = null; draw(); }; }
+  el('button', '↻ Refresh', top).onclick = refresh;
+  if (notice) el('small', notice, out);
+  buttons(out, '', ['All', 'International', 'National', 'State', 'Seattle'], (n) => n === scope, (n) => { scope = n; openTrend = null; draw(); });
+  if (page === 'Trends') buttons(out, 'History', Object.keys(MONTHS), (n) => opts.history === n, (n) => { opts.history = n; save(); });
   const design = el('details', '', out); design.open = window.designOpen === true; design.ontoggle = () => { window.designOpen = design.open; };
-  el('summary', 'Try other designs', design);
-  buttons(design, 'Prototype', Object.keys(PRESETS), (n) => JSON.stringify(PRESETS[n]) === JSON.stringify(opts), (n) => { opts = { ...PRESETS[n] }; openTrend = null; again(); });
-  for (const key of Object.keys(CHOICES)) buttons(design, LABELS[key], CHOICES[key], (n) => opts[key] === n, (n) => { opts[key] = n; again(); });
-  buttons(out, '', ['All', 'International', 'National', 'State', 'Seattle'], (n) => n === scope, (n) => { scope = n; openTrend = null; render(d, live); });
-  const trends = d.trends.map((t) => ({ t, metrics: t.metrics.filter((m) => scope === 'All' || m.scope === scope), news: scope === 'All' || t.scopes.includes(scope) ? (live?.news?.[t.id] || []) : [] })).filter((x) => x.metrics.length || x.news.length);
-  if (opts.layout === 'Overview' && !openTrend) {
+  el('summary', 'Design options', design);
+  for (const key of Object.keys(CHOICES)) buttons(design, LABELS[key], CHOICES[key], (n) => opts[key] === n, (n) => { opts[key] = n; openTrend = null; save(); });
+
+  const hit = (text) => text.toLowerCase().includes(query);
+  const trends = content.trends.map((t) => {
+    const whole = !query || hit(t.name) || hit(t.question);
+    const metrics = t.metrics.filter((m) => (scope === 'All' || m.scope === scope) && (whole || hit(m.name) || hit(m.publisher)));
+    const news = (scope === 'All' || t.scopes.includes(scope) ? data?.news?.[t.id] || [] : []).filter((n) => whole || hit(n.title) || hit(n.outlet));
+    return { t, metrics, news, whole };
+  }).filter((x) => x.metrics.length || x.news.length);
+  if (!trends.length) return el('p', 'Nothing matches.', out);
+
+  if (page === 'Headlines') {
+    for (const { t, news } of trends) if (news.length) { el('h2', t.name, out); headlineList(news, out); }
+    return;
+  }
+  if (opts.layout === 'Overview' && !openTrend && !query) {
     const grid = el('div', '', out, 'grid');
     for (const { t, metrics, news } of trends) {
-      const card = el('div', '', grid, 'card'); for (const s of t.scopes) el('span', s, card, 'tag');
+      const card = el('div', '', grid, 'card'); const tags = el('div', '', card); for (const s of t.scopes) el('span', s, tags, 'tag');
       el('h3', t.name, card);
-      const m = metrics[0]; const pts = m && live?.metrics?.[m.id];
-      if (pts?.length) { el('div', m.name, card); el('div', pts.at(-1)[1].toLocaleString() + m.unit, card, 'big'); chart(pts, m.unit, card); }
-      else el('small', news.length ? news.length + ' headlines this week' : 'No data yet', card);
-      const b = el('button', 'Open', card); b.onclick = () => { openTrend = t.id; render(d, live); window.scrollTo(0, 0); };
+      const m = metrics[0]; const pts = m && data?.metrics?.[m.id];
+      if (pts?.length) { el('div', m.name, card); el('div', fmt(pts.at(-1)[1]) + m.unit, card, 'big'); chart(windowed(pts).pts, m.unit, card); }
+      else el('small', news.length + ' headlines this week', card);
+      el('button', 'Open', card, 'open').onclick = () => { openTrend = t.id; draw(); window.scrollTo(0, 0); };
     }
     return;
   }
   let shown = trends;
-  if (opts.layout === 'One trend') {
+  if (opts.layout === 'One trend' && !query) {
     const current = trends.find((x) => x.t.id === openTrend) || trends[0];
-    if (!current) return;
-    buttons(out, '', trends.map((x) => x.t.name), (n) => n === current.t.name, (n) => { openTrend = trends.find((x) => x.t.name === n).t.id; render(d, live); });
+    buttons(out, '', trends.map((x) => x.t.name), (n) => n === current.t.name, (n) => { openTrend = trends.find((x) => x.t.name === n).t.id; draw(); });
     shown = [current];
-  } else if (opts.layout === 'Overview') {
+  } else if (opts.layout === 'Overview' && !query) {
     shown = trends.filter((x) => x.t.id === openTrend);
-    el('button', '← All trends', out).onclick = () => { openTrend = null; render(d, live); };
+    el('button', '← All trends', out).onclick = () => { openTrend = null; draw(); };
   }
-  for (const { t, metrics, news } of shown) {
+  for (const { t, metrics, news, whole } of shown) {
     el('h2', t.name, out);
     const tags = el('div', '', out); for (const s of t.scopes) el('span', s, tags, 'tag');
     el('p', t.question, out);
-    const headlines = () => { if (!news.length || opts.news === 'Off') return; const box = el('details', '', out); box.open = opts.news === 'First'; el('summary', 'Headlines, past week (' + news.length + ')', box); headlineList(news, d, box); };
+    const headlines = () => { if (!news.length || opts.news === 'Off') return; const box = el('details', '', out); box.open = opts.news === 'First' || Boolean(query); el('summary', 'Headlines, past week (' + news.length + ')', box); headlineList(news, box); };
     if (opts.news === 'First') headlines();
-    const grid = el('div', '', out, 'grid'); for (const m of metrics) metricCard(m, live, grid);
+    const grid = el('div', '', out, 'grid');
+    if (whole && scope === 'All') for (const dg of t.diagrams || []) diagram(dg, t, grid);
+    for (const m of metrics) metricCard(m, grid);
     if (opts.news !== 'First') headlines();
   }
 }

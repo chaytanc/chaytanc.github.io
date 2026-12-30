@@ -44,6 +44,8 @@ SERIES = {
     'electricity': ('APU000072610', None),
     'top1_share': ('WFRBST01134', None),
     'bottom50_share': ('WFRBSB50215', None),
+    'share_90_99': ('WFRBSN09161', None),
+    'share_50_90': ('WFRBSN40188', None),
     'labor_share': ('PRS85006173', None),
     'china_imports': ('IMPCH', None),
     'china_exports': ('EXPCH', None),
@@ -87,7 +89,7 @@ def headlines(query):
     return sorted(items, key=lambda x: x['date'], reverse=True)[:8]
 
 def main(out):
-    cutoff = (dt.date.today() - dt.timedelta(days=5 * 365)).isoformat()
+    cutoff = '1990-01-01'
     result = {'fetched': dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'), 'metrics': {}, 'news': {}, 'failed': []}
     for kind, table, fn in (('metrics', METRICS, lambda f: [p for p in f() if p[0] >= cutoff]), ('news', NEWS, headlines)):
         for key, arg in table.items():
