@@ -83,11 +83,13 @@
  },
  "world": {
   "main": [
-   "Iran war oil Strait of Hormuz trade truce"
+   "Iran war oil Strait of Hormuz trade truce",
+   "war risk insurance premium shipping Hormuz Red Sea"
   ],
   "wider": [
    "site:aljazeera.com energy shipping",
-   "global trade tariffs shipping disruption"
+   "global trade tariffs shipping disruption",
+   "site:gcaptain.com war risk insurance OR freight rates"
   ]
  },
  "power": {
