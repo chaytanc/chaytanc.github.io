@@ -82,7 +82,6 @@ SERIES = {
     'card_late': ('DRCCLACBS', None),
     'mortgage': ('MORTGAGE30US', None),
     'defense_spending': ('FDEFX', None),
-    'euro_unemployment': ('LRHUTTTTEZM156S', None),
     'euro_inflation': ('CP0000EZ19M086NEST', 'yoy'),
     'euro_gas': ('PNGASEUUSDM', None),
     'euro_dollar': ('DEXUSEU', None),
