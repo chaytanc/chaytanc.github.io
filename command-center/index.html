@@ -95,7 +95,7 @@ function buttons(parent, label, names, isOn, pick) {
   const row = el('div', '', parent, 'chips'); if (label) el('small', label, row);
   for (const name of names) { const b = el('button', name, row); b.setAttribute('aria-pressed', String(isOn(name))); b.onclick = () => pick(name); }
 }
-const EDIT_URL = 'https://github.com/chaytanc/chaytanc.github.io/edit/command-center/_command_center/searches.json';
+const EDIT_URL = 'https://github.com/chaytanc/chaytanc.github.io/edit/main/_command_center/searches.json';
 const googleNews = (q) => 'https://news.google.com/search?q=' + encodeURIComponent(q + ' when:7d');
 const rating = (outlet) => data?.outlets?.[outlet] || content.outlets[outlet] || 'unrated, new to my list';
 function headlineList(news, out) {
