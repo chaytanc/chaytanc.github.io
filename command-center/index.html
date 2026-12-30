@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Locked</title>
+<style>
+:root{color-scheme:dark}body{margin:0 auto;max-width:720px;padding:20px;background:#05070d;color:#e8fbff;font:16px/1.5 system-ui,sans-serif}
+input,button{font:inherit;padding:10px 12px;border-radius:6px;border:1px solid #356;background:#0b1620;color:inherit}
+article{border:1px solid #245;border-radius:8px;padding:12px 14px;margin:10px 0}a{color:#ffb43d}small{color:#8fa3c8}h2{margin-top:28px}
+</style></head><body>
+<form id="f"><h1>Locked</h1><input id="p" type="password" autocomplete="current-password" aria-label="Password" required> <button>Open</button><p id="m" role="status"></p></form>
+<main id="out"></main>
+<script>
+const $ = (id) => document.getElementById(id);
+const bytes = (s) => Uint8Array.from(atob(s), (ch) => ch.charCodeAt(0));
+function el(tag, text, parent) { const e = document.createElement(tag); if (text) e.textContent = text; parent.appendChild(e); return e; }
+function source(s, parent) {
+  const line = el('div', '', parent);
+  if (/^https:\/\//.test(s.url)) { const a = el('a', s.name, line); a.href = s.url; a.rel = 'noopener noreferrer'; a.target = '_blank'; } else el('span', s.name, line);
+  el('small', ' · reputability: ' + s.rating, line);
+}
+function render(d) {
+  const out = $('out');
+  el('h1', d.title, out); el('p', d.note, out);
+  for (const section of d.sections) {
+    el('h2', section.name, out);
+    for (const item of section.items) {
+      const a = el('article', '', out);
+      el('strong', item.title, a);
+      if (item.detail) el('div', item.detail, a);
+      (item.sources || []).forEach((s) => source(s, a));
+    }
+  }
+}
+$('f').addEventListener('submit', async (ev) => {
+  ev.preventDefault(); $('m').textContent = 'Opening…';
+  let data;
+  try {
+    const box = await (await fetch('data.json', { cache: 'no-store' })).json();
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode($('p').value), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: bytes(box.salt), iterations: box.iterations, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    data = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(box.iv) }, key, bytes(box.ct))));
+  } catch (e) { $('m').textContent = "That didn't open it."; return; }
+  $('f').remove(); render(data);
+});
+</script></body></html>
