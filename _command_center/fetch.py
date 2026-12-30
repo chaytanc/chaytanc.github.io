@@ -332,9 +332,18 @@ def fred_states(suffix, change):
     """Latest value for every state from FRED series named <state><suffix>; change=True gives percent change from a year earlier."""
     out, dates = {}, []
     for i in range(0, len(STATES), 10):
-        ids = ','.join(s + suffix for s in STATES[i:i + 10])
-        rows = list(csv.DictReader(io.StringIO(get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={ids}'))))
-        for state in STATES[i:i + 10]:
+        group = STATES[i:i + 10]
+        fetch = lambda states: list(csv.DictReader(io.StringIO(get('https://fred.stlouisfed.org/graph/fredgraph.csv?id=' + ','.join(s + suffix for s in states)))))
+        try:
+            batches = [(group, fetch(group))]
+        except urllib.error.HTTPError:  # one state without this series fails its whole batch, so ask one at a time
+            batches = []
+            for state in group:
+                try:
+                    batches.append(([state], fetch([state])))
+                except urllib.error.HTTPError:
+                    pass
+        for state, rows in [(s, rows) for states, rows in batches for s in states]:
             points = [(r['observation_date'], float(r[state + suffix])) for r in rows if r.get(state + suffix) not in (None, '', '.')]
             if change:
                 points = yoy(points)
@@ -342,16 +351,20 @@ def fred_states(suffix, change):
                 out[state] = points[-1][1]
                 dates.append(points[-1][0])
         time.sleep(1)
+    if len(out) < 40:
+        raise ValueError(f'only {len(out)} states answered')
     return out, max(dates)
 
 def owid_countries(chart):
-    """Each country's newest yearly value from an Our World in Data chart."""
+    """Each country's newest value for a finished year, no more than two years behind the newest one."""
     rows = csv.DictReader(io.StringIO(get(f'https://ourworldindata.org/grapher/{chart}.csv?v=1&csvType=full&useColumnShortNames=true')))
     names = {c.lower(): c for c in rows.fieldnames}
     column = next(c for c in rows.fieldnames if c.lower() not in ('entity', 'code', 'year', 'owid_region') and '_low' not in c and '_high' not in c)
     data = [(r[names['code']], int(r[names['year']]), float(r[column])) for r in rows if len(r[names['code']]) == 3 and r[column]]
-    newest = max(year for _, year, _ in data)
-    return {code: round(value, 3) for code, year, value in data if year == newest}, f'{newest}-01-01'
+    this_year = time.gmtime().tm_year
+    data = sorted((d for d in data if d[1] < this_year), key=lambda d: d[1])  # a part year would look like a fall
+    newest = data[-1][1]
+    return {code: round(value, 3) for code, year, value in data if year >= newest - 2}, f'{newest}-01-01'
 
 def state_map(suffix, change=False):
     return lambda: fred_states(suffix, change)

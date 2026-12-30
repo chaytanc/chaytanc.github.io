@@ -16,9 +16,9 @@ input[type=search]{width:100%;box-sizing:border-box;font-size:16px;margin:10px 0
 .tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--edge);border-radius:99px;padding:1px 7px;color:var(--mut);margin-right:4px}
 svg{width:100%;height:80px;display:block;touch-action:pan-y}
 .bar{display:flex;gap:2px;height:18px}.bar i{border-radius:3px}.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
-a{color:var(--link)}.unrated{color:#05070d;background:#ffd21f;border-radius:4px;padding:0 5px;font-weight:700}small{color:var(--mut)}h2{margin:28px 0 8px;border-bottom:1px solid var(--edge)}
+a{color:var(--link)}.unrated{color:#ffd21f;border:1px solid #ffd21f;border-radius:4px;padding:0 5px;font-size:11px}small{color:var(--mut)}h2{margin:28px 0 8px;border-bottom:1px solid var(--edge)}
 ul{padding-left:18px}li{margin:7px 0}summary{cursor:pointer;margin:12px 0 6px}
-.name{border:0;background:none;padding:0;text-align:left;color:var(--mut);font-size:13px}.one svg{height:260px}.map{margin:10px 0}.map svg{height:auto;align-self:stretch}.map h3{font-size:16px}main>div>details>summary{font-weight:600}.egg{margin:10px 0;align-items:center;text-align:center;animation:egg .6s ease-out}.egg img{width:72px;height:72px}@keyframes egg{from{transform:scale(.6);opacity:0}}@media (prefers-reduced-motion:reduce){.egg{animation:none}}.flag{color:#ffd21f;font-weight:700}.signs{margin:10px 0;gap:4px}.signs h3{font-size:15px}.signs .name{color:var(--ink);font-size:14px}.plot{display:flex;gap:6px;align-self:stretch}.plot svg{flex:1;min-width:0}.axis{position:relative;width:48px;flex:none}.axis small{position:absolute;right:0;transform:translateY(-50%);font-size:12px}.history{margin:0;gap:4px}.history button{padding:4px 10px;font-size:13px}.toned{border-top:4px solid var(--tone)}h2.toned{padding-top:8px}.strip{display:flex;align-self:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
+.card svg.icon,svg.icon{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.18em;margin-right:6px;align-self:auto;flex:none;fill:none;stroke:var(--tone,currentColor);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.name{border:0;background:none;padding:0;text-align:left;color:var(--mut);font-size:13px}.one svg{height:260px}.map{margin:10px 0}.card.map svg{height:auto;align-self:center;max-width:640px}.pager{display:flex;align-items:center;justify-content:space-between;align-self:stretch;gap:6px}.pager button{padding:2px 12px}@media (max-width:430px){#view>.chips button{padding:6px 9px;font-size:13px}}.map h3{font-size:16px}main>div>details>summary{font-weight:600}.egg{margin:10px 0;align-items:center;text-align:center;animation:egg .6s ease-out}.egg img{width:72px;height:72px}@keyframes egg{from{transform:scale(.6);opacity:0}}@media (prefers-reduced-motion:reduce){.egg{animation:none}}.flag{color:#ffd21f;font-weight:700}.signs{margin:10px 0;gap:4px}.signs h3{font-size:15px}.signs .name{color:var(--ink);font-size:14px}.plot{display:flex;gap:6px;align-self:stretch}.plot svg{flex:1;min-width:0}.axis{position:relative;width:48px;flex:none}.axis small{position:absolute;right:0;transform:translateY(-50%);font-size:12px}.history{margin:0;gap:4px}.history button{padding:4px 10px;font-size:13px}.toned{border-top:4px solid var(--tone)}h2.toned{padding-top:8px}.strip{scrollbar-width:none;display:flex;align-self:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
 </style></head><body>
 <form id="f"><h1>Locked</h1><input id="p" type="password" autocomplete="current-password" aria-label="Password" required> <button>Open</button><p id="m" role="status"></p></form>
 <main id="out"></main>
@@ -31,7 +31,7 @@ function link(name, url, parent) {
   if (!/^https:\/\//.test(url)) return el('span', name, parent);
   const a = el('a', name, parent); a.href = url; a.rel = 'noopener noreferrer'; a.target = '_blank'; return a;
 }
-function fmt(v) { return v.toLocaleString(undefined, { maximumFractionDigits: 2 }); }
+function fmt(v) { return v.toLocaleString(undefined, { maximumFractionDigits: Math.abs(v) >= 1000 ? 0 : 2 }); }
 function thin(points, max) {
   if (points.length <= max) return points;
   return Array.from({ length: max }, (_, i) => points[Math.round((i * (points.length - 1)) / (max - 1))]);
@@ -64,7 +64,7 @@ function chart(all, unit, parent, short, scale) {
     }
     row.appendChild(svg);
   } else parent.appendChild(svg);
-  const idle = short ? 'Point at the graph for dates' : all[0][0] + ' to ' + all.at(-1)[0] + ' · low ' + fmt(Math.min(...all.map((p) => p[1]))) + unit + ', high ' + fmt(Math.max(...all.map((p) => p[1]))) + unit;
+  const idle = short ? all[0][0].slice(0, 7) + ' to ' + all.at(-1)[0].slice(0, 7) + ' · tap for values' : all[0][0] + ' to ' + all.at(-1)[0] + ' · low ' + fmt(Math.min(...all.map((p) => p[1]))) + unit + ', high ' + fmt(Math.max(...all.map((p) => p[1]))) + unit;
   const read = el('small', idle, parent);
   const show = (ev) => {
     const r = svg.getBoundingClientRect(); const f = (ev.clientX - r.left) / r.width;
@@ -113,6 +113,35 @@ const family = (id) => Math.max(0, FAMILIES.findIndex((f) => f[2].includes(id)))
 const tint = (node, id) => { node.style.setProperty('--tone', 'var(' + FAMILIES[family(id)][1] + ')'); node.classList.add('toned'); };
 try { opts = { ...opts, ...JSON.parse(localStorage.getItem('cc-opts2') || '{}') }; } catch (e) {}
 let openTrend = null, page = 'Trends', query = '', content = null, data = null, notice = '';
+// Small line drawings, one per trend and page. They only decorate: the name is always written beside them.
+const ICONS = {
+  ai_work: 'M7 7h10v10H7zM10 10h4v4h-4zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4',
+  living: 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',
+  inequality: 'M12 4v16M7 20h10M5 7h14M5 7l-3 6h6zM19 7l-3 6h6z',
+  china_tech: 'M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4',
+  robots: 'M5 9h14v10H5zM12 9V5M12 5h.01M9 13h.01M15 13h.01M9 16h6M3 12v4M21 12v4',
+  industry: 'M3 20V9l6 4V9l6 4V4h4l1 16zM7 17h2M12 17h2',
+  democracy: 'M4 12h16v8H4zM8 12V4h8v8M10 8l1.5 1.5L14 7M9 16h6',
+  protests: 'M4 10v4h3l9 5V5l-9 5zM7 14l1 6h3l-1-5M19 9a4 4 0 0 1 0 6',
+  demographics: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-4 2.500-6 6-6s6 2 6 6M16 5a3 3 0 0 1 0 6M17 14c2.500.5 4 2.500 4 6',
+  world: 'M3 15l2 5h14l2-5zM6 15V9h12v6M9 9V5h6v4',
+  power: 'M3 9l9-5 9 5zM6 11v7M10 11v7M14 11v7M18 11v7M3 20h18',
+  local: 'M12 21s7-6.500 7-11.500a7 7 0 0 0-14 0C5 14.500 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z',
+  climate: 'M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0zM12 17v-6M17 6h3M17 10h3',
+  markets: 'M3 4v16h18M6 16l4-5 3 3 6-7M15 7h4v4',
+  wars: 'M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM12 8v5M12 16h.01',
+  europe: 'M12 3h.01M16.500 4.200h.01M19.800 7.500h.01M21 12h.01M19.800 16.500h.01M16.500 19.800h.01M12 21h.01M7.500 19.800h.01M4.200 16.500h.01M3 12h.01M4.200 7.500h.01M7.500 4.200h.01',
+  Trends: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  Headlines: 'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-3 2M7 9h7M7 12h7M7 15h4',
+  'My questions': 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.300-1 .9-1 1.700M12 17h.01',
+};
+function icon(name, parent) {
+  if (!ICONS[name]) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('class', 'icon'); svg.setAttribute('aria-hidden', 'true');
+  const path = document.createElementNS(NS, 'path'); path.setAttribute('d', ICONS[name]); svg.appendChild(path);
+  parent.insertBefore(svg, parent.firstChild);
+}
 function buttons(parent, label, names, isOn, pick) {
   const row = el('div', '', parent, 'chips'); if (label) el('small', label, row);
   for (const name of names) { const b = el('button', name, row); b.setAttribute('aria-pressed', String(isOn(name))); b.onclick = () => pick(name); }
@@ -213,9 +242,12 @@ function mapView(trend, out) {
   const card = el('div', '', out, 'card map'); el('h3', m.name, card);
   if (list.length > 1) buttons(card, 'Map', list.map((x) => x.name), (n) => n === m.name, (n) => { mapShown[trend] = list.find((x) => x.name === n).id; draw(); });
   const ranked = Object.entries(m.values).filter(([code]) => geo.shapes[code]).sort((a, b) => b[1] - a[1]);
-  const values = ranked.map((r) => r[1]).reverse();
-  const cuts = [1, 2, 3, 4].map((i) => values[Math.floor((i * values.length) / 5)]);
-  const shade = (v) => SHADES[cuts.filter((c) => v >= c).length];
+  // Counts with many zeros (deaths, say) get their own "none" color, so the five shades split the rest.
+  const none = ranked.length && ranked.at(-1)[1] === 0 && !m.unit;
+  const values = ranked.map((r) => r[1]).filter((v) => !none || v > 0).reverse();
+  const cuts = [...new Set([1, 2, 3, 4].map((i) => values[Math.floor((i * values.length) / 5)]))];
+  const shades = SHADES.slice(SHADES.length - cuts.length - 1);
+  const shade = (v) => (none && v === 0 ? '#3a4356' : shades[cuts.filter((c) => v >= c).length]);
   const say = (code) => geo.shapes[code][0] + ': ' + (code in m.values ? fmt(m.values[code]) + m.unit : 'no data');
   const NS = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', geo.box); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', m.name);
@@ -229,12 +261,16 @@ function mapView(trend, out) {
     svg.appendChild(p);
   }
   const key = el('div', '', card, 'chips');
-  SHADES.forEach((c, i) => { const item = el('small', '', key); el('span', '', item, 'key').style.background = c; el('span', i === 0 ? 'under ' + fmt(cuts[0]) + m.unit : fmt(cuts[i - 1]) + m.unit + ' and up', item); });
+  const swatch = (color, text) => { const item = el('small', '', key); el('span', '', item, 'key').style.background = color; el('span', text, item); };
+  if (none) swatch('#3a4356', 'none');
+  shades.forEach((c, i) => swatch(c, i === 0 ? 'under ' + fmt(cuts[0]) + m.unit : fmt(cuts[i - 1]) + m.unit + ' and up'));
+  swatch('#242c3a', 'no data');
   const at = ranked.findIndex((r) => r[0] === home);
-  if (at >= 0) el('small', geo.shapes[home][0] + ' is ' + (at + 1) + ' of ' + ranked.length + ', highest first.', card);
+  if (at >= 0) el('small', geo.shapes[home][0] + (none && ranked[at][1] === 0 ? ' recorded none.' : ' is ' + (at + 1) + ' of ' + ranked.length + ', highest first.'), card);
   el('small', 'Highest: ' + ranked.slice(0, 3).map((r) => say(r[0])).join('; '), card);
-  el('small', 'Lowest: ' + ranked.slice(-3).reverse().map((r) => say(r[0])).join('; '), card);
-  const line = el('div', '', card); el('small', 'As of ' + m.date.slice(0, 7) + ' · Source: ', line); link(m.publisher, m.url, line); el('small', ' · reputability: ' + m.rating, line);
+  if (none) el('small', ranked.filter((r) => r[1] === 0).length + ' places recorded none.', card);
+  else el('small', 'Lowest: ' + ranked.slice(-3).reverse().map((r) => say(r[0])).join('; '), card);
+  const line = el('div', '', card); el('small', (m.geo === 'world' ? 'Year ' + m.date.slice(0, 4) : 'As of ' + m.date.slice(0, 7)) + ' · Source: ', line); link(m.publisher, m.url, line); el('small', ' · reputability: ' + m.rating, line);
 }
 function searchesBox(id, out) {
   const spec = data?.searches?.[id];
@@ -321,7 +357,7 @@ function draw() {
   const out = $('view'); out.textContent = '';
   $('stamp').textContent = (data ? 'Data collected ' + new Date(data.fetched).toLocaleString() : 'Live data has not loaded yet') + '. Ratings are Claude’s judgment.';
   const top = el('div', '', out, 'chips');
-  for (const name of ['Trends', 'Headlines', ...(content.questions ? ['My questions'] : [])]) { const b = el('button', name, top); b.setAttribute('aria-pressed', String(page === name)); b.onclick = () => { page = name; openTrend = null; draw(); }; }
+  for (const name of ['Trends', 'Headlines', ...(content.questions ? ['My questions'] : [])]) { const b = el('button', name, top); b.setAttribute('aria-pressed', String(page === name)); icon(name, b); b.onclick = () => { page = name; openTrend = null; draw(); }; }
   el('button', '↻ Refresh', top).onclick = refresh;
   if (notice) el('small', notice, out);
   const design = el('details', '', out); design.open = window.designOpen === true; design.ontoggle = () => { window.designOpen = design.open; };
@@ -353,7 +389,7 @@ function draw() {
       if (top.length) { el('h2', 'Top five', out); headlineList(top, out); }
     }
     for (const { t, lists, news } of trends) {
-      const box = el('details', '', out); box.open = Boolean(query); el('summary', t.name + ' (' + news.length + ')', box);
+      const box = el('details', '', out); box.open = Boolean(query); icon(t.id, el('summary', t.name + ' (' + news.length + ')', box));
       for (const [label, list] of lists) if (list.length) { el('h3', label, box); headlineList(list, box); }
       if (!news.length) el('small', 'Nothing new.', box);
       searchesBox(t.id, box);
@@ -366,7 +402,7 @@ function draw() {
     FAMILIES.forEach((f) => { if (!trends.some((x) => FAMILIES[family(x.t.id)] === f)) return; const item = el('small', '', legend); el('span', '', item, 'key').style.background = 'var(' + f[1] + ')'; el('span', f[0], item); });
     const grid = el('div', '', out, 'grid compact');
     for (const { t, metrics, news } of [...trends].sort((a, b) => family(a.t.id) - family(b.t.id))) {
-      const card = el('div', '', grid, 'card'); tint(card, t.id); el('h3', t.name, card);
+      const card = el('div', '', grid, 'card'); tint(card, t.id); icon(t.id, el('h3', t.name, card));
       const strip = el('div', '', card, 'strip');
       for (const m of metrics) {
         const slide = el('div', '', strip, 'slide');
@@ -377,8 +413,14 @@ function draw() {
         else el('small', 'No data yet', slide);
       }
       if (metrics.length > 1) {
-        const count = el('small', '1 of ' + metrics.length + ' · swipe', card);
-        strip.onscroll = () => { count.textContent = (Math.round(strip.scrollLeft / strip.clientWidth) + 1) + ' of ' + metrics.length + ' · swipe'; };
+        // Arrows for a mouse, which cannot swipe; both wrap around.
+        const pager = el('div', '', card, 'pager');
+        const back = el('button', '‹', pager), count = el('small', '1 of ' + metrics.length, pager), next = el('button', '›', pager);
+        back.setAttribute('aria-label', 'Previous graph'); next.setAttribute('aria-label', 'Next graph');
+        const here = () => Math.round(strip.scrollLeft / (strip.clientWidth + 12));
+        const go = (step) => strip.scrollTo({ left: ((here() + step + metrics.length) % metrics.length) * (strip.clientWidth + 12), behavior: 'smooth' });
+        back.onclick = () => go(-1); next.onclick = () => go(1);
+        strip.onscroll = () => { count.textContent = (here() + 1) + ' of ' + metrics.length; };
       }
       if (!metrics.length) el('small', news.length + (news.length === 1 ? ' headline' : ' headlines'), card);
       const showing = signs(t).filter((s) => s.on).length;
@@ -393,7 +435,7 @@ function draw() {
     el('button', '← All trends', out).onclick = () => { openTrend = null; draw(); };
   }
   for (const { t, metrics, news, lists, whole } of shown) {
-    tint(el('h2', t.name, out), t.id);
+    const heading = el('h2', t.name, out); tint(heading, t.id); icon(t.id, heading);
     const tags = el('div', '', out); for (const s of t.scopes) el('span', s, tags, 'tag');
     el('p', t.question, out);
     if (!query) signList(t, out);
