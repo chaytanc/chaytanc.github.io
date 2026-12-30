@@ -74,6 +74,18 @@ SERIES = {
     'seattle_unemployment': ('SEAT653URN', None),
     'seattle_prices': ('CUURA423SA0', 'yoy'),
     'seattle_homes': ('SEXRSA', None),
+    'treasury_10y': ('DGS10', None),
+    'stocks': ('SP500', None),
+    'stock_fear': ('VIXCLS', None),
+    'federal_debt': ('GFDEGDQ188S', None),
+    'debt_interest': ('A091RC1Q027SBEA', None),
+    'card_late': ('DRCCLACBS', None),
+    'mortgage': ('MORTGAGE30US', None),
+    'defense_spending': ('FDEFX', None),
+    'euro_unemployment': ('LRHUTTTTEZM156S', None),
+    'euro_inflation': ('CP0000EZ19M086NEST', 'yoy'),
+    'euro_gas': ('PNGASEUUSDM', None),
+    'euro_dollar': ('DEXUSEU', None),
 }
 
 def real_wages():
@@ -94,6 +106,11 @@ METRICS.update({
     'protest_world': lambda: protest_coverage('theme:PROTEST'),
     'major_strikes': lambda: major_strikes(),
     'profit_share': lambda: profit_share(),
+    'global_temp': lambda: global_temperature(),
+    'co2': lambda: co2(),
+    'renewables_us': lambda: owid('share-electricity-renewables', 'USA'),
+    'renewables_world': lambda: owid('share-electricity-renewables', 'OWID_WRL'),
+    'conflict_deaths': lambda: owid('deaths-in-state-based-conflicts-by-region', 'OWID_WRL'),
 })
 # Figures with no free feed, typed in from the publisher's own report. Add a row when a new one comes out.
 BY_HAND = {
@@ -129,6 +146,24 @@ def robot_stocks():
     fund, market = closes('BOTZ'), dict(closes('SPY'))
     ratio = [(d, v / market[d]) for d, v in fund if d in market]
     return [(d, round(v / ratio[0][1] * 100, 1)) for d, v in ratio]
+
+def global_temperature():
+    """NASA GISTEMP: each month's global temperature above the 1951-1980 average, in degrees C."""
+    lines = get('https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv').splitlines()[1:]
+    months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
+    return [(f"{r['Year']}-{i:02d}-01", float(r[m])) for r in csv.DictReader(lines) for i, m in enumerate(months, 1) if '*' not in r[m]]
+
+def co2():
+    """NOAA: carbon dioxide in the air at Mauna Loa, parts per million, by month."""
+    lines = [l for l in get('https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv').splitlines() if not l.startswith('#')]
+    return [(f"{r['year']}-{int(r['month']):02d}-01", float(r['average'])) for r in csv.DictReader(lines)]
+
+def owid(chart, code):
+    """A yearly Our World in Data series for one country code (OWID_WRL is the world)."""
+    rows = csv.DictReader(io.StringIO(get(f'https://ourworldindata.org/grapher/{chart}.csv?v=1&csvType=full&useColumnShortNames=true')))
+    names = {c.lower(): c for c in rows.fieldnames}
+    column = next(c for c in rows.fieldnames if c.lower() not in ('entity', 'code', 'year', 'owid_region'))
+    return [(r[names['year']] + '-01-01', round(float(r[column]), 2)) for r in rows if r[names['code']] == code and r[column]]
 
 def vdem(code):
     """V-Dem liberal democracy index (0 to 1), via Our World in Data."""
@@ -265,6 +300,23 @@ def pick(main_items, wider_items, seen, today):
     seen.extend([today, sorted(g['words'])] for g in big + miss)
     return out
 
+def flag_overlap(smart):
+    """A story picked under two trends stays under the first one and is tagged with the other."""
+    kept = []  # (trend, story)
+    for trend, lists in smart.items():
+        for name, chosen in lists.items():
+            stay = []
+            for story in chosen:
+                words = tokens(story['title'])
+                first = next((s for t, s in kept if t != trend and retelling(words, tokens(s['title']))), None)
+                if first:
+                    if trend not in first.setdefault('also', []):
+                        first['also'].append(trend)
+                else:
+                    stay.append(story)
+                    kept.append((trend, story))
+            lists[name] = stay
+
 def headlines(out_dir, result):
     state_file = out_dir / 'state.json'
     state = json.loads(state_file.read_text()) if state_file.exists() else {}
@@ -285,6 +337,7 @@ def headlines(out_dir, result):
         result['smart'][key] = pick(found['main'], found['wider'], seen, today)
         result['news'][key] = sorted(found['main'], key=lambda x: x['date'], reverse=True)[:8]
         state[key] = [list(x) for x in {(day, tuple(words)) for day, words in seen}]
+    flag_overlap(result['smart'])
     state_file.write_text(json.dumps(state))
 
 def main(out):

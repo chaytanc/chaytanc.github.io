@@ -83,12 +83,12 @@
  },
  "world": {
   "main": [
-   "Iran war oil Strait of Hormuz trade truce",
-   "war risk insurance premium shipping Hormuz Red Sea"
+   "oil and gas prices supply OPEC",
+   "war risk insurance premium shipping Hormuz Red Sea",
+   "global trade tariffs shipping disruption"
   ],
   "wider": [
-   "site:aljazeera.com energy shipping",
-   "global trade tariffs shipping disruption",
+   "commodity traders metals grain market",
    "site:gcaptain.com war risk insurance OR freight rates"
   ]
  },
@@ -108,6 +108,50 @@
   "wider": [
    "site:thestranger.com jobs OR housing",
    "site:washingtonstatestandard.com economy"
+  ]
+ },
+ "climate": {
+  "main": [
+   "extreme weather record heat flood wildfire",
+   "climate change emissions report",
+   "energy transition solar wind grid"
+  ],
+  "wider": [
+   "site:carbonbrief.org climate",
+   "site:insideclimatenews.org Washington OR Northwest"
+  ]
+ },
+ "markets": {
+  "main": [
+   "bond yields federal debt",
+   "stock market AI bubble",
+   "consumer debt delinquency recession risk"
+  ],
+  "wider": [
+   "private credit risk",
+   "site:marketplace.org economy warning"
+  ]
+ },
+ "wars": {
+  "main": [
+   "Russia Ukraine war",
+   "Taiwan China military",
+   "Iran war strikes"
+  ],
+  "wider": [
+   "Sudan OR Myanmar OR Congo conflict",
+   "site:understandingwar.org assessment"
+  ]
+ },
+ "europe": {
+  "main": [
+   "France presidential election 2027",
+   "European Union summit policy",
+   "Europe far right government"
+  ],
+  "wider": [
+   "site:politico.eu election",
+   "Germany Italy Poland politics economy"
   ]
  }
 }

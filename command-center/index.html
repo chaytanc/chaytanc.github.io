@@ -104,8 +104,8 @@ let ranges = {}; // history picked under one graph, by metric id; other graphs k
 // Colors group the trends by theme; the name is always written too, so color is never the only clue.
 const FAMILIES = [
   ['Tech', '--s1', ['ai_work', 'robots']],
-  ['Money and work', '--s4', ['living', 'inequality', 'industry']],
-  ['World', '--s3', ['china_tech', 'world', 'demographics']],
+  ['Money and work', '--s4', ['living', 'inequality', 'industry', 'markets']],
+  ['World', '--s3', ['china_tech', 'world', 'demographics', 'wars', 'europe', 'climate']],
   ['Power and place', '--s2', ['democracy', 'protests', 'power', 'local']],
 ];
 const family = (id) => Math.max(0, FAMILIES.findIndex((f) => f[2].includes(id)));
@@ -125,6 +125,8 @@ function headlineList(news, out) {
     const li = el('li', '', ul); link(n.title, n.url, li);
     const known = !rating(n.outlet).startsWith('unrated');
     el('small', ' · ' + n.outlet + ' · ' + n.date + (n.outlets > 1 ? ' · ' + n.outlets + ' outlets' : '') + ' · ', li);
+    const also = (n.also || []).map((id) => content.trends.find((t) => t.id === id)?.name).filter(Boolean);
+    if (also.length) el('small', 'also fits: ' + also.join(', ') + ' · ', li);
     if (known) el('small', 'reputability: ' + rating(n.outlet).split(':')[0], li);
     else { el('small', 'UNRATED', li, 'unrated'); el('small', ' ', li); link('rate it', EDIT_URL.replace('searches.json', 'outlets.json'), li); }
   }
