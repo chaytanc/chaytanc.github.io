@@ -18,7 +18,7 @@ svg{width:100%;height:80px;display:block;touch-action:pan-y}
 .bar{display:flex;gap:2px;height:18px}.bar i{border-radius:3px}.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
 a{color:var(--link)}.unrated{color:#ffd21f;border:1px solid #ffd21f;border-radius:4px;padding:0 5px;font-size:11px}small{color:var(--mut)}h2{margin:28px 0 8px;border-bottom:1px solid var(--edge)}
 ul{padding-left:18px}li{margin:7px 0}summary{cursor:pointer;margin:12px 0 6px}
-.card svg.icon,svg.icon{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.18em;margin-right:6px;align-self:auto;flex:none;fill:none;stroke:var(--tone,currentColor);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.name{border:0;background:none;padding:0;text-align:left;color:var(--mut);font-size:13px}.one svg{height:260px}.map{margin:10px 0}.card svg.geo{height:auto;align-self:center;width:100%;max-width:640px}.card svg.geo.globe{max-width:440px;touch-action:none;cursor:grab}.card.wide{grid-column:1/-1}.pager{display:flex;align-items:center;justify-content:space-between;align-self:stretch;gap:6px}.pager button{padding:2px 12px}@media (max-width:430px){#view>.chips button{padding:6px 9px;font-size:13px}}.map h3{font-size:16px}main>div>details>summary{font-weight:600}.egg{margin:10px 0;align-items:center;text-align:center;animation:egg .6s ease-out}.egg img{width:72px;height:72px}@keyframes egg{from{transform:scale(.6);opacity:0}}@media (prefers-reduced-motion:reduce){.egg{animation:none}}.flag{color:#ffd21f;font-weight:700}.signs{margin:10px 0;gap:4px}.signs h3{font-size:15px}.signs .name{color:var(--ink);font-size:14px}.plot{display:flex;gap:6px;align-self:stretch}.plot svg{flex:1;min-width:0}.axis{position:relative;width:48px;flex:none}.axis small{position:absolute;right:0;transform:translateY(-50%);font-size:12px}.history{margin:0;gap:4px}.history button{padding:4px 10px;font-size:13px}.toned{border-top:4px solid var(--tone)}h2.toned{padding-top:8px}.strip{scrollbar-width:none;display:flex;align-self:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
+.card svg.icon,svg.icon{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.18em;margin-right:6px;align-self:auto;flex:none;fill:none;stroke:var(--tone,currentColor);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.name{border:0;background:none;padding:0;text-align:left;color:var(--mut);font-size:13px}.one svg{height:260px}.map{margin:10px 0}.card svg.geo{height:auto;align-self:center;width:100%;max-width:640px}.card svg.geo.globe{max-width:440px;touch-action:none;cursor:grab}.card.wide{grid-column:1/-1}.sectors{margin:10px 0}.sector{display:grid;grid-template-columns:1fr auto;align-self:stretch;column-gap:8px}.sector i{grid-column:1/-1;position:relative;height:8px;background:var(--btn);border-radius:3px}.sector b{position:absolute;top:0;bottom:0;border-radius:3px}.pager{display:flex;align-items:center;justify-content:space-between;align-self:stretch;gap:6px}.pager button{padding:2px 12px}@media (max-width:430px){#view>.chips button{padding:6px 9px;font-size:13px}}.map h3{font-size:16px}main>div>details>summary{font-weight:600}.egg{margin:10px 0;align-items:center;text-align:center;animation:egg .6s ease-out}.egg img{width:72px;height:72px}@keyframes egg{from{transform:scale(.6);opacity:0}}@media (prefers-reduced-motion:reduce){.egg{animation:none}}.flag{color:#ffd21f;font-weight:700}.signs{margin:10px 0;gap:4px}.signs h3{font-size:15px}.signs .name{color:var(--ink);font-size:14px}.plot{display:flex;gap:6px;align-self:stretch}.plot svg{flex:1;min-width:0}.axis{position:relative;width:48px;flex:none}.axis small{position:absolute;right:0;transform:translateY(-50%);font-size:12px}.history{margin:0;gap:4px}.history button{padding:4px 10px;font-size:13px}.toned{border-top:4px solid var(--tone)}h2.toned{padding-top:8px}.strip{scrollbar-width:none;display:flex;align-self:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
 </style></head><body>
 <form id="f"><h1>Locked</h1><input id="p" type="password" autocomplete="current-password" aria-label="Password" required> <button>Open</button><p id="m" role="status"></p></form>
 <main id="out"></main>
@@ -107,7 +107,7 @@ const FAMILIES = [
   ['Tech', '--s1', ['ai_work', 'robots']],
   ['Money and work', '--s4', ['living', 'inequality', 'industry', 'markets']],
   ['World', '--s3', ['china_tech', 'world', 'demographics', 'wars', 'europe', 'climate']],
-  ['Power and place', '--s2', ['democracy', 'protests', 'power', 'local']],
+  ['Power and place', '--s2', ['democracy', 'protests', 'power', 'local', 'mood']],
 ];
 const family = (id) => Math.max(0, FAMILIES.findIndex((f) => f[2].includes(id)));
 const tint = (node, id) => { node.style.setProperty('--tone', 'var(' + FAMILIES[family(id)][1] + ')'); node.classList.add('toned'); };
@@ -126,6 +126,7 @@ const ICONS = {
   demographics: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-4 2.500-6 6-6s6 2 6 6M16 5a3 3 0 0 1 0 6M17 14c2.500.5 4 2.500 4 6',
   world: 'M3 15l2 5h14l2-5zM6 15V9h12v6M9 9V5h6v4',
   power: 'M3 9l9-5 9 5zM6 11v7M10 11v7M14 11v7M18 11v7M3 20h18',
+  mood: 'M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-3 4.500 4.500 0 0 1 8 3c0 6-8 11-8 11z',
   local: 'M12 21s7-6.500 7-11.500a7 7 0 0 0-14 0C5 14.500 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z',
   climate: 'M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0zM12 17v-6M17 6h3M17 10h3',
   markets: 'M3 4v16h18M6 16l4-5 3 3 6-7M15 7h4v4',
@@ -377,6 +378,30 @@ function graphMap(metric, card) {
   if (list.length > 1) buttons(card, 'Where', list.map(where), (n) => n === where(m), (n) => { cardMap[metric.id] = list.find((x) => where(x) === n).id; draw(); });
   drawMap(m, card);
 }
+// How each kind of farming and manufacturing is doing, and what the big economies are made of.
+let sectorSpan = '1';
+function sectorCard(out) {
+  const list = data?.sectors || [];
+  if (!list.length) return;
+  const card = el('div', '', out, 'card sectors'); el('h3', 'Sector by sector', card);
+  buttons(card, 'Change in US output over', ['1', '3', '5', '10'].map(yearsText), (n) => n === yearsText(sectorSpan), (n) => { sectorSpan = n.split(' ')[0]; draw(); });
+  const rows = list.filter((r) => sectorSpan in r.change).sort((a, b) => b.change[sectorSpan] - a.change[sectorSpan]);
+  const max = Math.max(...rows.map((r) => Math.abs(r.change[sectorSpan])), 1);
+  for (const r of rows) {
+    const v = r.change[sectorSpan], row = el('div', '', card, 'sector');
+    el('span', r.name, row); el('small', (v > 0 ? '+' : '') + fmt(v) + '%', row);
+    const track = el('i', '', row); const fill = el('b', '', track);
+    fill.style.width = (Math.abs(v) / max) * 50 + '%'; fill.style.left = (v < 0 ? 50 - (Math.abs(v) / max) * 50 : 50) + '%'; fill.style.background = v < 0 ? SWING.down2 : SWING.up2;
+  }
+  const line = el('div', '', card); el('small', 'Latest month or quarter: ' + rows.map((r) => r.date).sort().at(-1).slice(0, 7) + ' · Source: Federal Reserve and Bureau of Economic Analysis via ', line); link('FRED', 'https://fred.stlouisfed.org/release/tables?rid=13&eid=49670', line); el('small', ' · reputability: High: official statistics', line);
+  const farm = data?.maps?.find((m) => m.id === 'world_farm_share'), make = data?.maps?.find((m) => m.id === 'world_manufacturing');
+  if (!farm || !make) return;
+  el('h3', 'Around the world: share of each economy', card);
+  for (const [code, name] of [['CHN', 'China'], ['IND', 'India'], ['USA', 'United States'], ['DEU', 'Germany'], ['JPN', 'Japan'], ['BRA', 'Brazil'], ['NGA', 'Nigeria']]) {
+    const part = (m) => (code in m.values ? fmt(m.values[code]) + '%' : 'no data');
+    el('small', name + ': farming ' + part(farm) + ', manufacturing ' + part(make), card);
+  }
+}
 function searchesBox(id, out) {
   const spec = data?.searches?.[id];
   if (!spec) return;
@@ -546,6 +571,7 @@ function draw() {
     el('p', t.question, out);
     if (!query) signList(t, out);
     if (!query && (scope === 'All' || t.scopes.includes(scope))) mapView(t.id, out);
+    if (!query && t.id === 'industry' && scope !== 'State' && scope !== 'Seattle') sectorCard(out);
     const headlines = () => {
       if (opts.news === 'Off') return;
       const box = el('details', '', out); box.open = opts.news === 'First' || Boolean(query); el('summary', 'Headlines (' + news.length + ')', box);

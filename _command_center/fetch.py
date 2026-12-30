@@ -91,6 +91,10 @@ SERIES = {
     'power_output': ('IPG2211S', 'yoy'),
     'grad_unemployment': ('CGBD2024', None),
     'bank_stress': ('STLFSI4', None),
+    'bitcoin': ('CBBTCUSD', None),
+    'ether': ('CBETHUSD', None),
+    'farm_prices': ('WPU01', 'yoy'),
+    'world_food_prices': ('PFOODINDEXM', None),
 }
 
 def real_wages():
@@ -109,6 +113,12 @@ METRICS.update({
     'democracy_us': lambda: vdem('USA'),
     'democracy_world': lambda: vdem('OWID_WRL'),
     'protest_world': lambda: protest_coverage('theme:PROTEST'),
+    'tone_inflation': lambda: protest_coverage('inflation', 'timelinetone'),
+    'tone_unemployment': lambda: protest_coverage('unemployment', 'timelinetone'),
+    'tone_china': lambda: protest_coverage('China', 'timelinetone'),
+    'tone_protest': lambda: protest_coverage('theme:PROTEST', 'timelinetone'),
+    'hunger_world': lambda: owid('prevalence-of-undernourishment', 'OWID_WRL'),
+    'drought_us': lambda: us_drought(),
     'major_strikes': lambda: major_strikes(),
     'profit_share': lambda: profit_share(),
     'global_temp': lambda: global_temperature(),
@@ -119,6 +129,10 @@ METRICS.update({
 })
 # Figures with no free feed, typed in from the publisher's own report. Add a row when a new one comes out.
 BY_HAND = {
+    # Gallup: share of US adults who felt lonely "a lot of the day yesterday", by polling month.
+    'loneliness_us': [('2023-02-01', 17.1), ('2024-09-01', 20), ('2025-06-01', 21), ('2026-02-01', 20)],
+    # Gallup World Poll, same question, about 140 countries.
+    'loneliness_world': [('2023-01-01', 23), ('2025-01-01', 23)],
     # Challenger, Gray & Christmas: job cuts where the employer cited AI, January through November of each year.
     'ai_layoffs': [('2025-11-01', 54694), ('2026-11-01', 142393)],
     # Bright Line Watch expert rating of US democracy, 0 to 100, by survey month.
@@ -179,10 +193,10 @@ def vdem(code):
     key = next(c for c in rows.fieldnames if c.lower() == 'code')
     return [(r[rows.fieldnames[2]] + '-01-01', round(float(r[column]), 3)) for r in rows if r[key] == code and r[column]]
 
-def protest_coverage(query):
-    """Share of the world's news coverage (%) that is about protest, by month, from GDELT."""
+def protest_coverage(query, mode='timelinevol'):
+    """Monthly news from GDELT: the share of coverage (%) on a subject, or with mode timelinetone its average tone."""
     now = dt.datetime.now(dt.timezone.utc)
-    url = 'https://api.gdeltproject.org/api/v2/doc/doc?' + urllib.parse.urlencode({'query': query, 'mode': 'timelinevol', 'format': 'json',
+    url = 'https://api.gdeltproject.org/api/v2/doc/doc?' + urllib.parse.urlencode({'query': query, 'mode': mode, 'format': 'json',
         'startdatetime': f'{now.year - 2}0101000000', 'enddatetime': now.strftime('%Y%m%d%H%M%S')})
     for wait in (10, 45, 90):  # GDELT refuses rapid requests from shared servers
         time.sleep(wait)
@@ -409,6 +423,68 @@ def world_map(key, trend, metrics, name, unit, change, publisher, chart, rating=
     return dict(id=key, trend=trend, metrics=metrics, name=name, unit=unit, change=change, level=True, note=note, geo='world', publisher=publisher + ' via Our World in Data',
                 rating=rating, url='https://ourworldindata.org/grapher/' + chart, fn=countries(chart))
 
+def drought_rows(area, aoi, start, end):
+    """U.S. Drought Monitor: percent of each area in each drought level, one row per area per week."""
+    text = get(f'https://usdmdataservices.unl.edu/api/{area}/GetDroughtSeverityStatisticsByAreaPercent?aoi={aoi}'
+               f'&startdate={start.month}/{start.day}/{start.year}&enddate={end.month}/{end.day}/{end.year}&statisticsType=1').strip()
+    rows = json.loads(text) if text.startswith('[') else list(csv.DictReader(io.StringIO(text)))
+    out = []
+    for row in rows:
+        r = {k.lower(): v for k, v in row.items()}
+        day = str(r['mapdate']).replace('-', '')[:8]
+        out.append((r.get('stateabbreviation'), f'{day[:4]}-{day[4:6]}-{day[6:]}', float(r['d1'])))
+    return out
+
+def us_drought():
+    """Share of the United States in moderate drought or worse, averaged by month."""
+    today, rows = dt.date.today(), []
+    for year in range(today.year - 11, today.year + 1):
+        rows += drought_rows('USStatistics', 'us', dt.date(year, 1, 1), min(today, dt.date(year, 12, 31)))
+        time.sleep(1)
+    return monthly([(date, v) for _, date, v in rows], lambda v: round(sum(v) / len(v), 1))
+
+def state_drought():
+    """Each state's share in moderate drought or worse: this week and the same week 1, 3, 5 and 10 years before."""
+    today = dt.date.today()
+    def week(n):
+        end = today - dt.timedelta(days=round(365.25 * n) + 3)
+        try:
+            rows = drought_rows('StateStatistics', ','.join(FIPS.values()), end - dt.timedelta(days=8), end)
+        except (OSError, ValueError, KeyError):
+            rows = []
+        if len({s for s, _, _ in rows}) < 40:  # the service may want one state at a time
+            rows = [r for code in FIPS.values() for r in drought_rows('StateStatistics', code, end - dt.timedelta(days=8), end)]
+        latest = {}
+        for state, date, v in sorted(rows, key=lambda r: r[1]):
+            if state in FIPS:
+                latest[state] = (v, date)
+        if len(latest) < 40:
+            raise ValueError(f'only {len(latest)} states answered')
+        return {s: v for s, (v, _) in latest.items()}, max(d for _, d in latest.values())
+    now, date = week(0)
+    return now, {str(n): week(n)[0] for n in AGO}, date
+
+# Sectors for the breakdown card: Federal Reserve production indexes, plus farming from the national accounts.
+SECTORS = [('Farming, forestry and fishing', 'RVAAFH'), ('Mining', 'IPMINE'), ('Food and drink', 'IPG311A2S'), ('Chemicals', 'IPG325S'),
+           ('Cars and parts', 'IPG3361T3S'), ('Aerospace and other transport', 'IPG3364T9S'), ('Computers and electronics', 'IPG334S'),
+           ('Machinery', 'IPG333S'), ('Electrical equipment', 'IPG335S'), ('Primary metals', 'IPG331S'), ('Metal products', 'IPG332S'),
+           ('Oil and coal products', 'IPG324S'), ('Plastics and rubber', 'IPG326S'), ('Wood', 'IPG321S'), ('Paper', 'IPG322S'),
+           ('Furniture', 'IPG337S'), ('Textiles', 'IPG313A4S')]
+
+def sectors(last, failed):
+    out = []
+    for name, code in SECTORS:
+        try:
+            points = dict(fred(code))
+            date = max(points)
+            change = {str(n): round((points[date] / points[then] - 1) * 100, 2) for n in AGO
+                      if (then := str(int(date[:4]) - n) + date[4:]) in points}
+            out.append({'name': name, 'code': code, 'date': date, 'change': change})
+        except Exception as e:
+            failed.append(f'sector {code}: {type(e).__name__} {str(e)[:60]}')
+            out += [s for s in last if s['code'] == code]
+    return out
+
 # change: how two years are compared. "percent" for counts and indexes, "points" for percentages, "diff" for the rest.
 MAPS = [
     state_map('state_unemployment', 'local', ['unemployment', 'wa_unemployment', 'seattle_unemployment'], 'Unemployment by state', '%', 'points', 'Bureau of Labor Statistics via FRED', '{st}UR'),
@@ -419,6 +495,15 @@ MAPS = [
     state_map('state_info_jobs', 'ai_work', ['ai_info_jobs'], 'Information industry jobs by state', 'k', 'percent', 'Bureau of Labor Statistics via FRED', '{st}INFO', level=False),
     state_map('state_postings', 'ai_work', ['ai_software_jobs', 'openings'], 'Job postings by state (all jobs, Feb 2020 = 100)', '', 'percent', 'Indeed via FRED', 'IHLIDXUS{st}', note='All kinds of jobs, not only software.', rating='Medium-high: private data or research index'),
     state_map('state_population', 'demographics', ['us_pop_growth', 'wa_population', 'seattle_population'], 'Population by state', 'k', 'percent', 'Census Bureau via FRED', '{st}POP', level=False),
+    state_map('state_farm_output', 'industry', ['farm_prices'], 'Farm, forestry and fishing output by state', ' M USD', 'percent', 'Bureau of Economic Analysis via FRED', '{st}AGRNQGSP', level=False, note='Before inflation, so prices are part of the change.'),
+    state_map('state_factory_output', 'industry', ['factory_output'], 'Manufacturing output by state', ' M USD', 'percent', 'Bureau of Economic Analysis via FRED', '{st}MANNQGSP', level=False, note='Before inflation, so prices are part of the change.'),
+    dict(id='state_drought', trend='climate', metrics=['drought_us'], name='Share of each state in drought', unit='%', change='points', level=True, note='Moderate drought or worse.', geo='us',
+         publisher='U.S. Drought Monitor', rating=FRED_HIGH, url='https://droughtmonitor.unl.edu/', fn=state_drought),
+    world_map('world_farm_share', 'industry', ['farm_prices', 'world_food_prices'], 'Farming as a share of each economy', '%', 'points', 'World Bank', 'agriculture-share-gdp', ESTIMATE),
+    world_map('world_farm_jobs', 'industry', ['farm_prices'], 'Share of workers in farming', '%', 'points', 'International Labour Organization', 'share-of-agriculture-in-total-employment', ESTIMATE),
+    world_map('world_manufacturing', 'industry', ['factory_jobs', 'factory_output'], 'Manufacturing as a share of each economy', '%', 'points', 'World Bank', 'manufacturing-value-added-to-gdp', ESTIMATE),
+    world_map('world_cereals', 'industry', ['farm_prices', 'world_food_prices'], 'Grain grown by country', ' t', 'percent', 'UN Food and Agriculture Organization', 'cereal-production', ESTIMATE),
+    world_map('world_hunger', 'climate', ['hunger_world', 'world_food_prices'], 'Share of people who go hungry, by country', '%', 'points', 'UN Food and Agriculture Organization', 'prevalence-of-undernourishment', ESTIMATE),
     world_map('world_unemployment', 'living', ['unemployment'], 'Unemployment by country', '%', 'points', 'ILO and World Bank', 'unemployment-rate', ESTIMATE),
     world_map('world_inflation', 'europe', ['inflation', 'euro_inflation'], 'Inflation by country', '%', 'points', 'IMF and World Bank', 'inflation-of-consumer-prices', ESTIMATE),
     world_map('world_wealth_top1', 'inequality', ['top1_share'], 'Wealth held by the top 1%, by country', '%', 'points', 'World Inequality Database', 'wealth-share-richest-1-percent', ACADEMIC),
@@ -426,7 +511,7 @@ MAPS = [
     world_map('world_robots', 'robots', ['robot_installations'], 'Industrial robots installed in a year', '', 'percent', 'International Federation of Robotics', 'annual-industrial-robots-installed'),
     world_map('world_oil', 'world', ['brent', 'commodities'], 'Oil production by country', ' TWh', 'percent', 'Energy Institute', 'oil-production-by-country'),
     world_map('world_fertility', 'demographics', ['fertility_world', 'fertility_us', 'fertility_china'], 'Births per woman by country', '', 'diff', 'United Nations', 'children-born-per-woman', ESTIMATE),
-    world_map('world_over65', 'demographics', ['us_over65'], 'Population 65 and over by country', '%', 'points', 'United Nations', 'population-ages-65-and-above-share-of-the-population', ESTIMATE),
+    world_map('world_over65', 'demographics', ['us_over65'], 'People 65 and over per 100 of working age', '', 'diff', 'United Nations', 'age-dependency-ratio-old', ESTIMATE),
     world_map('world_democracy', 'democracy', ['democracy_world', 'democracy_us', 'democracy_experts'], 'Liberal democracy score by country (0 to 1)', '', 'diff', 'V-Dem', 'liberal-democracy-index', 'Medium-high: academic expert survey'),
     world_map('world_renewables', 'climate', ['renewables_world', 'renewables_us'], 'Share of electricity from renewables', '%', 'points', 'Ember and Energy Institute', 'share-electricity-renewables'),
     world_map('world_co2', 'climate', ['co2'], 'Carbon dioxide emissions per person', ' t', 'percent', 'Global Carbon Project', 'co-emissions-per-capita', ACADEMIC),
@@ -487,6 +572,7 @@ def main(out):
         time.sleep(1)
     previous = json.loads(out.read_text()) if out.exists() else {}
     result['maps'] = maps(previous.get('maps', []), result['failed'])
+    result['sectors'] = sectors(previous.get('sectors', []), result['failed'])
     if previous:  # a source that fails today keeps its last numbers instead of going blank
         last = previous.get('metrics', {})
         for key in METRICS:
@@ -498,6 +584,8 @@ def main(out):
     print('smart', {k: (len(v['big']), len(v['miss']), [g['outlets'] for g in v['big']]) for k, v in result['smart'].items()})
     for m in result['maps']:
         print('map', m['id'], len(m['values']), m['date'], 'home', m['values'].get('WA', m['values'].get('USA')), 'range', min(m['values'].values()), max(m['values'].values()), 'past', {n: len(v) for n, v in m.get('past', {}).items()})
+    print('sectors', [(x['code'], x['date'], x['change'].get('1')) for x in result['sectors']])
+    print('new', {k: result['metrics'].get(k, [None])[-1] for k in ('bitcoin', 'ether', 'farm_prices', 'world_food_prices', 'hunger_world', 'drought_us', 'tone_inflation', 'tone_unemployment', 'tone_china', 'tone_protest')})
     print('failed', result['failed'])
 
 if __name__ == '__main__':

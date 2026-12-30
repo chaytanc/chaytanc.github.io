@@ -47,7 +47,9 @@
  },
  "industry": {
   "main": [
-   "mining manufacturing US factories critical minerals"
+   "mining manufacturing US factories critical minerals",
+   "farm economy crops prices",
+   "global manufacturing output PMI"
   ],
   "wider": [
    "site:mining.com critical minerals",
@@ -114,7 +116,9 @@
   "main": [
    "extreme weather record heat flood wildfire",
    "climate change emissions report",
-   "energy transition solar wind grid"
+   "energy transition solar wind grid",
+   "famine food crisis IPC",
+   "drought conditions water shortage"
   ],
   "wider": [
    "site:carbonbrief.org climate",
@@ -125,7 +129,8 @@
   "main": [
    "bond yields federal debt",
    "stock market AI bubble",
-   "consumer debt delinquency recession risk"
+   "consumer debt delinquency recession risk",
+   "bitcoin crypto market regulation"
   ],
   "wider": [
    "private credit risk",
@@ -153,6 +158,14 @@
    "site:politico.eu election",
    "Germany Italy Poland politics economy"
   ]
+ },
+ "mood": {
+  "main": [
+   "loneliness survey adults",
+   "public trust in institutions poll",
+   "public mood economy poll"
+  ],
+  "wider": []
  },
  "q_bubble": {
   "main": [
