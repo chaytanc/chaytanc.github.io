@@ -4,8 +4,8 @@ import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
 def get(url):
-    req = urllib.request.Request(url, headers={'User-Agent': 'command-center/1.0'})
-    with urllib.request.urlopen(req, timeout=40) as r:
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (compatible; command-center)', 'Accept': '*/*'})
+    with urllib.request.urlopen(req, timeout=20) as r:
         return r.read().decode('utf-8')
 
 def fred(series):
@@ -25,23 +25,48 @@ def real_wages():
     pay = dict(yoy(fred('CES0500000003')))
     return [(d, round(((1 + pay[d] / 100) / (1 + p / 100) - 1) * 100, 2)) for d, p in yoy(fred('CPIAUCSL')) if d in pay]
 
-METRICS = {
-    'us_unemployment': lambda: fred('UNRATE'),
-    'us_inflation': lambda: yoy(fred('CPIAUCSL')),
-    'us_real_wages': real_wages,
-    'us_layoffs': lambda: fred('JTSLDL'),
-    'us_gas': lambda: fred('GASREGW'),
-    'brent': lambda: fred('DCOILBRENTEU'),
-    'wa_unemployment': lambda: fred('WAUR'),
-    'seattle_unemployment': lambda: fred('SEAT653URN'),
-    'seattle_prices': lambda: yoy(fred('CUURA423SA0')),
+# id -> (FRED series, transform). Transform "yoy" is percent change from a year earlier.
+SERIES = {
+    'ai_software_jobs': ('IHLIDXUSTPSOFTDEVE', None),
+    'ai_info_jobs': ('USINFO', None),
+    'ai_productivity': ('OPHNFB', 'yoy'),
+    'unemployment': ('UNRATE', None),
+    'layoffs': ('JTSLDL', None),
+    'openings': ('JTSJOL', None),
+    'inflation': ('CPIAUCSL', 'yoy'),
+    'gas': ('GASREGW', None),
+    'electricity': ('APU000072610', None),
+    'top1_share': ('WFRBST01134', None),
+    'bottom50_share': ('WFRBSB50215', None),
+    'labor_share': ('PRS85006173', None),
+    'china_imports': ('IMPCH', None),
+    'china_exports': ('EXPCH', None),
+    'brent': ('DCOILBRENTEU', None),
+    'policy_uncertainty': ('USEPUINDXM', None),
+    'world_uncertainty': ('GEPUCURRENT', None),
+    'wa_unemployment': ('WAUR', None),
+    'seattle_unemployment': ('SEAT653URN', None),
+    'seattle_prices': ('CUURA423SA0', 'yoy'),
+    'seattle_homes': ('SEXRSA', None),
 }
+
+def real_wages():
+    pay = dict(yoy(fred('CES0500000003')))
+    return [(d, round(((1 + pay[d] / 100) / (1 + p / 100) - 1) * 100, 2)) for d, p in yoy(fred('CPIAUCSL')) if d in pay]
+
+def series(code, transform):
+    return lambda: yoy(fred(code)) if transform == 'yoy' else fred(code)
+
+METRICS = {key: series(*spec) for key, spec in SERIES.items()}
+METRICS['real_wages'] = real_wages
 NEWS = {
-    'economy': 'US economy inflation jobs',
-    'jobs_ai': 'AI layoffs automation jobs',
-    'energy_war': 'Iran Strait of Hormuz oil',
-    'china_tech': 'China chips export controls rare earths robots',
-    'politics': 'Congress White House 2028',
+    'ai_work': 'AI replacing jobs layoffs automation',
+    'living': 'wages cost of living inflation US',
+    'inequality': 'wealth inequality redistribution tax policy',
+    'china_tech': 'China US chips AI export controls rare earths',
+    'robots': 'humanoid robots factory deployment',
+    'world': 'Iran war oil Strait of Hormuz trade truce',
+    'power': 'tech companies political spending antitrust lobbying',
     'local': 'Seattle OR "Washington state" economy layoffs policy',
 }
 
@@ -56,7 +81,7 @@ def headlines(query):
     return sorted(items, key=lambda x: x['date'], reverse=True)[:8]
 
 def main(out):
-    cutoff = (dt.date.today() - dt.timedelta(days=3 * 365)).isoformat()
+    cutoff = (dt.date.today() - dt.timedelta(days=5 * 365)).isoformat()
     result = {'fetched': dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'), 'metrics': {}, 'news': {}, 'failed': []}
     for kind, table, fn in (('metrics', METRICS, lambda f: [p for p in f() if p[0] >= cutoff]), ('news', NEWS, headlines)):
         for key, arg in table.items():

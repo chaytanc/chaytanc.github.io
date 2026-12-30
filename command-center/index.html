@@ -45,40 +45,45 @@ function chart(points, unit, parent) {
   svg.addEventListener('pointerleave', () => { cross.setAttribute('visibility', 'hidden'); read.textContent = idle; });
 }
 let scope = 'All';
+function change(pts, unit) {
+  const [date, now] = pts.at(-1);
+  const target = (Number(date.slice(0, 4)) - 1) + date.slice(4);
+  const before = pts.filter((p) => p[0] <= target).at(-1);
+  if (!before) return '';
+  const diff = Math.round((now - before[1]) * 100) / 100;
+  const word = diff > 0 ? '▲ up ' : diff < 0 ? '▼ down ' : 'unchanged';
+  return word + (diff ? Math.abs(diff).toLocaleString() + (unit === '%' ? ' points' : unit) : '') + ' from a year earlier';
+}
 function render(d, live) {
   const out = $('out'); out.textContent = '';
   el('h1', d.title, out);
-  el('small', live ? 'Data fetched ' + live.fetched.slice(0, 10) + '. Ratings are Claude’s judgment.' : 'Live data has not loaded yet. Ratings are Claude’s judgment.', out);
+  el('small', (live ? 'Data fetched ' + live.fetched.slice(0, 10) : 'Live data has not loaded yet') + '. Ratings are Claude’s judgment.', out);
   const chips = el('div', '', out, 'chips');
   for (const name of ['All', 'International', 'National', 'State', 'Seattle']) {
     const b = el('button', name, chips); b.setAttribute('aria-pressed', String(name === scope));
     b.onclick = () => { scope = name; render(d, live); };
   }
-  const show = (s) => scope === 'All' || s === scope;
-  for (const cat of d.categories) {
-    const metrics = cat.metrics.filter((m) => show(m.scope));
-    const preds = cat.predictions.filter((p) => show(p.scope));
-    const news = show(cat.newsScope) ? (live?.news?.[cat.id] || []) : [];
-    if (!metrics.length && !preds.length && !news.length) continue;
-    el('h2', cat.name, out);
+  for (const t of d.trends) {
+    const metrics = t.metrics.filter((m) => scope === 'All' || m.scope === scope);
+    const news = scope === 'All' || t.scopes.includes(scope) ? (live?.news?.[t.id] || []) : [];
+    if (!metrics.length && !news.length) continue;
+    el('h2', t.name, out);
+    const tags = el('div', '', out); for (const s of t.scopes) el('span', s, tags, 'tag');
+    el('p', t.question, out);
     const grid = el('div', '', out, 'grid');
     for (const m of metrics) {
       const card = el('div', '', grid, 'card'); el('span', m.scope, card, 'tag'); el('div', m.name, card);
       const pts = live?.metrics?.[m.id];
-      if (pts?.length) { el('div', pts.at(-1)[1].toLocaleString() + m.unit, card, 'big'); chart(pts, m.unit, card); }
-      else el('small', 'No data yet', card);
-      const line = el('div', '', card); link(m.source.name, m.source.url, line); el('small', ' · ' + m.source.rating, line);
+      if (pts?.length) {
+        el('div', pts.at(-1)[1].toLocaleString() + m.unit, card, 'big');
+        el('div', change(pts, m.unit), card);
+        chart(pts, m.unit, card);
+      } else el('small', 'No data yet', card);
+      const line = el('div', '', card); el('small', 'Source: ' + m.publisher + ' via ', line); link('FRED', 'https://fred.stlouisfed.org/series/' + m.series, line); el('small', ' · reputability: ' + m.rating, line);
     }
     if (news.length) {
-      el('h3', 'Headlines', out); const ul = el('ul', '', out);
+      el('h3', 'Headlines, past week', out); const ul = el('ul', '', out);
       for (const n of news) { const li = el('li', '', ul); link(n.title, n.url, li); el('small', ' · ' + n.outlet + ' · ' + n.date + ' · reputability: ' + (d.outlets[n.outlet] || 'unrated, not on my list'), li); }
-    }
-    if (preds.length) {
-      el('h3', 'Predictions for 2027', out); const pg = el('div', '', out, 'grid');
-      for (const p of preds) {
-        const card = el('div', '', pg, 'card'); el('span', p.scope, card, 'tag'); el('div', p.title, card); el('small', 'Watch: ' + p.watch, card);
-        for (const s of p.sources) { const line = el('div', '', card); link(s.name, s.url, line); el('small', ' · ' + s.rating, line); }
-      }
     }
   }
 }
