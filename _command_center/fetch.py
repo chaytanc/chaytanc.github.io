@@ -327,72 +327,127 @@ def flag_overlap(smart):
             lists[name] = stay
 
 STATES = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split()
+FIPS = dict(zip(STATES, '01 02 04 05 06 08 09 10 11 12 13 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 44 45 46 47 48 49 50 51 53 54 55 56'.split()))
+AGO = (1, 3, 5, 10)  # years a map can be compared across
 
-def fred_states(suffix, change):
-    """Latest value for every state from FRED series named <state><suffix>; change=True gives percent change from a year earlier."""
-    out, dates = {}, []
-    for i in range(0, len(STATES), 10):
-        group = STATES[i:i + 10]
-        fetch = lambda states: list(csv.DictReader(io.StringIO(get('https://fred.stlouisfed.org/graph/fredgraph.csv?id=' + ','.join(s + suffix for s in states)))))
+def fred_places(codes):
+    """Latest value and the value 1, 3, 5 and 10 years before it, for {place: FRED series id}."""
+    now, past, dates = {}, {str(n): {} for n in AGO}, []
+    places = list(codes)
+    fetch = lambda group: list(csv.DictReader(io.StringIO(get('https://fred.stlouisfed.org/graph/fredgraph.csv?id=' + ','.join(codes[c] for c in group)))))
+    for i in range(0, len(places), 10):
+        group = places[i:i + 10]
         try:
             batches = [(group, fetch(group))]
-        except urllib.error.HTTPError:  # one state without this series fails its whole batch, so ask one at a time
+        except urllib.error.HTTPError:  # one missing series fails its whole batch, so ask one at a time
             batches = []
-            for state in group:
+            for place in group:
                 try:
-                    batches.append(([state], fetch([state])))
+                    batches.append(([place], fetch([place])))
                 except urllib.error.HTTPError:
                     pass
-        for state, rows in [(s, rows) for states, rows in batches for s in states]:
-            points = [(r['observation_date'], float(r[state + suffix])) for r in rows if r.get(state + suffix) not in (None, '', '.')]
-            if change:
-                points = yoy(points)
-            if points:
-                out[state] = points[-1][1]
-                dates.append(points[-1][0])
+        for members, rows in batches:
+            for place in members:
+                points = dict((r['observation_date'], float(r[codes[place]])) for r in rows if r.get(codes[place]) not in (None, '', '.'))
+                if not points:
+                    continue
+                date = max(points)
+                now[place] = points[date]
+                dates.append(date)
+                for n in AGO:
+                    then = str(int(date[:4]) - n) + date[4:]
+                    if then in points:
+                        past[str(n)][place] = points[then]
         time.sleep(1)
-    if len(out) < 40:
-        raise ValueError(f'only {len(out)} states answered')
-    return out, max(dates)
+    if len(now) < 0.6 * len(codes):
+        raise ValueError(f'only {len(now)} of {len(codes)} places answered')
+    return now, past, max(dates)
 
 def owid_countries(chart):
-    """Each country's newest value for a finished year, no more than two years behind the newest one."""
+    """Each country's newest finished year from an Our World in Data chart, and the years before it."""
     rows = csv.DictReader(io.StringIO(get(f'https://ourworldindata.org/grapher/{chart}.csv?v=1&csvType=full&useColumnShortNames=true')))
     names = {c.lower(): c for c in rows.fieldnames}
-    column = next(c for c in rows.fieldnames if c.lower() not in ('entity', 'code', 'year', 'owid_region') and '_low' not in c and '_high' not in c)
-    data = [(r[names['code']], int(r[names['year']]), float(r[column])) for r in rows if len(r[names['code']]) == 3 and r[column]]
+    skip = ('entity', 'code', 'year', 'day', 'owid_region', 'time')
+    column = next(c for c in rows.fieldnames if c.lower() not in skip and not any(w in c.lower() for w in ('_low', '_high', 'projection', 'region')))
     this_year = time.gmtime().tm_year
-    data = sorted((d for d in data if d[1] < this_year), key=lambda d: d[1])  # a part year would look like a fall
-    newest = data[-1][1]
-    return {code: round(value, 3) for code, year, value in data if year >= newest - 2}, f'{newest}-01-01'
+    series = {}
+    for r in rows:
+        year = int(r[names['year']])
+        if len(r[names['code']]) == 3 and r[column] and year < this_year:  # a part year would look like a fall
+            series.setdefault(r[names['code']], {})[year] = float(r[column])
+    newest = max(max(v) for v in series.values())
+    now, past = {}, {str(n): {} for n in AGO}
+    for code, values in series.items():
+        year = max(values)
+        if year < newest - 2:
+            continue
+        now[code] = round(values[year], 3)
+        for n in AGO:
+            if year - n in values:
+                past[str(n)][code] = round(values[year - n], 3)
+    return now, past, f'{newest}-01-01'
 
-def state_map(suffix, change=False):
-    return lambda: fred_states(suffix, change)
+def states(pattern):
+    return lambda: fred_places({s: pattern.format(st=s, fips=FIPS[s]) for s in STATES})
 
-def country_map(chart):
+def countries(chart):
     return lambda: owid_countries(chart)
 
-# (id, trend it appears under, title, unit, which map, publisher, rating, source link, how to fetch)
+# Long-term government bond yields that FRED carries, by three-letter and two-letter country code.
+BOND_COUNTRIES = dict(pair.split(':') for pair in 'AUS:AU AUT:AT BEL:BE CAN:CA CHL:CL CZE:CZ DNK:DK FIN:FI FRA:FR DEU:DE GRC:GR HUN:HU ISL:IS IRL:IE ISR:IL ITA:IT JPN:JP KOR:KR LUX:LU MEX:MX NLD:NL NZL:NZ NOR:NO POL:PL PRT:PT SVK:SK SVN:SI ESP:ES SWE:SE CHE:CH GBR:GB USA:US'.split())
+
 FRED_HIGH = 'High: official statistics'
+ACADEMIC = 'High: academic research data'
+COMPILED = 'Medium-high: research compilation'
+ESTIMATE = 'High: international agency figures'
+
+def state_map(key, trend, metrics, name, unit, change, publisher, pattern, level=True, note='', rating=FRED_HIGH):
+    return dict(id=key, trend=trend, metrics=metrics, name=name, unit=unit, change=change, level=level, note=note, geo='us', publisher=publisher,
+                rating=rating, url='https://fred.stlouisfed.org/series/' + pattern.format(st='WA', fips='53'), fn=states(pattern))
+
+def world_map(key, trend, metrics, name, unit, change, publisher, chart, rating=COMPILED, note=''):
+    return dict(id=key, trend=trend, metrics=metrics, name=name, unit=unit, change=change, level=True, note=note, geo='world', publisher=publisher + ' via Our World in Data',
+                rating=rating, url='https://ourworldindata.org/grapher/' + chart, fn=countries(chart))
+
+# change: how two years are compared. "percent" for counts and indexes, "points" for percentages, "diff" for the rest.
 MAPS = [
-    ('state_unemployment', 'local', 'Unemployment by state', '%', 'us', 'Bureau of Labor Statistics via FRED', FRED_HIGH, 'https://fred.stlouisfed.org/series/WAUR', state_map('UR')),
-    ('state_house_prices', 'living', 'House prices by state, change from a year earlier', '%', 'us', 'Federal Housing Finance Agency via FRED', FRED_HIGH, 'https://fred.stlouisfed.org/series/WASTHPI', state_map('STHPI', True)),
-    ('state_factory_jobs', 'industry', 'Factory jobs by state, change from a year earlier', '%', 'us', 'Bureau of Labor Statistics via FRED', FRED_HIGH, 'https://fred.stlouisfed.org/series/WAMFG', state_map('MFG', True)),
-    ('state_population', 'demographics', 'Population change by state over a year', '%', 'us', 'Census Bureau via FRED', FRED_HIGH, 'https://fred.stlouisfed.org/series/WAPOP', state_map('POP', True)),
-    ('world_democracy', 'democracy', 'Liberal democracy score by country (0 to 1)', '', 'world', 'V-Dem via Our World in Data', 'Medium-high: academic expert survey', 'https://ourworldindata.org/grapher/liberal-democracy-index', country_map('liberal-democracy-index')),
-    ('world_renewables', 'climate', 'Share of electricity from renewables', '%', 'world', 'Ember and Energy Institute via Our World in Data', 'Medium-high: research compilation', 'https://ourworldindata.org/grapher/share-electricity-renewables', country_map('share-electricity-renewables')),
-    ('world_conflict', 'wars', 'Deaths in armed conflicts by where they happened', '', 'world', 'Uppsala Conflict Data Program via Our World in Data', 'High: academic conflict data', 'https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country', country_map('deaths-in-armed-conflicts-by-country')),
+    state_map('state_unemployment', 'local', ['unemployment', 'wa_unemployment', 'seattle_unemployment'], 'Unemployment by state', '%', 'points', 'Bureau of Labor Statistics via FRED', '{st}UR'),
+    state_map('state_house_prices', 'living', ['seattle_homes'], 'House prices by state', '', 'percent', 'Federal Housing Finance Agency via FRED', '{st}STHPI', level=False),
+    state_map('state_hourly_pay', 'living', ['real_wages'], 'Hourly pay by state', ' USD', 'percent', 'Bureau of Labor Statistics via FRED', 'SMU{fips}000000500000003', note='Before inflation.'),
+    state_map('state_income', 'inequality', ['real_wages'], 'Middle household income by state, after inflation', ' USD', 'percent', 'Census Bureau via FRED', 'MEHOINUS{st}A672N'),
+    state_map('state_factory_jobs', 'industry', ['factory_jobs', 'wa_factory_jobs'], 'Factory jobs by state', 'k', 'percent', 'Bureau of Labor Statistics via FRED', '{st}MFG', level=False),
+    state_map('state_info_jobs', 'ai_work', ['ai_info_jobs'], 'Information industry jobs by state', 'k', 'percent', 'Bureau of Labor Statistics via FRED', '{st}INFO', level=False),
+    state_map('state_postings', 'ai_work', ['ai_software_jobs', 'openings'], 'Job postings by state (all jobs, Feb 2020 = 100)', '', 'percent', 'Indeed via FRED', 'IHLIDXUS{st}', note='All kinds of jobs, not only software.', rating='Medium-high: private data or research index'),
+    state_map('state_population', 'demographics', ['us_pop_growth', 'wa_population', 'seattle_population'], 'Population by state', 'k', 'percent', 'Census Bureau via FRED', '{st}POP', level=False),
+    world_map('world_unemployment', 'living', ['unemployment'], 'Unemployment by country', '%', 'points', 'ILO and World Bank', 'unemployment-rate', ESTIMATE),
+    world_map('world_inflation', 'europe', ['inflation', 'euro_inflation'], 'Inflation by country', '%', 'points', 'IMF and World Bank', 'inflation-of-consumer-prices', ESTIMATE),
+    world_map('world_wealth_top1', 'inequality', ['top1_share'], 'Wealth held by the top 1%, by country', '%', 'points', 'World Inequality Database', 'wealth-share-richest-1-percent', ACADEMIC),
+    world_map('world_labor_share', 'inequality', ['labor_share'], "Workers' share of the economy by country", '%', 'points', 'International Labour Organization', 'labor-share-of-gdp', ESTIMATE),
+    world_map('world_robots', 'robots', ['robot_installations'], 'Industrial robots installed in a year', '', 'percent', 'International Federation of Robotics', 'annual-industrial-robots-installed'),
+    world_map('world_oil', 'world', ['brent', 'commodities'], 'Oil production by country', ' TWh', 'percent', 'Energy Institute', 'oil-production-by-country'),
+    world_map('world_fertility', 'demographics', ['fertility_world', 'fertility_us', 'fertility_china'], 'Births per woman by country', '', 'diff', 'United Nations', 'children-born-per-woman', ESTIMATE),
+    world_map('world_over65', 'demographics', ['us_over65'], 'Population 65 and over by country', '%', 'points', 'United Nations', 'population-ages-65-and-above-share-of-the-population', ESTIMATE),
+    world_map('world_democracy', 'democracy', ['democracy_world', 'democracy_us', 'democracy_experts'], 'Liberal democracy score by country (0 to 1)', '', 'diff', 'V-Dem', 'liberal-democracy-index', 'Medium-high: academic expert survey'),
+    world_map('world_renewables', 'climate', ['renewables_world', 'renewables_us'], 'Share of electricity from renewables', '%', 'points', 'Ember and Energy Institute', 'share-electricity-renewables'),
+    world_map('world_co2', 'climate', ['co2'], 'Carbon dioxide emissions per person', ' t', 'percent', 'Global Carbon Project', 'co-emissions-per-capita', ACADEMIC),
+    world_map('world_warming', 'climate', ['global_temp'], 'How much warmer than usual, by country', ' °C', 'diff', 'Copernicus ERA5', 'annual-temperature-anomalies', ACADEMIC),
+    world_map('world_conflict', 'wars', ['conflict_deaths'], 'Deaths in armed conflicts by where they happened', '', 'diff', 'Uppsala Conflict Data Program', 'deaths-in-armed-conflicts-by-country', 'High: academic conflict data'),
+    world_map('world_military', 'wars', ['defense_spending'], 'Military spending as a share of the economy', '%', 'points', 'SIPRI', 'military-spending-as-a-share-of-gdp-sipri', ACADEMIC),
+    dict(id='world_bond_yields', trend='markets', metrics=['treasury_10y'], name='10-year government bond yield by country', unit='%', change='points', level=True, note='Mostly richer countries; others are not in this data.',
+         geo='world', publisher='OECD via FRED', rating=FRED_HIGH, url='https://fred.stlouisfed.org/series/IRLTLT01USM156N',
+         fn=lambda: fred_places({c: f'IRLTLT01{two}M156N' for c, two in BOND_COUNTRIES.items()})),
 ]
 
 def maps(last, failed):
     out = []
-    for key, trend, name, unit, geo, publisher, rating, url, fn in MAPS:
+    for spec in MAPS:
+        item = {k: v for k, v in spec.items() if k != 'fn'}
         try:
-            values, date = fn()
-            out.append({'id': key, 'trend': trend, 'name': name, 'unit': unit, 'geo': geo, 'publisher': publisher, 'rating': rating, 'url': url, 'date': date, 'values': values})
+            item['values'], item['past'], item['date'] = spec['fn']()
+            out.append(item)
         except Exception as e:
-            failed.append(f'{key}: {type(e).__name__} {str(e)[:80]}')
-            out += [m for m in last if m['id'] == key]
+            failed.append(f"{spec['id']}: {type(e).__name__} {str(e)[:80]}")
+            out += [m for m in last if m['id'] == spec['id']]
     return out
 
 def headlines(out_dir, result):
@@ -441,7 +496,8 @@ def main(out):
     out.write_text(json.dumps(result))
     print('metrics', {k: len(v) for k, v in result['metrics'].items()})
     print('smart', {k: (len(v['big']), len(v['miss']), [g['outlets'] for g in v['big']]) for k, v in result['smart'].items()})
-    print('maps', {m['id']: (len(m['values']), m['date'], m['values'].get('WA', m['values'].get('USA'))) for m in result['maps']})
+    for m in result['maps']:
+        print('map', m['id'], len(m['values']), m['date'], 'home', m['values'].get('WA', m['values'].get('USA')), 'range', min(m['values'].values()), max(m['values'].values()), 'past', {n: len(v) for n, v in m.get('past', {}).items()})
     print('failed', result['failed'])
 
 if __name__ == '__main__':

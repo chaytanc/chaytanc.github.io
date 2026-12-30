@@ -18,7 +18,7 @@ svg{width:100%;height:80px;display:block;touch-action:pan-y}
 .bar{display:flex;gap:2px;height:18px}.bar i{border-radius:3px}.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
 a{color:var(--link)}.unrated{color:#ffd21f;border:1px solid #ffd21f;border-radius:4px;padding:0 5px;font-size:11px}small{color:var(--mut)}h2{margin:28px 0 8px;border-bottom:1px solid var(--edge)}
 ul{padding-left:18px}li{margin:7px 0}summary{cursor:pointer;margin:12px 0 6px}
-.card svg.icon,svg.icon{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.18em;margin-right:6px;align-self:auto;flex:none;fill:none;stroke:var(--tone,currentColor);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.name{border:0;background:none;padding:0;text-align:left;color:var(--mut);font-size:13px}.one svg{height:260px}.map{margin:10px 0}.card.map svg{height:auto;align-self:center;max-width:640px}.pager{display:flex;align-items:center;justify-content:space-between;align-self:stretch;gap:6px}.pager button{padding:2px 12px}@media (max-width:430px){#view>.chips button{padding:6px 9px;font-size:13px}}.map h3{font-size:16px}main>div>details>summary{font-weight:600}.egg{margin:10px 0;align-items:center;text-align:center;animation:egg .6s ease-out}.egg img{width:72px;height:72px}@keyframes egg{from{transform:scale(.6);opacity:0}}@media (prefers-reduced-motion:reduce){.egg{animation:none}}.flag{color:#ffd21f;font-weight:700}.signs{margin:10px 0;gap:4px}.signs h3{font-size:15px}.signs .name{color:var(--ink);font-size:14px}.plot{display:flex;gap:6px;align-self:stretch}.plot svg{flex:1;min-width:0}.axis{position:relative;width:48px;flex:none}.axis small{position:absolute;right:0;transform:translateY(-50%);font-size:12px}.history{margin:0;gap:4px}.history button{padding:4px 10px;font-size:13px}.toned{border-top:4px solid var(--tone)}h2.toned{padding-top:8px}.strip{scrollbar-width:none;display:flex;align-self:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
+.card svg.icon,svg.icon{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.18em;margin-right:6px;align-self:auto;flex:none;fill:none;stroke:var(--tone,currentColor);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.name{border:0;background:none;padding:0;text-align:left;color:var(--mut);font-size:13px}.one svg{height:260px}.map{margin:10px 0}.card svg.geo{height:auto;align-self:center;width:100%;max-width:640px}.card svg.geo.globe{max-width:440px;touch-action:none;cursor:grab}.card.wide{grid-column:1/-1}.pager{display:flex;align-items:center;justify-content:space-between;align-self:stretch;gap:6px}.pager button{padding:2px 12px}@media (max-width:430px){#view>.chips button{padding:6px 9px;font-size:13px}}.map h3{font-size:16px}main>div>details>summary{font-weight:600}.egg{margin:10px 0;align-items:center;text-align:center;animation:egg .6s ease-out}.egg img{width:72px;height:72px}@keyframes egg{from{transform:scale(.6);opacity:0}}@media (prefers-reduced-motion:reduce){.egg{animation:none}}.flag{color:#ffd21f;font-weight:700}.signs{margin:10px 0;gap:4px}.signs h3{font-size:15px}.signs .name{color:var(--ink);font-size:14px}.plot{display:flex;gap:6px;align-self:stretch}.plot svg{flex:1;min-width:0}.axis{position:relative;width:48px;flex:none}.axis small{position:absolute;right:0;transform:translateY(-50%);font-size:12px}.history{margin:0;gap:4px}.history button{padding:4px 10px;font-size:13px}.toned{border-top:4px solid var(--tone)}h2.toned{padding-top:8px}.strip{scrollbar-width:none;display:flex;align-self:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
 </style></head><body>
 <form id="f"><h1>Locked</h1><input id="p" type="password" autocomplete="current-password" aria-label="Password" required> <button>Open</button><p id="m" role="status"></p></form>
 <main id="out"></main>
@@ -225,52 +225,157 @@ function questions(out, hit) {
     searchesBox(q.id, box);
   }
 }
-// Maps: one color, brighter means higher. Five groups with about the same number of places in each.
+// Maps. "Now" uses one color, brighter meaning higher. A change over time uses orange for down and blue for up.
 const SHADES = ['#173a5e', '#1f5a94', '#2d7fd0', '#62aaf5', '#b9dcff'];
-let shapes = null, mapShown = {};
-function mapView(trend, out) {
-  const list = (data?.maps || []).filter((m) => m.trend === trend);
-  if (!list.length) return;
+const SWING = { down2: '#ff7a2f', down1: '#8d5132', same: '#3a4356', up1: '#2c639c', up2: '#7cc4ff' };
+const NS = 'http://www.w3.org/2000/svg';
+let shapes = null, mapShown = {}, mapAgo = {}, cardMap = {}, worldStyle = 'Globe';
+const spin = { lon: -100, lat: 25, touched: false };
+const yearsText = (n) => n + (n === '1' ? ' year' : ' years');
+function needShapes() {
   if (!shapes) {
     shapes = {};
     fetch('maps.json').then((r) => r.json()).then((j) => { shapes = j; draw(); }).catch(() => { shapes = null; });
-    return;
   }
-  if (!shapes.us) return;
-  const m = list.find((x) => x.id === mapShown[trend]) || list[0];
+  return Boolean(shapes.us);
+}
+// Which comparisons a map can offer: its level now (where that means something), and each span most places have.
+function choices(m) {
+  const spans = Object.keys(m.past || {}).filter((n) => Object.keys(m.past[n]).length >= 0.6 * Object.keys(m.values).length);
+  return [...(m.level !== false || !spans.length ? ['Now'] : []), ...spans];
+}
+function shown(m, ago) {
+  if (ago === 'Now') return { values: m.values, unit: m.unit };
+  const values = {};
+  for (const [code, then] of Object.entries(m.past[ago])) {
+    if (!(code in m.values) || (m.change === 'percent' && !then)) continue;
+    const diff = m.change === 'percent' ? (m.values[code] / then - 1) * 100 : m.values[code] - then;
+    values[code] = Math.round(diff * 1000) / 1000;
+  }
+  return { values, unit: m.change === 'percent' ? '%' : m.change === 'points' ? ' points' : m.unit };
+}
+function outline(svg, name, code, d) {
+  const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.dataset.code = code; p.setAttribute('vector-effect', 'non-scaling-stroke');
+  const t = document.createElementNS(NS, 'title'); t.textContent = name; p.appendChild(t);
+  svg.appendChild(p); return p;
+}
+// Longitude and latitude to a flat map. Countries that cross the date line keep their far tip on the east side.
+function flat(rings, code) {
+  const east = code !== 'USA' && rings.some((r) => r.some((c) => c[0] <= -179));
+  return rings.map((r) => 'M' + r.map(([lon, lat]) => (((east && lon < -170 ? lon + 360 : lon) + 180) / 360 * 1000).toFixed(1) + ' ' + ((85 - lat) / 145 * 410).toFixed(1)).join('L') + 'Z').join('');
+}
+// The same outlines on a globe seen from above (spin.lon, spin.lat). Points on the far side are held at the rim.
+function round(rings) {
+  const rad = Math.PI / 180, s0 = Math.sin(spin.lat * rad), c0 = Math.cos(spin.lat * rad);
+  let d = '';
+  for (const ring of rings) {
+    let seen = false;
+    const pts = ring.map(([lon, lat]) => {
+      const dl = (lon - spin.lon) * rad, sf = Math.sin(lat * rad), cf = Math.cos(lat * rad);
+      let x = cf * Math.sin(dl), y = c0 * sf - s0 * cf * Math.cos(dl);
+      if (s0 * sf + c0 * cf * Math.cos(dl) >= 0) seen = true;
+      else { const len = Math.hypot(x, y) || 1; x /= len; y /= len; }
+      return (200 + 196 * x).toFixed(1) + ' ' + (200 - 196 * y).toFixed(1);
+    });
+    if (seen) d += 'M' + pts.join('L') + 'Z';
+  }
+  return d;
+}
+function drawMap(m, card) {
   const geo = shapes[m.geo], home = m.geo === 'us' ? 'WA' : 'USA';
-  const card = el('div', '', out, 'card map'); el('h3', m.name, card);
-  if (list.length > 1) buttons(card, 'Map', list.map((x) => x.name), (n) => n === m.name, (n) => { mapShown[trend] = list.find((x) => x.name === n).id; draw(); });
-  const ranked = Object.entries(m.values).filter(([code]) => geo.shapes[code]).sort((a, b) => b[1] - a[1]);
-  // Counts with many zeros (deaths, say) get their own "none" color, so the five shades split the rest.
-  const none = ranked.length && ranked.at(-1)[1] === 0 && !m.unit;
-  const values = ranked.map((r) => r[1]).filter((v) => !none || v > 0).reverse();
-  const cuts = [...new Set([1, 2, 3, 4].map((i) => values[Math.floor((i * values.length) / 5)]))];
-  const shades = SHADES.slice(SHADES.length - cuts.length - 1);
-  const shade = (v) => (none && v === 0 ? '#3a4356' : shades[cuts.filter((c) => v >= c).length]);
-  const say = (code) => geo.shapes[code][0] + ': ' + (code in m.values ? fmt(m.values[code]) + m.unit : 'no data');
-  const NS = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', geo.box); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', m.name);
+  const spans = choices(m), ago = spans.includes(mapAgo[m.id]) ? mapAgo[m.id] : spans[0];
+  if (spans.length > 1) {
+    const label = (n) => (n === 'Now' ? 'Now' : yearsText(n));
+    buttons(card, spans[0] === 'Now' ? 'Show now, or the change over' : 'Change over', spans.map(label), (n) => n === label(ago), (n) => { mapAgo[m.id] = spans.find((x) => label(x) === n); draw(); });
+  }
+  if (m.geo === 'world') buttons(card, '', ['Globe', 'Flat'], (n) => worldStyle === n, (n) => { worldStyle = n; draw(); });
+  const { values: all, unit } = shown(m, ago), change = ago !== 'Now';
+  const ranked = Object.entries(all).filter(([code]) => geo.shapes[code]).sort((a, b) => b[1] - a[1]);
+  if (!ranked.length) return el('small', 'No data for this yet.', card);
+  if (change) el('div', 'Change over the ' + yearsText(ago) + ' to ' + m.date.slice(0, m.geo === 'world' ? 4 : 7), card);
+  const signed = (v) => (change && v > 0 ? '+' : '') + fmt(v) + unit;
+  const name = (code) => geo.shapes[code][0];
+  const say = (code) => name(code) + ': ' + (code in all ? signed(all[code]) : 'no data');
+  let shade, legend;
+  if (change) {
+    const mid = (list) => list.sort((a, b) => a - b)[Math.floor(list.length / 2)] || 0;
+    const up = mid(ranked.map((r) => r[1]).filter((v) => v > 0)), down = mid(ranked.map((r) => -r[1]).filter((v) => v > 0));
+    shade = (v) => SWING[v === 0 ? 'same' : v > 0 ? (v > up ? 'up2' : 'up1') : (-v > down ? 'down2' : 'down1')];
+    legend = [[SWING.down2, 'fell more'], [SWING.down1, 'fell a little'], [SWING.same, 'no change'], [SWING.up1, 'rose a little'], [SWING.up2, 'rose more']];
+  } else {
+    // Counts with many zeros (deaths, say) get their own "none" color, so the five shades split the rest.
+    const none = ranked.at(-1)[1] === 0 && !m.unit;
+    const values = ranked.map((r) => r[1]).filter((v) => !none || v > 0).reverse();
+    const cuts = [...new Set([1, 2, 3, 4].map((i) => values[Math.floor((i * values.length) / 5)]))];
+    const shades = SHADES.slice(SHADES.length - cuts.length - 1);
+    shade = (v) => (none && v === 0 ? SWING.same : shades[cuts.filter((c) => v >= c).length]);
+    legend = [...(none ? [[SWING.same, 'none']] : []), ...shades.map((c, i) => [c, i === 0 ? 'under ' + fmt(cuts[0]) + unit : fmt(cuts[i - 1]) + unit + ' and up'])];
+  }
+  const globe = m.geo === 'world' && worldStyle === 'Globe';
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', globe ? 'geo globe' : 'geo'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', m.name);
+  svg.setAttribute('viewBox', m.geo === 'us' ? geo.box : globe ? '0 0 400 400' : '0 0 1000 410');
   card.appendChild(svg);
   const read = el('div', say(home), card);
-  for (const [code, [, d]] of Object.entries(geo.shapes).sort((a) => (a[0] === home ? 1 : -1))) {
-    const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.dataset.code = code;
-    p.setAttribute('fill', code in m.values ? shade(m.values[code]) : '#242c3a');
-    p.setAttribute('stroke', code === home ? '#ffd21f' : '#05070d'); p.setAttribute('stroke-width', code === home ? 2.5 : 1); p.setAttribute('vector-effect', 'non-scaling-stroke');
+  if (globe) { const sea = document.createElementNS(NS, 'circle'); sea.setAttribute('cx', 200); sea.setAttribute('cy', 200); sea.setAttribute('r', 197); sea.setAttribute('fill', '#0c1a2e'); sea.setAttribute('stroke', 'var(--edge)'); svg.appendChild(sea); }
+  const places = Object.entries(geo.shapes).sort((a) => (a[0] === home ? 1 : -1)).map(([code, [label, outlineData]]) => {
+    const p = outline(svg, label, code, m.geo === 'us' ? outlineData : globe ? round(outlineData) : flat(outlineData, code));
+    p.setAttribute('fill', code in all ? shade(all[code]) : '#242c3a');
+    p.setAttribute('stroke', code === home ? '#ffd21f' : '#05070d'); p.setAttribute('stroke-width', code === home ? 2 : 0.7);
     p.onpointerenter = p.onpointerdown = () => { read.textContent = say(code); };
-    svg.appendChild(p);
+    return [p, outlineData];
+  });
+  if (globe) {
+    const turn = () => { for (const [p, rings] of places) p.setAttribute('d', round(rings)); };
+    let from = null;
+    svg.onpointerdown = (ev) => { spin.touched = true; from = [ev.clientX, ev.clientY]; };
+    svg.onpointermove = (ev) => {
+      if (!from) return;
+      const per = 180 / svg.getBoundingClientRect().width;
+      spin.lon -= (ev.clientX - from[0]) * per; spin.lat = Math.max(-70, Math.min(70, spin.lat + (ev.clientY - from[1]) * per));
+      from = [ev.clientX, ev.clientY]; turn();
+    };
+    svg.onpointerup = svg.onpointercancel = svg.onpointerleave = () => { from = null; };
+    el('small', 'Drag to spin. Tap a country for its number.', card);
+    // Turns slowly until first touched, and not at all for people who ask for less motion.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let last = 0;
+      const drift = (t) => { if (spin.touched || !svg.isConnected) return; if (t - last > 50) { spin.lon += 0.5; turn(); last = t; } requestAnimationFrame(drift); };
+      requestAnimationFrame(drift);
+    }
   }
   const key = el('div', '', card, 'chips');
-  const swatch = (color, text) => { const item = el('small', '', key); el('span', '', item, 'key').style.background = color; el('span', text, item); };
-  if (none) swatch('#3a4356', 'none');
-  shades.forEach((c, i) => swatch(c, i === 0 ? 'under ' + fmt(cuts[0]) + m.unit : fmt(cuts[i - 1]) + m.unit + ' and up'));
-  swatch('#242c3a', 'no data');
+  for (const [color, text] of [...legend, ['#242c3a', 'no data']]) { const item = el('small', '', key); el('span', '', item, 'key').style.background = color; el('span', text, item); }
+  const list = (rows) => rows.map((r) => say(r[0])).join('; ');
   const at = ranked.findIndex((r) => r[0] === home);
-  if (at >= 0) el('small', geo.shapes[home][0] + (none && ranked[at][1] === 0 ? ' recorded none.' : ' is ' + (at + 1) + ' of ' + ranked.length + ', highest first.'), card);
-  el('small', 'Highest: ' + ranked.slice(0, 3).map((r) => say(r[0])).join('; '), card);
-  if (none) el('small', ranked.filter((r) => r[1] === 0).length + ' places recorded none.', card);
-  else el('small', 'Lowest: ' + ranked.slice(-3).reverse().map((r) => say(r[0])).join('; '), card);
+  if (at >= 0) el('small', say(home) + ', which is ' + (at + 1) + ' of ' + ranked.length + ' from the top.', card);
+  el('small', (change ? 'Rose most: ' : 'Highest: ') + list(ranked.slice(0, 3)), card);
+  el('small', (change ? 'Fell most, or rose least: ' : 'Lowest: ') + list(ranked.slice(-3).reverse()), card);
+  if (m.note) el('small', m.note, card);
   const line = el('div', '', card); el('small', (m.geo === 'world' ? 'Year ' + m.date.slice(0, 4) : 'As of ' + m.date.slice(0, 7)) + ' · Source: ', line); link(m.publisher, m.url, line); el('small', ' · reputability: ' + m.rating, line);
+}
+// The maps for a whole trend, above its graphs.
+function mapView(trend, out) {
+  const list = (data?.maps || []).filter((m) => m.trend === trend);
+  if (!list.length || !needShapes()) return;
+  const m = list.find((x) => x.id === mapShown[trend]) || list[0];
+  const card = el('div', '', out, 'card map'); el('h3', m.name, card);
+  if (list.length > 1) buttons(card, 'Map', list.map((x) => x.name), (n) => n === m.name, (n) => { mapShown[trend] = list.find((x) => x.name === n).id; draw(); });
+  drawMap(m, card);
+}
+// The button under a single graph that puts its subject on a map.
+function graphMap(metric, card) {
+  const list = (data?.maps || []).filter((m) => m.metrics?.includes(metric.id));
+  if (!list.length) return;
+  const open = cardMap[metric.id];
+  const b = el('button', open ? 'Hide map' : '◍ Show on a map', card); b.setAttribute('aria-pressed', String(Boolean(open)));
+  b.onclick = () => { cardMap[metric.id] = open ? null : list[0].id; draw(); };
+  if (!open || !needShapes()) return;
+  const m = list.find((x) => x.id === open) || list[0];
+  card.classList.add('map', 'wide');
+  el('h3', m.name, card);
+  const where = (x) => (x.geo === 'us' ? 'US states' : 'World') + (list.filter((y) => y.geo === x.geo).length > 1 ? ': ' + x.name : '');
+  if (list.length > 1) buttons(card, 'Where', list.map(where), (n) => n === where(m), (n) => { cardMap[metric.id] = list.find((x) => where(x) === n).id; draw(); });
+  drawMap(m, card);
 }
 function searchesBox(id, out) {
   const spec = data?.searches?.[id];
@@ -305,6 +410,7 @@ function metricCard(m, grid, scale) {
   } else el('small', 'No data yet', card);
   if (m.why) el('small', 'Why watch it: ' + m.why, card);
   source(m, card);
+  graphMap(m, card);
 }
 function diagram(dg, t, grid) {
   const rows = dg.parts.map((p) => ({ label: p.label, point: data?.metrics?.[p.id]?.at(-1) })).filter((r) => r.point);
