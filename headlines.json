@@ -1,0 +1,411 @@
+{
+ "fetched": "2026-12-30T21:23+00:00",
+ "sections": {
+  "ai_work": [
+   {
+    "title": "Google says hacker stole code of two Gemini AI models in data breach",
+    "outlet": "Reuters",
+    "date": "2026-12-29",
+    "lead": true
+   },
+   {
+    "title": "EXCLUSIVE: Chinese banks to raise cybersecurity spending in 2027 as AI hacking fears mount, sources say",
+    "outlet": "Reuters",
+    "date": "2026-12-28",
+    "lead": true
+   },
+   {
+    "title": "AI-powered hack hits over 50 Chinese payment firms, Caixin reports",
+    "outlet": "Reuters",
+    "date": "2026-12-27",
+    "lead": true
+   }
+  ],
+  "living": [
+   {
+    "title": "Surging healthcare costs force schools to hike teachers' premiums and cut positions",
+    "outlet": "PBS",
+    "date": "2026-12-29",
+    "lead": true
+   },
+   {
+    "title": "A $25 Minimum Wage? An Early 2028 Litmus Test Emerges for Democrats",
+    "outlet": "The New York Times",
+    "date": "2026-12-28",
+    "lead": true
+   },
+   {
+    "title": "TUC: government cannot solve cost of living crisis \u2018by giving workers real-terms pay cuts\u2019",
+    "outlet": "The Guardian",
+    "date": "2026-12-28",
+    "lead": true
+   },
+   {
+    "title": "Health insurance checklist for 2027: 5 important things every family should review before the new year begins",
+    "outlet": "Livemint",
+    "date": "2026-12-29",
+    "lead": false
+   }
+  ],
+  "inequality": [
+   {
+    "title": "Will AI vindicate Karl Marx?",
+    "outlet": "The Japan Times",
+    "date": "2026-12-28",
+    "lead": true
+   }
+  ],
+  "china_tech": [
+   {
+    "title": "Trump to Let China Chip Curbs Become Law, Testing Trade Truce",
+    "outlet": "Bloomberg",
+    "date": "2026-12-28",
+    "lead": true
+   },
+   {
+    "title": "What to know about how new U.S. chip export controls may affect China and the world",
+    "outlet": "PBS",
+    "date": "2026-12-28",
+    "lead": true
+   },
+   {
+    "title": "Is China\u2019s return to US coal a demand rebound, or just a chip in trade bargaining?",
+    "outlet": "South China Morning Post",
+    "date": "2026-12-30",
+    "lead": true
+   },
+   {
+    "title": "In annual letter, Huawei vows to bet big on AI computing infrastructure in 2027",
+    "outlet": "South China Morning Post",
+    "date": "2026-12-30",
+    "lead": false
+   },
+   {
+    "title": "Component shortages stall China\u2019s top DUV toolmaker as it lags ASML: report",
+    "outlet": "South China Morning Post",
+    "date": "2026-12-24",
+    "lead": false
+   }
+  ],
+  "robots": [
+   {
+    "title": "VinMotion Wins Award at IEEE-RAS Humanoids 2026 With World\u2019s First Intercontinental Humanoid Robot Teleoperation Demonstration",
+    "outlet": "Abilene Reporter-News",
+    "date": "2026-12-28",
+    "lead": true
+   },
+   {
+    "title": "Xpeng expects humanoid robots to out-earn cars in 3-4 years",
+    "outlet": "Tech in Asia",
+    "date": "2026-12-30",
+    "lead": true
+   },
+   {
+    "title": "Ant Group\u2019s Robbyant Raises Around $900 Million to Develop Humanoid Robot Tech",
+    "outlet": "WSJ",
+    "date": "2026-12-29",
+    "lead": true
+   },
+   {
+    "title": "CES 2027 Robot Innovation Award Entries Jump 74% as Physical AI Race Heats Up",
+    "outlet": "Seoul Economic Daily",
+    "date": "2026-12-29",
+    "lead": false
+   }
+  ],
+  "industry": [
+   {
+    "title": "US-based Virtus secures $475 million financing for Congo copper, cobalt mines",
+    "outlet": "Reuters",
+    "date": "2026-12-28",
+    "lead": true
+   },
+   {
+    "title": "Russia's manufacturing grows in December for first time in five months - PMI",
+    "outlet": "Reuters",
+    "date": "2026-12-29",
+    "lead": true
+   },
+   {
+    "title": "Here's how Utah helped lead domestic push for critical mineral production, processing in 2026",
+    "outlet": "KSL",
+    "date": "2026-12-30",
+    "lead": true
+   },
+   {
+    "title": "BHP wins Chile approval for US$5.15bn copper concentrator",
+    "outlet": "BNamericas",
+    "date": "2026-12-30",
+    "lead": false
+   }
+  ],
+  "democracy": [
+   {
+    "title": "Georgia Supreme Court pauses ruling that overturned Democrat\u2019s state House win",
+    "outlet": "Baltimore Sun",
+    "date": "2026-12-29",
+    "lead": true
+   },
+   {
+    "title": "Emboldened congressional Democrats are eager to reshape the Supreme Court",
+    "outlet": "The Washington Post",
+    "date": "2026-12-28",
+    "lead": true
+   },
+   {
+    "title": "Hong Kong democracy activists get top court approval to appeal convictions",
+    "outlet": "The Japan Times",
+    "date": "2026-12-24",
+    "lead": true
+   },
+   {
+    "title": "Trump DOJ\u2019s greatest courtroom misadventures of 2026",
+    "outlet": "Democracy Docket",
+    "date": "2026-12-30",
+    "lead": false
+   },
+   {
+    "title": "Pro-voting groups sue to stop Texas from handing unredacted voter roll to Trump\u2019s DOJ",
+    "outlet": "Democracy Docket",
+    "date": "2026-12-30",
+    "lead": false
+   }
+  ],
+  "protests": [
+   {
+    "title": "Protests erupt after US strikes on Cuba",
+    "outlet": "Reuters",
+    "date": "2026-12-29",
+    "lead": true
+   },
+   {
+    "title": "Israel\u2019s Eisenkot vows \u2018firm hand\u2019 after violent anti-government protests",
+    "outlet": "The Washington Post",
+    "date": "2026-12-28",
+    "lead": true
+   },
+   {
+    "title": "US attack on Cuba divides Washington's allies",
+    "outlet": "Reuters",
+    "date": "2026-12-28",
+    "lead": true
+   },
+   {
+    "title": "Residents in India\u2019s Lakshadweep protest as cargo curbs empty shop shelves",
+    "outlet": "Al Jazeera",
+    "date": "2026-12-30",
+    "lead": false
+   },
+   {
+    "title": "Washington lawmakers propose changes to immigration enforcement, gun laws and taxes ahead of 2027",
+    "outlet": "KIRO 7 News Seattle",
+    "date": "2026-12-30",
+    "lead": false
+   }
+  ],
+  "demographics": [
+   {
+    "title": "Over-65s projected to outnumber children for first time in UK history",
+    "outlet": "The Independent",
+    "date": "2026-12-29",
+    "lead": true
+   },
+   {
+    "title": "2026 Washington Midterm Election Results",
+    "outlet": "AP News",
+    "date": "2026-12-30",
+    "lead": true
+   },
+   {
+    "title": "America\u2019s aging population is becoming a major concern for economic forecasters",
+    "outlet": "Business Insider",
+    "date": "2026-12-26",
+    "lead": true
+   },
+   {
+    "title": "Opinion | China and EU can cooperate on clean tech \u2013 in Africa on African terms",
+    "outlet": "South China Morning Post",
+    "date": "2026-12-30",
+    "lead": false
+   },
+   {
+    "title": "Trump says he will ban remittances to Somalia from U.S.-based migrants",
+    "outlet": "The Washington Post",
+    "date": "2026-12-28",
+    "lead": false
+   }
+  ],
+  "world": [
+   {
+    "title": "COMMENTARY: Which key trends will define energy markets in 2027?",
+    "outlet": "Reuters",
+    "date": "2026-12-29",
+    "lead": true
+   },
+   {
+    "title": "COMMENTARY: China could rescue oil again in 2027. OPEC+ may not want it to",
+    "outlet": "Reuters",
+    "date": "2026-12-30",
+    "lead": true
+   },
+   {
+    "title": "3 Supply Chain Software Stocks Investors Are Watching After Trade Route Disruptions",
+    "outlet": "Yahoo Finance",
+    "date": "2026-12-26",
+    "lead": true
+   }
+  ],
+  "power": [
+   {
+    "title": "South Korea\u2019s antitrust regulator blocks Naver\u2019s $11 billion Dunamu takeover",
+    "outlet": "Crypto Briefing",
+    "date": "2026-12-30",
+    "lead": true
+   },
+   {
+    "title": "Bill Gates\u2019 new $10.2 billion nonprofit has no employees, two unpaid directors, and the freedom to lobby",
+    "outlet": "Fortune",
+    "date": "2026-12-29",
+    "lead": true
+   }
+  ],
+  "local": [
+   {
+    "title": "As Longview confronts risks, its industrial roots hold firm",
+    "outlet": "The Seattle Times",
+    "date": "2026-12-27",
+    "lead": true
+   },
+   {
+    "title": "Lowest-paying jobs in Spokane",
+    "outlet": "KIRO 7 News Seattle",
+    "date": "2026-12-29",
+    "lead": true
+   },
+   {
+    "title": "Seattle businesses frustrated by repeat break-ins as mayor promises increased police patrols",
+    "outlet": "KIRO 7 News Seattle",
+    "date": "2026-12-30",
+    "lead": true
+   }
+  ],
+  "climate": [
+   {
+    "title": "Climate change linked to 19 of 24 extreme weather events in 2026: Report",
+    "outlet": "Al Jazeera",
+    "date": "2026-12-29",
+    "lead": true
+   },
+   {
+    "title": "2026 in environment and climate",
+    "outlet": "PBS",
+    "date": "2026-12-27",
+    "lead": true
+   },
+   {
+    "title": "Wisconsin Greenhouse Gas Emissions Inventory Report reveals decrease in state greenhouse gas emissions",
+    "outlet": "VernonReporter",
+    "date": "2026-12-29",
+    "lead": true
+   }
+  ],
+  "markets": [
+   {
+    "title": "Investors brace for a wild 2027 as US curbs and tumbling stocks deflate Asia's AI bubble",
+    "outlet": "ABC News - Breaking News, Latest News and Videos",
+    "date": "2026-12-28",
+    "lead": true
+   },
+   {
+    "title": "If the AI Bubble Pops, These 2 Defensive Sector ETFs Are What I\u2019d Invest In",
+    "outlet": "Yahoo Finance",
+    "date": "2026-12-28",
+    "lead": true
+   },
+   {
+    "title": "Vietnam Opens Crypto Market After Tough Year for Digital Assets",
+    "outlet": "Bloomberg",
+    "date": "2026-12-30",
+    "lead": true
+   },
+   {
+    "title": "Development Banks Look to Pool Debt to Woo Private Investors",
+    "outlet": "Bloomberg",
+    "date": "2026-12-30",
+    "lead": false
+   }
+  ],
+  "wars": [
+   {
+    "title": "Pentagon says China has advanced its military capabilities as concerns grow over Taiwan",
+    "outlet": "ABC News - Breaking News, Latest News and Videos",
+    "date": "2026-12-30",
+    "lead": true
+   },
+   {
+    "title": "Russia and Ukraine accuse each other of violating Christmas ceasefire",
+    "outlet": "AP News",
+    "date": "2026-12-25",
+    "lead": true
+   },
+   {
+    "title": "Thousands flee Sudan border fighting as Ethiopia tensions rise",
+    "outlet": "Al Jazeera",
+    "date": "2026-12-29",
+    "lead": true
+   },
+   {
+    "title": "K-pop star Rain faces calls to cancel planned New Year performance in Myanmar",
+    "outlet": "ABC News - Breaking News, Latest News and Videos",
+    "date": "2026-12-30",
+    "lead": false
+   }
+  ],
+  "europe": [
+   {
+    "title": "France 2027 election dates: it\u2019s April 11, runoff April 25",
+    "outlet": "Il Politico Web",
+    "date": "2026-12-23",
+    "lead": true
+   },
+   {
+    "title": "How a Far-Right President in France Would Deliver a New Kind of Shock to Europe",
+    "outlet": "The New York Times",
+    "date": "2026-12-30",
+    "lead": true
+   },
+   {
+    "title": "Spain\u2019s king nominates right-wing leader to face parliamentary PM vote",
+    "outlet": "Al Jazeera",
+    "date": "2026-12-30",
+    "lead": true
+   },
+   {
+    "title": "Europe needs cohesion and courage to tackle China\u2019s economic threat and avoid further tilt to right | George Magnus",
+    "outlet": "The Guardian",
+    "date": "2026-12-29",
+    "lead": false
+   }
+  ],
+  "mood": [
+   {
+    "title": "2027: 96% willing to vote, but 81% fear insecurity, Yiaga Africa\u2019s new survey reveals",
+    "outlet": "The Sun Nigeria",
+    "date": "2026-12-30",
+    "lead": true
+   },
+   {
+    "title": "Lee's approval rating rebounds for 1st time in 5 weeks to 31.6%: poll",
+    "outlet": "The Korea Herald",
+    "date": "2026-12-28",
+    "lead": true
+   },
+   {
+    "title": "Holiday Loneliness Survey Finds More People Feeling Pressure to Look Happy",
+    "outlet": "The Hype Magazine",
+    "date": "2026-12-30",
+    "lead": true
+   }
+  ]
+ }
+}
