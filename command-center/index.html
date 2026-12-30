@@ -143,7 +143,7 @@ function signs(t) {
       const re = new RegExp(s.re, 'i');
       const all = [...(data?.news?.[t.id] || []), ...(data?.smart?.[t.id]?.big || []), ...(data?.smart?.[t.id]?.miss || [])];
       const found = [...new Map(all.filter((n) => re.test(n.title)).map((n) => [n.url, n])).values()];
-      return { ...s, on: found.length > 0, found, status: found.length ? 'In the headlines' : 'Not seen' };
+      return { ...s, on: found.length > 0, found, status: found.length ? 'Talked about, not confirmed' : 'Not seen' };
     }
     const now = data?.metrics?.[s.metric]?.at(-1)?.[1];
     if (now === undefined) return { ...s, on: false, status: 'No data' };
@@ -170,7 +170,7 @@ function glance(trends, out) {
     el('small', s.status, box);
   };
   const on = all.filter((s) => s.on);
-  el('small', on.length ? 'Showing now' : 'No signs of change showing right now.', box);
+  el('small', on.length ? 'Flagged now' : 'Nothing flagged right now.', box);
   for (const s of on) row(s, '⚑');
   const near = all.filter((s) => !s.on && s.gap !== undefined).sort((a, b) => a.gap - b.gap).filter((s, i, l) => l.findIndex((o) => o.t === s.t) === i).slice(0, 3);
   if (near.length) el('small', 'Closest to happening', box);
@@ -308,7 +308,7 @@ function draw() {
       }
       if (!metrics.length) el('small', news.length + (news.length === 1 ? ' headline' : ' headlines'), card);
       const showing = signs(t).filter((s) => s.on).length;
-      if (showing) el('small', '⚑ ' + showing + (showing === 1 ? ' sign' : ' signs') + ' of change', card, 'flag');
+      if (showing) el('small', '⚑ ' + showing + ' to check', card, 'flag');
       el('button', 'Open', card, 'open').onclick = () => { openTrend = t.id; at = 0; draw(); window.scrollTo(0, 0); };
     }
     return;
