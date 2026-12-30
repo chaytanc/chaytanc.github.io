@@ -18,7 +18,7 @@ svg{width:100%;height:80px;display:block;touch-action:pan-y}
 .bar{display:flex;gap:2px;height:18px}.bar i{border-radius:3px}.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
 a{color:var(--link)}.unrated{color:#05070d;background:#ffd21f;border-radius:4px;padding:0 5px;font-weight:700}small{color:var(--mut)}h2{margin:28px 0 8px;border-bottom:1px solid var(--edge)}
 ul{padding-left:18px}li{margin:7px 0}summary{cursor:pointer;margin:12px 0 6px}
-.name{border:0;background:none;padding:0;text-align:left;color:var(--mut);font-size:13px}.one svg{height:260px}.toned{border-top:4px solid var(--tone)}h2.toned{padding-top:8px}.strip{display:flex;align-self:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
+.name{border:0;background:none;padding:0;text-align:left;color:var(--mut);font-size:13px}.one svg{height:260px}.history{margin:0;gap:4px}.history button{padding:4px 10px;font-size:13px}.toned{border-top:4px solid var(--tone)}h2.toned{padding-top:8px}.strip{display:flex;align-self:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
 </style></head><body>
 <form id="f"><h1>Locked</h1><input id="p" type="password" autocomplete="current-password" aria-label="Password" required> <button>Open</button><p id="m" role="status"></p></form>
 <main id="out"></main>
@@ -148,6 +148,9 @@ function metricCard(m, grid) {
     el('div', fmt(pts.at(-1)[1]) + m.unit, card, 'big');
     el('div', change(pts, m.unit), card);
     const w = windowed(pts); chart(w.pts, m.unit, card); if (w.note) el('small', w.note, card);
+    buttons(card, '', Object.keys(MONTHS), (n) => opts.history === n, (n) => { opts.history = n; save(); });
+    const row = card.lastChild; row.classList.add('history'); row.setAttribute('aria-label', 'History');
+    for (const b of row.querySelectorAll('button')) b.textContent = b.textContent.replace(' months', 'M').replace(' years', 'Y').replace(' year', 'Y');
   } else el('small', 'No data yet', card);
   if (m.why) el('small', 'Why watch it: ' + m.why, card);
   source(m, card);
@@ -203,7 +206,7 @@ function draw() {
   buttons(design, 'Charts', ['Bars', 'Area'], (n) => opts.chart === n, (n) => { opts.chart = n; save(); });
   buttons(design, 'Headlines in a trend', ['First', 'Tucked away', 'Off'], (n) => opts.news === n, (n) => { opts.news = n; save(); });
 
-  if (page === 'Trends') buttons(out, 'History', Object.keys(MONTHS), (n) => opts.history === n, (n) => { opts.history = n; save(); });
+  if (page === 'Trends' && (!openTrend || query)) buttons(out, 'History', Object.keys(MONTHS), (n) => opts.history === n, (n) => { opts.history = n; save(); });
 
   const hit = (text) => text.toLowerCase().includes(query);
   const trends = content.trends.map((t) => {
