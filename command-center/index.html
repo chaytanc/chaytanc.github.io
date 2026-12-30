@@ -34,7 +34,14 @@ function link(name, url, parent) {
 function fmt(v) { return v.toLocaleString(undefined, { notation: Math.abs(v) >= 1000000 ? 'compact' : 'standard', maximumFractionDigits: Math.abs(v) >= 1000 && Math.abs(v) < 1000000 ? 0 : 2 }); }
 function thin(points, max) {
   if (points.length <= max) return points;
-  return Array.from({ length: max }, (_, i) => points[Math.round((i * (points.length - 1)) / (max - 1))]);
+  const keep = Array.from({ length: max }, (_, i) => Math.round((i * (points.length - 1)) / (max - 1)));
+  // Always draw the highest and lowest points, so a short spike is not skipped over.
+  const vals = points.map((p) => p[1]);
+  for (const i of [vals.indexOf(Math.max(...vals)), vals.indexOf(Math.min(...vals))]) {
+    const near = Math.max(1, Math.min(max - 2, Math.round((i * (max - 1)) / (points.length - 1))));
+    if (i > 0 && i < points.length - 1) keep[near] = i;
+  }
+  return keep.sort((a, b) => a - b).map((i) => points[i]);
 }
 function chart(all, unit, parent, short, scale) {
   const NS = 'http://www.w3.org/2000/svg';
@@ -426,7 +433,7 @@ function sectorCard(out) {
     const track = el('i', '', row); const fill = el('b', '', track);
     fill.style.width = (Math.abs(v) / max) * 50 + '%'; fill.style.left = (v < 0 ? 50 - (Math.abs(v) / max) * 50 : 50) + '%'; fill.style.background = v < 0 ? SWING.down2 : SWING.up2;
   }
-  const line = el('div', '', card); el('small', 'Latest month or quarter: ' + rows.map((r) => r.date).sort().at(-1).slice(0, 7) + ' · Source: Federal Reserve and Bureau of Economic Analysis via ', line); link('FRED', 'https://fred.stlouisfed.org/release/tables?rid=13&eid=49670', line); el('small', ' · reputability: High: official statistics', line);
+  const line = el('div', '', card); el('small', 'Latest data: ' + rows.map((r) => r.date).sort().at(-1).slice(0, 7) + '; farming is quarterly, last ' + (rows.find((r) => r.code === 'RVAAFH')?.date.slice(0, 7) || 'unknown') + ' · Source: Federal Reserve and Bureau of Economic Analysis via ', line); link('FRED', 'https://fred.stlouisfed.org/release/tables?rid=13&eid=49670', line); el('small', ' · reputability: High: official statistics', line);
   const farm = data?.maps?.find((m) => m.id === 'world_farm_share'), make = data?.maps?.find((m) => m.id === 'world_manufacturing');
   if (!farm || !make) return;
   el('h3', 'Around the world: share of each economy', card);

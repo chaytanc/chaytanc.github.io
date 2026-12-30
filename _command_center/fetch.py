@@ -130,13 +130,20 @@ METRICS.update({
 # Figures with no free feed, typed in from the publisher's own report. Add a row when a new one comes out.
 BY_HAND = {
     # Gallup: share of US adults who felt lonely "a lot of the day yesterday", by polling month.
-    'loneliness_us': [('2023-02-01', 17.1), ('2024-09-01', 20), ('2025-06-01', 21), ('2026-02-01', 20)],
+    'loneliness_us': [('2020-03-01', 24), ('2020-04-01', 25), ('2020-05-01', 24), ('2020-06-01', 21), ('2020-07-01', 23),
+                      ('2020-08-01', 23), ('2020-09-01', 22), ('2020-10-01', 22), ('2020-11-01', 22), ('2020-12-01', 25),
+                      ('2021-01-01', 22), ('2021-02-01', 23), ('2021-03-01', 25), ('2021-04-01', 20), ('2021-05-01', 20),
+                      ('2021-06-01', 19), ('2021-07-01', 18), ('2021-08-01', 18), ('2021-09-01', 20), ('2021-10-01', 17),
+                      ('2021-12-01', 20), ('2022-02-01', 19), ('2022-04-01', 17), ('2022-07-01', 18), ('2022-10-01', 20),
+                      ('2023-02-01', 17), ('2023-09-01', 18), ('2023-12-01', 18), ('2024-02-01', 17), ('2024-06-01', 18),
+                      ('2024-09-01', 20), ('2024-12-01', 21), ('2025-02-01', 19), ('2025-06-01', 21), ('2025-09-01', 19),
+                      ('2025-12-01', 20), ('2026-02-01', 20)],
     # Gallup World Poll, same question, about 140 countries.
     'loneliness_world': [('2023-01-01', 23), ('2025-01-01', 23)],
     # Challenger, Gray & Christmas: job cuts where the employer cited AI, January through November of each year.
     'ai_layoffs': [('2025-11-01', 54694), ('2026-11-01', 142393)],
     # Bright Line Watch expert rating of US democracy, 0 to 100, by survey month.
-    'democracy_experts': [('2020-10-01', 61), ('2021-11-01', 66), ('2024-12-01', 67), ('2025-09-01', 54), ('2026-01-01', 58),
+    'democracy_experts': [('2020-10-01', 61), ('2021-11-01', 66), ('2024-11-01', 67), ('2025-02-01', 55), ('2025-04-01', 53), ('2025-09-01', 54), ('2026-01-01', 58),
                           ('2026-02-01', 57), ('2026-07-01', 60), ('2026-10-01', 61), ('2026-11-01', 69)],
     # OpenSecrets: federal lobbying per year, and all federal election spending in midterm cycles (2026 is its projection), billions.
     'lobbying': [('2024-01-01', 4.4), ('2025-01-01', 5.0)],
@@ -184,6 +191,7 @@ def owid(chart, code):
     rows = csv.DictReader(io.StringIO(get(f'https://ourworldindata.org/grapher/{chart}.csv?v=1&csvType=full&useColumnShortNames=true')))
     names = {c.lower(): c for c in rows.fieldnames}
     column = next(c for c in rows.fieldnames if c.lower() not in ('entity', 'code', 'year', 'owid_region'))
+    print('column', chart, column, 'from', rows.fieldnames, code)
     return [(r[names['year']] + '-01-01', round(float(r[column]), 2)) for r in rows if r[names['code']] == code and r[column]]
 
 def vdem(code):
@@ -344,7 +352,7 @@ STATES = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI M
 FIPS = dict(zip(STATES, '01 02 04 05 06 08 09 10 11 12 13 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 44 45 46 47 48 49 50 51 53 54 55 56'.split()))
 AGO = (1, 3, 5, 10)  # years a map can be compared across
 
-def fred_places(codes):
+def fred_places(codes, retry=True):
     """Latest value and the value 1, 3, 5 and 10 years before it, for {place: FRED series id}."""
     now, past, dates = {}, {str(n): {} for n in AGO}, []
     places = list(codes)
@@ -373,8 +381,21 @@ def fred_places(codes):
                     if then in points:
                         past[str(n)][place] = points[then]
         time.sleep(1)
-    if len(now) < 0.6 * len(codes):
+    missing = [p for p in places if p not in now]
+    if missing and retry:  # FRED can silently leave a series out of a combined download
+        for place in missing:
+            try:
+                one = fred_places({place: codes[place]}, retry=False)
+            except (OSError, ValueError):
+                continue
+            now.update(one[0]); dates.append(one[2])
+            for n, values in one[1].items():
+                past[n].update(values)
+        print('still missing', [codes[p] for p in places if p not in now])
+    if retry and len(now) < 0.6 * len(codes):
         raise ValueError(f'only {len(now)} of {len(codes)} places answered')
+    if not dates:
+        raise ValueError('no places answered')
     return now, past, max(dates)
 
 def owid_countries(chart, lag=2):
@@ -384,6 +405,7 @@ def owid_countries(chart, lag=2):
     names = {c.lower(): c for c in rows.fieldnames}
     skip = ('entity', 'code', 'year', 'day', 'owid_region', 'time')
     column = next(c for c in rows.fieldnames if c.lower() not in skip and not any(w in c.lower() for w in ('_low', '_high', 'projection', 'region')))
+    print('column', chart, column, 'from', rows.fieldnames)
     this_year = time.gmtime().tm_year
     series = {}
     for r in rows:
@@ -509,7 +531,7 @@ MAPS = [
     world_map('world_unemployment', 'living', ['unemployment'], 'Unemployment by country', '%', 'points', 'ILO and World Bank', 'unemployment-rate', ESTIMATE),
     world_map('world_inflation', 'europe', ['inflation', 'euro_inflation'], 'Inflation by country', '%', 'points', 'IMF and World Bank', 'inflation-of-consumer-prices', ESTIMATE),
     world_map('world_wealth_top1', 'inequality', ['top1_share'], 'Wealth held by the top 1%, by country', '%', 'points', 'World Inequality Database', 'wealth-share-richest-1-percent', ACADEMIC),
-    world_map('world_labor_share', 'inequality', ['labor_share'], "Workers' share of the economy by country", '%', 'points', 'International Labour Organization', 'labor-share-of-gdp', ESTIMATE),
+    world_map('world_labor_share', 'inequality', ['labor_share'], "Workers' share of the economy by country", '%', 'points', 'International Labour Organization', 'labor-share-of-gdp', ESTIMATE, note='Many countries are missing or report late.', lag=5),
     world_map('world_robots', 'robots', ['robot_installations'], 'Industrial robots installed in a year', '', 'percent', 'International Federation of Robotics', 'annual-industrial-robots-installed'),
     world_map('world_oil', 'world', ['brent', 'commodities'], 'Oil production by country', ' TWh', 'percent', 'Energy Institute', 'oil-production-by-country'),
     world_map('world_fertility', 'demographics', ['fertility_world', 'fertility_us', 'fertility_china'], 'Births per woman by country', '', 'diff', 'United Nations', 'children-born-per-woman', ESTIMATE),
@@ -517,7 +539,7 @@ MAPS = [
     world_map('world_democracy', 'democracy', ['democracy_world', 'democracy_us', 'democracy_experts'], 'Liberal democracy score by country (0 to 1)', '', 'diff', 'V-Dem', 'liberal-democracy-index', 'Medium-high: academic expert survey'),
     world_map('world_renewables', 'climate', ['renewables_world', 'renewables_us'], 'Share of electricity from renewables', '%', 'points', 'Ember and Energy Institute', 'share-electricity-renewables'),
     world_map('world_co2', 'climate', ['co2'], 'Carbon dioxide emissions per person', ' t', 'percent', 'Global Carbon Project', 'co-emissions-per-capita', ACADEMIC),
-    world_map('world_warming', 'climate', ['global_temp'], 'How much warmer than usual, by country', ' °C', 'diff', 'Copernicus ERA5', 'annual-temperature-anomalies', ACADEMIC),
+    world_map('world_warming', 'climate', ['global_temp'], 'How much warmer than usual, by country', ' °C', 'diff', 'Copernicus ERA5', 'annual-temperature-anomalies', ACADEMIC, note='Compared with the 1991 to 2020 average. The world temperature graph uses 1951 to 1980, so its numbers are larger.'),
     world_map('world_conflict', 'wars', ['conflict_deaths'], 'Deaths in armed conflicts by where they happened', '', 'diff', 'Uppsala Conflict Data Program', 'deaths-in-armed-conflicts-by-country', 'High: academic conflict data'),
     world_map('world_military', 'wars', ['defense_spending'], 'Military spending as a share of the economy', '%', 'points', 'SIPRI', 'military-spending-as-a-share-of-gdp-sipri', ACADEMIC),
     dict(id='world_bond_yields', trend='markets', metrics=['treasury_10y'], name='10-year government bond yield by country', unit='%', change='points', level=True, note='Mostly richer countries; others are not in this data.',
