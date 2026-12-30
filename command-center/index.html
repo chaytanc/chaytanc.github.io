@@ -13,6 +13,10 @@ button[aria-pressed=true]{border-color:#6ffaff;background:#12303c}
 svg{width:100%;height:80px;display:block;touch-action:pan-y}
 a{color:#ffb43d}small{color:var(--mut)}h2{margin:28px 0 8px;border-bottom:1px solid #1d3550}
 ul{padding-left:18px}li{margin:7px 0}table{width:100%;font-size:13px}td+td{text-align:right}
+body[data-look=paper]{color-scheme:light;--ink:#14171a;--mut:#555f6b;--line:#2a78d6;background:#fcfcfb;font-family:Georgia,serif}
+body[data-look=paper] .card{background:#fff;border-color:#ddd}body[data-look=paper] h2{border-color:#14171a}
+body[data-look=paper] a{color:#1d5fae}body[data-look=paper] button{background:#fff;border-color:#bbb}body[data-look=paper] button[aria-pressed=true]{background:#e3eefb;border-color:#2a78d6}
+.tabs button{font-size:13px}summary{cursor:pointer;margin:12px 0 6px}
 </style></head><body>
 <form id="f"><h1>Locked</h1><input id="p" type="password" autocomplete="current-password" aria-label="Password" required> <button>Open</button><p id="m" role="status"></p></form>
 <main id="out"></main>
@@ -29,10 +33,14 @@ function chart(points, unit, parent) {
   const NS = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('viewBox', '0 0 300 80'); svg.setAttribute('preserveAspectRatio', 'none');
-  const vals = points.map((p) => p[1]); const lo = Math.min(...vals), hi = Math.max(...vals);
+  const vals = points.map((p) => p[1]); const bars = opts.chart === 'Bars';
+  const lo = bars ? Math.min(0, ...vals) : Math.min(...vals), hi = bars ? Math.max(0, ...vals) : Math.max(...vals);
   const x = (i) => (i / Math.max(points.length - 1, 1)) * 300; const y = (v) => 74 - ((v - lo) / ((hi - lo) || 1)) * 68;
   const mk = (tag, attrs) => { const n = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v)); svg.appendChild(n); return n; };
-  mk('polyline', { points: vals.map((v, i) => x(i) + ',' + y(v)).join(' '), fill: 'none', stroke: 'var(--line)', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke' });
+  const style = opts.chart;
+  if (style === 'Bars') vals.forEach((v, i) => mk('line', { x1: x(i), x2: x(i), y1: y(0), y2: y(v), stroke: 'var(--line)', 'stroke-width': Math.max(1, 240 / vals.length), 'vector-effect': 'non-scaling-stroke' }));
+  if (style === 'Area') mk('polygon', { points: '0,80 ' + vals.map((v, i) => x(i) + ',' + y(v)).join(' ') + ' 300,80', fill: 'var(--line)', 'fill-opacity': 0.18 });
+  if (style !== 'Bars') mk('polyline', { points: vals.map((v, i) => x(i) + ',' + y(v)).join(' '), fill: 'none', stroke: 'var(--line)', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke' });
   const cross = mk('line', { y1: 0, y2: 80, stroke: '#8fa3c8', 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke', visibility: 'hidden' });
   parent.appendChild(svg);
   const read = el('small', points[0][0] + ' to ' + points.at(-1)[0] + ' · low ' + lo + unit + ', high ' + hi + unit, parent);
@@ -54,37 +62,77 @@ function change(pts, unit) {
   const word = diff > 0 ? '▲ up ' : diff < 0 ? '▼ down ' : 'unchanged';
   return word + (diff ? Math.abs(diff).toLocaleString() + (unit === '%' ? ' points' : unit) : '') + ' from a year earlier';
 }
+const PRESETS = {
+  'Mission control': { layout: 'Overview', chart: 'Line', history: '5 years', news: 'Tucked away', look: 'Dark' },
+  'Morning paper': { layout: 'Full scroll', chart: 'Line', history: '1 year', news: 'First', look: 'Paper' },
+  'Observatory': { layout: 'One trend', chart: 'Area', history: '5 years', news: 'Tucked away', look: 'Dark' },
+};
+const CHOICES = { layout: ['Overview', 'Full scroll', 'One trend'], chart: ['Line', 'Area', 'Bars'], history: ['1 year', '5 years'], news: ['First', 'Tucked away', 'Off'], look: ['Dark', 'Paper'] };
+const LABELS = { layout: 'Layout', chart: 'Charts', history: 'History', news: 'Headlines', look: 'Look' };
+let opts = { ...PRESETS['Mission control'] };
+try { opts = { ...opts, ...JSON.parse(localStorage.getItem('cc-opts') || '{}') }; } catch (e) {}
+let openTrend = null;
+function buttons(parent, label, names, isOn, pick) {
+  const row = el('div', '', parent, 'chips tabs'); if (label) el('small', label, row);
+  for (const name of names) { const b = el('button', name, row); b.setAttribute('aria-pressed', String(isOn(name))); b.onclick = () => pick(name); }
+}
+function headlineList(news, d, out) {
+  const ul = el('ul', '', out);
+  for (const n of news) { const li = el('li', '', ul); link(n.title, n.url, li); el('small', ' · ' + n.outlet + ' · ' + n.date + ' · reputability: ' + (d.outlets[n.outlet] || 'unrated, not on my list'), li); }
+}
+function metricCard(m, live, grid) {
+  const card = el('div', '', grid, 'card'); el('span', m.scope, card, 'tag'); el('div', m.name, card);
+  let pts = live?.metrics?.[m.id];
+  if (pts?.length) {
+    el('div', pts.at(-1)[1].toLocaleString() + m.unit, card, 'big');
+    el('div', change(pts, m.unit), card);
+    if (opts.history === '1 year') { const from = (Number(pts.at(-1)[0].slice(0, 4)) - 1) + pts.at(-1)[0].slice(4); pts = pts.filter((p) => p[0] >= from); }
+    chart(pts, m.unit, card);
+  } else el('small', 'No data yet', card);
+  const line = el('div', '', card); el('small', 'Source: ' + m.publisher + ' via ', line); link('FRED', 'https://fred.stlouisfed.org/series/' + m.series, line); el('small', ' · reputability: ' + m.rating, line);
+}
 function render(d, live) {
   const out = $('out'); out.textContent = '';
+  document.body.dataset.look = opts.look.toLowerCase();
+  const again = () => { try { localStorage.setItem('cc-opts', JSON.stringify(opts)); } catch (e) {} render(d, live); };
   el('h1', d.title, out);
   el('small', (live ? 'Data fetched ' + live.fetched.slice(0, 10) : 'Live data has not loaded yet') + '. Ratings are Claude’s judgment.', out);
-  const chips = el('div', '', out, 'chips');
-  for (const name of ['All', 'International', 'National', 'State', 'Seattle']) {
-    const b = el('button', name, chips); b.setAttribute('aria-pressed', String(name === scope));
-    b.onclick = () => { scope = name; render(d, live); };
+  const design = el('details', '', out); design.open = window.designOpen === true; design.ontoggle = () => { window.designOpen = design.open; };
+  el('summary', 'Try other designs', design);
+  buttons(design, 'Prototype', Object.keys(PRESETS), (n) => JSON.stringify(PRESETS[n]) === JSON.stringify(opts), (n) => { opts = { ...PRESETS[n] }; openTrend = null; again(); });
+  for (const key of Object.keys(CHOICES)) buttons(design, LABELS[key], CHOICES[key], (n) => opts[key] === n, (n) => { opts[key] = n; again(); });
+  buttons(out, '', ['All', 'International', 'National', 'State', 'Seattle'], (n) => n === scope, (n) => { scope = n; openTrend = null; render(d, live); });
+  const trends = d.trends.map((t) => ({ t, metrics: t.metrics.filter((m) => scope === 'All' || m.scope === scope), news: scope === 'All' || t.scopes.includes(scope) ? (live?.news?.[t.id] || []) : [] })).filter((x) => x.metrics.length || x.news.length);
+  if (opts.layout === 'Overview' && !openTrend) {
+    const grid = el('div', '', out, 'grid');
+    for (const { t, metrics, news } of trends) {
+      const card = el('div', '', grid, 'card'); for (const s of t.scopes) el('span', s, card, 'tag');
+      el('h3', t.name, card);
+      const m = metrics[0]; const pts = m && live?.metrics?.[m.id];
+      if (pts?.length) { el('div', m.name, card); el('div', pts.at(-1)[1].toLocaleString() + m.unit, card, 'big'); chart(pts, m.unit, card); }
+      else el('small', news.length ? news.length + ' headlines this week' : 'No data yet', card);
+      const b = el('button', 'Open', card); b.onclick = () => { openTrend = t.id; render(d, live); window.scrollTo(0, 0); };
+    }
+    return;
   }
-  for (const t of d.trends) {
-    const metrics = t.metrics.filter((m) => scope === 'All' || m.scope === scope);
-    const news = scope === 'All' || t.scopes.includes(scope) ? (live?.news?.[t.id] || []) : [];
-    if (!metrics.length && !news.length) continue;
+  let shown = trends;
+  if (opts.layout === 'One trend') {
+    const current = trends.find((x) => x.t.id === openTrend) || trends[0];
+    if (!current) return;
+    buttons(out, '', trends.map((x) => x.t.name), (n) => n === current.t.name, (n) => { openTrend = trends.find((x) => x.t.name === n).t.id; render(d, live); });
+    shown = [current];
+  } else if (opts.layout === 'Overview') {
+    shown = trends.filter((x) => x.t.id === openTrend);
+    el('button', '← All trends', out).onclick = () => { openTrend = null; render(d, live); };
+  }
+  for (const { t, metrics, news } of shown) {
     el('h2', t.name, out);
     const tags = el('div', '', out); for (const s of t.scopes) el('span', s, tags, 'tag');
     el('p', t.question, out);
-    const grid = el('div', '', out, 'grid');
-    for (const m of metrics) {
-      const card = el('div', '', grid, 'card'); el('span', m.scope, card, 'tag'); el('div', m.name, card);
-      const pts = live?.metrics?.[m.id];
-      if (pts?.length) {
-        el('div', pts.at(-1)[1].toLocaleString() + m.unit, card, 'big');
-        el('div', change(pts, m.unit), card);
-        chart(pts, m.unit, card);
-      } else el('small', 'No data yet', card);
-      const line = el('div', '', card); el('small', 'Source: ' + m.publisher + ' via ', line); link('FRED', 'https://fred.stlouisfed.org/series/' + m.series, line); el('small', ' · reputability: ' + m.rating, line);
-    }
-    if (news.length) {
-      el('h3', 'Headlines, past week', out); const ul = el('ul', '', out);
-      for (const n of news) { const li = el('li', '', ul); link(n.title, n.url, li); el('small', ' · ' + n.outlet + ' · ' + n.date + ' · reputability: ' + (d.outlets[n.outlet] || 'unrated, not on my list'), li); }
-    }
+    const headlines = () => { if (!news.length || opts.news === 'Off') return; const box = el('details', '', out); box.open = opts.news === 'First'; el('summary', 'Headlines, past week (' + news.length + ')', box); headlineList(news, d, box); };
+    if (opts.news === 'First') headlines();
+    const grid = el('div', '', out, 'grid'); for (const m of metrics) metricCard(m, live, grid);
+    if (opts.news !== 'First') headlines();
   }
 }
 $('f').addEventListener('submit', async (ev) => {
