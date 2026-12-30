@@ -1,7 +1,8 @@
 {
  "ai_work": {
   "main": [
-   "AI replacing jobs layoffs automation"
+   "AI replacing jobs layoffs automation",
+   "cybersecurity AI hackers breach"
   ],
   "wider": [
    "site:restofworld.org AI workers",
@@ -60,6 +61,15 @@
   "wider": [
    "site:democracydocket.com",
    "press freedom democratic backsliding report"
+  ]
+ },
+ "protests": {
+  "main": [
+   "protests demonstrations strikes"
+  ],
+  "wider": [
+   "site:aljazeera.com protesters",
+   "Seattle OR Washington protest"
   ]
  },
  "demographics": {
