@@ -590,6 +590,12 @@ def headlines(out_dir, result):
     flag_overlap(result['smart'])
     state_file.write_text(json.dumps(state))
 
+def spoken(result):
+    """The smart filter's headlines alone, small enough to fetch and read aloud. Open questions are left out."""
+    sections = {trend: [{'title': s['title'], 'outlet': s['outlet'], 'date': s['date'], 'lead': name == 'big'} for name in ('big', 'miss') for s in lists[name]]
+                for trend, lists in result['smart'].items() if not trend.startswith('q_')}
+    return {'fetched': result['fetched'], 'sections': sections}
+
 def main(out):
     out = Path(out)
     cutoff = '1990-01-01'
@@ -610,6 +616,7 @@ def main(out):
                 result['metrics'][key] = last[key]
     headlines(out.parent, result)
     out.write_text(json.dumps(result))
+    out.with_name('headlines.json').write_text(json.dumps(spoken(result), indent=1))
     print('metrics', {k: len(v) for k, v in result['metrics'].items()})
     print('smart', {k: (len(v['big']), len(v['miss']), [g['outlets'] for g in v['big']]) for k, v in result['smart'].items()})
     for m in result['maps']:

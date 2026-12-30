@@ -22,3 +22,6 @@ Adding a trend takes an entry in `searches.json`, any new series in `fetch.py`, 
 - "Signs of change" live in the encrypted content, per trend: a number crossing a line, or a headline matching a pattern.
 - Maps: `MAPS` in `fetch.py` lists each one; shapes are in `command-center/maps.json` (from the us-atlas and world-atlas packages).
 - Keys in `searches.json` starting with `q_` belong to the My questions tab, not to a trend.
+
+The smart filter's headlines alone are also written to `headlines.json` on the `command-data` branch:
+https://raw.githubusercontent.com/chaytanc/chaytanc.github.io/command-data/headlines.json
