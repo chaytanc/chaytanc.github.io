@@ -78,13 +78,13 @@ function chart(all, unit, parent, short, scale) {
   svg.addEventListener('pointerleave', (ev) => { if (ev.pointerType === 'mouse') { cross.setAttribute('visibility', 'hidden'); read.textContent = idle; } });
 }
 const MONTHS = { '3 months': 3, '6 months': 6, '1 year': 12, '5 years': 60, 'All': Infinity };
-function windowed(pts) {
-  const months = MONTHS[opts.history];
+function windowed(pts, history = opts.history) {
+  const months = MONTHS[history];
   if (months === Infinity) return { pts, note: '' };
   const d = new Date(pts.at(-1)[0] + 'T00:00:00Z'); d.setUTCMonth(d.getUTCMonth() - months);
   const inside = pts.filter((p) => p[0] >= d.toISOString().slice(0, 10));
   if (inside.length >= 4) return { pts: inside, note: pts[0][0] > d.toISOString().slice(0, 10) ? 'Data only starts ' + pts[0][0] + '.' : '' };
-  return { pts: pts.slice(-4), note: 'Updated too rarely for ' + opts.history + ', so this shows the last 4 points.' };
+  return { pts: pts.slice(-4), note: 'Updated too rarely for ' + history + ', so this shows the last 4 points.' };
 }
 let scope = 'All';
 function change(pts, unit) {
@@ -98,6 +98,7 @@ function change(pts, unit) {
 }
 let opts = { history: '1 year', chart: 'Bars', news: 'Tucked away', filter: 'Smart', graphs: 'All together' };
 let at = 0;
+let ranges = {}; // history picked under one graph, by metric id; other graphs keep the page default
 // Colors group the trends by theme; the name is always written too, so color is never the only clue.
 const FAMILIES = [
   ['Tech', '--s1', ['ai_work', 'robots']],
@@ -156,8 +157,9 @@ function metricCard(m, grid, scale) {
   if (pts?.length) {
     el('div', fmt(pts.at(-1)[1]) + m.unit, card, 'big');
     el('div', change(pts, m.unit), card);
-    const w = windowed(pts); chart(w.pts, m.unit, card, false, scale); if (w.note) el('small', w.note, card);
-    buttons(card, '', Object.keys(MONTHS), (n) => opts.history === n, (n) => { opts.history = n; save(); });
+    const range = ranges[m.id] || opts.history;
+    const w = windowed(pts, range); chart(w.pts, m.unit, card, false, scale); if (w.note) el('small', w.note, card);
+    buttons(card, '', Object.keys(MONTHS), (n) => range === n, (n) => { ranges[m.id] = n; draw(); });
     const row = card.lastChild; row.classList.add('history'); row.setAttribute('aria-label', 'History');
     for (const b of row.querySelectorAll('button')) b.textContent = b.textContent.replace(' months', 'M').replace(' years', 'Y').replace(' year', 'Y');
   } else el('small', 'No data yet', card);
@@ -215,7 +217,7 @@ function draw() {
   buttons(design, 'Charts', ['Bars', 'Area'], (n) => opts.chart === n, (n) => { opts.chart = n; save(); });
   buttons(design, 'Headlines in a trend', ['First', 'Tucked away', 'Off'], (n) => opts.news === n, (n) => { opts.news = n; save(); });
 
-  if (page === 'Trends' && (!openTrend || query)) buttons(out, 'History', Object.keys(MONTHS), (n) => opts.history === n, (n) => { opts.history = n; save(); });
+  if (page === 'Trends' && (!openTrend || query)) buttons(out, 'History', Object.keys(MONTHS), (n) => opts.history === n, (n) => { opts.history = n; ranges = {}; save(); });
 
   const hit = (text) => text.toLowerCase().includes(query);
   const trends = content.trends.map((t) => {
