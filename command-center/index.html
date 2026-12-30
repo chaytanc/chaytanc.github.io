@@ -2,9 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Locked</title>
 <style>
 :root{color-scheme:dark;--ink:#e8fbff;--mut:#8fa3c8;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--card:#0a111b;--edge:#1d3550;--btn:#0b1620;--on:#12303c;--onedge:#6ffaff;--link:#ffb43d;--bg:#05070d}
-body[data-look=paper]{color-scheme:light;--ink:#14171a;--mut:#555f6b;--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--card:#fff;--edge:#ddd;--btn:#fff;--on:#e3eefb;--onedge:#257de0;--link:#1d5fae;--bg:#fcfcfb;font-family:Georgia,serif}
 body{margin:0 auto;max-width:1100px;padding:16px;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
-body[data-look=paper]{font-family:Georgia,serif}
 input,button{font:inherit;font-size:14px;padding:8px 12px;border-radius:6px;border:1px solid var(--edge);background:var(--btn);color:inherit}
 button[aria-pressed=true]{border-color:var(--onedge);background:var(--on)}
 input[type=search]{width:100%;box-sizing:border-box;font-size:16px;margin:10px 0 0}
@@ -39,7 +37,7 @@ function thin(points, max) {
 }
 function chart(all, unit, parent) {
   const NS = 'http://www.w3.org/2000/svg';
-  const bars = opts.chart === 'Bars';
+  const bars = opts.chart !== 'Area';
   const points = thin(all, bars ? 60 : 300);
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('viewBox', '0 0 300 80'); svg.setAttribute('preserveAspectRatio', 'none');
@@ -49,12 +47,11 @@ function chart(all, unit, parent) {
   const x = (i) => (bars ? (i + 0.5) * step : (i / Math.max(points.length - 1, 1)) * 300);
   const y = (v) => 76 - ((v - lo) / ((hi - lo) || 1)) * 72;
   const mk = (tag, attrs) => { const n = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v)); svg.appendChild(n); return n; };
-  const line = vals.map((v, i) => x(i) + ',' + y(v)).join(' ');
-  if (bars) vals.forEach((v, i) => mk('rect', { x: i * step + step * 0.12, width: step * 0.76, y: Math.min(y(0), y(v)), height: Math.max(Math.abs(y(v) - y(0)), 0.5), fill: 'var(--s1)' }));
-  else {
-    if (opts.chart === 'Area') mk('polygon', { points: '0,80 ' + line + ' 300,80', fill: 'var(--s1)', 'fill-opacity': 0.18 });
+  if (!bars) {
+    const line = vals.map((v, i) => x(i) + ',' + y(v)).join(' ');
+    mk('polygon', { points: '0,80 ' + line + ' 300,80', fill: 'var(--s1)', 'fill-opacity': 0.18 });
     mk('polyline', { points: line, fill: 'none', stroke: 'var(--s1)', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke' });
-  }
+  } else vals.forEach((v, i) => mk('rect', { x: i * step + step * 0.12, width: step * 0.76, y: Math.min(y(0), y(v)), height: Math.max(Math.abs(y(v) - y(0)), 0.5), fill: 'var(--s1)' }));
   const cross = mk('line', { y1: 0, y2: 80, stroke: 'var(--mut)', 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke', visibility: 'hidden' });
   parent.appendChild(svg);
   const idle = all[0][0] + ' to ' + all.at(-1)[0] + ' · low ' + fmt(Math.min(...all.map((p) => p[1]))) + unit + ', high ' + fmt(Math.max(...all.map((p) => p[1]))) + unit;
@@ -86,9 +83,7 @@ function change(pts, unit) {
   const word = diff > 0 ? '▲ up ' : diff < 0 ? '▼ down ' : 'unchanged';
   return word + (diff ? Math.abs(diff).toLocaleString() + (unit === '%' ? ' points' : unit) : '') + ' from a year earlier';
 }
-const CHOICES = { layout: ['Overview', 'Full scroll', 'One trend'], chart: ['Bars', 'Line', 'Area'], news: ['First', 'Tucked away', 'Off'], look: ['Dark', 'Paper'] };
-const LABELS = { layout: 'Layout', chart: 'Charts', news: 'Headlines', look: 'Look' };
-let opts = { layout: 'Overview', chart: 'Bars', history: '1 year', news: 'Tucked away', look: 'Dark', filter: 'Smart' };
+let opts = { history: '1 year', chart: 'Bars', news: 'Tucked away', filter: 'Smart' };
 try { opts = { ...opts, ...JSON.parse(localStorage.getItem('cc-opts2') || '{}') }; } catch (e) {}
 let openTrend = null, page = 'Trends', query = '', content = null, data = null, notice = '';
 function buttons(parent, label, names, isOn, pick) {
@@ -181,18 +176,18 @@ function shell() {
 }
 function draw() {
   const out = $('view'); out.textContent = '';
-  document.body.dataset.look = opts.look.toLowerCase();
   $('stamp').textContent = (data ? 'Data collected ' + new Date(data.fetched).toLocaleString() : 'Live data has not loaded yet') + '. Ratings are Claude’s judgment.';
   const top = el('div', '', out, 'chips');
   for (const name of ['Trends', 'Headlines']) { const b = el('button', name, top); b.setAttribute('aria-pressed', String(page === name)); b.onclick = () => { page = name; openTrend = null; draw(); }; }
   el('button', '↻ Refresh', top).onclick = refresh;
   if (notice) el('small', notice, out);
   const design = el('details', '', out); design.open = window.designOpen === true; design.ontoggle = () => { window.designOpen = design.open; };
-  el('summary', 'Filters and design · ' + (scope === 'All' ? 'everywhere' : scope) + ', ' + opts.history + ', ' + opts.filter.toLowerCase() + ' headlines', design);
+  el('summary', 'Filters · ' + (scope === 'All' ? 'everywhere' : scope) + ', ' + opts.history + ', ' + opts.filter.toLowerCase() + ' headlines', design);
   buttons(design, 'Place', ['All', 'International', 'National', 'State', 'Seattle'], (n) => n === scope, (n) => { scope = n; openTrend = null; draw(); });
   buttons(design, 'History', Object.keys(MONTHS), (n) => opts.history === n, (n) => { opts.history = n; save(); });
   buttons(design, 'Headline filter', ['Smart', 'Raw'], (n) => opts.filter === n, (n) => { opts.filter = n; save(); });
-  for (const key of Object.keys(CHOICES)) buttons(design, LABELS[key], CHOICES[key], (n) => opts[key] === n, (n) => { opts[key] = n; openTrend = null; save(); });
+  buttons(design, 'Charts', ['Bars', 'Area'], (n) => opts.chart === n, (n) => { opts.chart = n; save(); });
+  buttons(design, 'Headlines in a trend', ['First', 'Tucked away', 'Off'], (n) => opts.news === n, (n) => { opts.news = n; save(); });
 
   const hit = (text) => text.toLowerCase().includes(query);
   const trends = content.trends.map((t) => {
@@ -217,7 +212,7 @@ function draw() {
     }
     return;
   }
-  if (opts.layout === 'Overview' && !openTrend && !query) {
+  if (!openTrend && !query) {
     const grid = el('div', '', out, 'grid compact');
     for (const { t, metrics, news } of trends) {
       const card = el('div', '', grid, 'card'); el('h3', t.name, card);
@@ -229,11 +224,7 @@ function draw() {
     return;
   }
   let shown = trends;
-  if (opts.layout === 'One trend' && !query) {
-    const current = trends.find((x) => x.t.id === openTrend) || trends[0];
-    buttons(out, '', trends.map((x) => x.t.name), (n) => n === current.t.name, (n) => { openTrend = trends.find((x) => x.t.name === n).t.id; draw(); });
-    shown = [current];
-  } else if (opts.layout === 'Overview' && !query) {
+  if (!query) {
     shown = trends.filter((x) => x.t.id === openTrend);
     el('button', '← All trends', out).onclick = () => { openTrend = null; draw(); };
   }
