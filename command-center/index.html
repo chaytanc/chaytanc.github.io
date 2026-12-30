@@ -18,7 +18,7 @@ svg{width:100%;height:80px;display:block;touch-action:pan-y}
 .bar{display:flex;gap:2px;height:18px}.bar i{border-radius:3px}.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
 a{color:var(--link)}.unrated{color:#05070d;background:#ffd21f;border-radius:4px;padding:0 5px;font-weight:700}small{color:var(--mut)}h2{margin:28px 0 8px;border-bottom:1px solid var(--edge)}
 ul{padding-left:18px}li{margin:7px 0}summary{cursor:pointer;margin:12px 0 6px}
-.name{border:0;background:none;padding:0;text-align:left;color:var(--mut);font-size:13px}.one svg{height:260px}.flag{color:#ffd21f;font-weight:700}.signs{margin:10px 0;gap:4px}.signs h3{font-size:15px}.signs .name{color:var(--ink);font-size:14px}.plot{display:flex;gap:6px;align-self:stretch}.plot svg{flex:1;min-width:0}.axis{position:relative;width:48px;flex:none}.axis small{position:absolute;right:0;transform:translateY(-50%);font-size:12px}.history{margin:0;gap:4px}.history button{padding:4px 10px;font-size:13px}.toned{border-top:4px solid var(--tone)}h2.toned{padding-top:8px}.strip{display:flex;align-self:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
+.name{border:0;background:none;padding:0;text-align:left;color:var(--mut);font-size:13px}.one svg{height:260px}.egg{margin:10px 0;align-items:center;text-align:center;animation:egg .6s ease-out}.egg img{width:72px;height:72px}@keyframes egg{from{transform:scale(.6);opacity:0}}@media (prefers-reduced-motion:reduce){.egg{animation:none}}.flag{color:#ffd21f;font-weight:700}.signs{margin:10px 0;gap:4px}.signs h3{font-size:15px}.signs .name{color:var(--ink);font-size:14px}.plot{display:flex;gap:6px;align-self:stretch}.plot svg{flex:1;min-width:0}.axis{position:relative;width:48px;flex:none}.axis small{position:absolute;right:0;transform:translateY(-50%);font-size:12px}.history{margin:0;gap:4px}.history button{padding:4px 10px;font-size:13px}.toned{border-top:4px solid var(--tone)}h2.toned{padding-top:8px}.strip{display:flex;align-self:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
 </style></head><body>
 <form id="f"><h1>Locked</h1><input id="p" type="password" autocomplete="current-password" aria-label="Password" required> <button>Open</button><p id="m" role="status"></p></form>
 <main id="out"></main>
@@ -238,10 +238,20 @@ async function refresh() {
   draw();
 }
 function render(d, live) { content = d; data = live; shell(); draw(); }
+// Easter eggs: the words live in the locked content, so only the pieces that show them are here.
+function egg(text, after) {
+  document.querySelector('.egg')?.remove();
+  const box = document.createElement('div'); box.className = 'card egg'; box.setAttribute('role', 'status');
+  el('img', '', box).src = 'icon.svg';
+  el('div', text, box);
+  after.after(box);
+}
 // The header is built once so the search box keeps focus while typing.
 function shell() {
   const out = $('out'); out.textContent = '';
-  el('h1', content.title, out);
+  const title = el('h1', content.title, out);
+  let taps = 0;
+  title.onclick = () => { if (++taps % 5 === 0 && content.eggs?.title) egg(content.eggs.title, title); };
   el('small', '', out).id = 'stamp';
   const search = el('input', '', out); search.type = 'search'; search.placeholder = 'Search trends, numbers and headlines'; search.setAttribute('aria-label', 'Search');
   search.oninput = () => { query = search.value.trim().toLowerCase(); draw(); };
@@ -263,6 +273,9 @@ function draw() {
 
   if (page === 'Trends' && (!openTrend || query)) buttons(out, 'History', Object.keys(MONTHS), (n) => opts.history === n, (n) => { opts.history = n; ranges = {}; save(); });
 
+  const secret = content.eggs?.search?.[query];
+  if (secret) egg(secret, out.lastElementChild);
+
   const hit = (text) => text.toLowerCase().includes(query);
   const trends = content.trends.map((t) => {
     const whole = !query || hit(t.name) || hit(t.question);
@@ -271,7 +284,7 @@ function draw() {
     const news = lists.flatMap((x) => x[1]);
     return { t, metrics, news, lists, whole };
   }).filter((x) => x.metrics.length || x.news.length || (!query && scope === 'All'));
-  if (!trends.length) return el('p', 'Nothing matches.', out);
+  if (!trends.length) return secret ? null : el('p', 'Nothing matches.', out);
 
   if (page === 'Headlines') {
     if (opts.filter === 'Smart' && !query && scope === 'All') {
