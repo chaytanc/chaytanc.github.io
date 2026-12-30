@@ -109,6 +109,8 @@ def search(query):
         outlet = (it.findtext('source') or '').strip()
         title = it.findtext('title', '').removesuffix(' - ' + outlet)
         date = parsedate_to_datetime(it.findtext('pubDate')).date().isoformat()
+        if title.startswith('Breaking News'):  # a site's front page, not a story
+            continue
         items.append({'title': title, 'outlet': outlet, 'date': date, 'url': it.findtext('link'), 'search': query})
     return items
 
@@ -129,10 +131,12 @@ def cluster(items):
     return groups
 
 def pick(main_items, wider_items, seen, today):
-    """"big": the three most widely covered stories. "miss": two from the wider searches that few others carry."""
+    """"big": up to three most widely covered stories. "miss": two from the wider searches that few others carry."""
     old = [set(words) for day, words in seen if day < today]
     groups = [g for g in cluster(main_items + wider_items) if not any(same_story(g['words'], o) for o in old)]
-    big = sorted(groups, key=lambda g: (g['score'], g['best']['date']), reverse=True)[:3]
+    ranked = sorted(groups, key=lambda g: (g['score'], g['best']['date']), reverse=True)
+    # Only stories that several outlets carry count as big; a quiet week shows just the top one.
+    big = [g for g in ranked if len(g['outlets']) > 1][:3] or ranked[:1]
     wider = {i['url'] for i in wider_items}
     rest = [g for g in groups if g not in big and len(g['outlets']) <= 2 and g['best']['url'] in wider and weight(g['best']['outlet']) >= 1.5]
     rest.sort(key=lambda g: (g['best']['date'], weight(g['best']['outlet'])), reverse=True)

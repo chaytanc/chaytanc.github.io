@@ -13,6 +13,7 @@ input[type=search]{width:100%;box-sizing:border-box;font-size:16px;margin:10px 0
 .card{border:1px solid var(--edge);border-radius:10px;padding:12px;background:var(--card);min-width:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .card svg,.card .bar{align-self:stretch}.card h3{margin:0}
 .card button.open{margin-top:auto;align-self:stretch}
+.grid.compact{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.compact .big{font-size:22px}.compact svg{height:44px}.compact h3{font-size:15px}.compact button.open{padding:4px}
 .big{font-size:30px;font-weight:700;line-height:1.2}
 .tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--edge);border-radius:99px;padding:1px 7px;color:var(--mut);margin-right:4px}
 svg{width:100%;height:80px;display:block;touch-action:pan-y}
@@ -101,7 +102,7 @@ function headlineList(news, out) {
   const ul = el('ul', '', out);
   for (const n of news) {
     const li = el('li', '', ul); link(n.title, n.url, li);
-    el('small', ' · ' + n.outlet + ' · ' + n.date + ' · reputability: ' + rating(n.outlet) + (n.outlets > 1 ? ' · ' + n.outlets + ' outlets' : ''), li);
+    el('small', ' · ' + n.outlet + ' · ' + n.date + ' · reputability: ' + rating(n.outlet).split(':')[0] + (n.outlets > 1 ? ' · ' + n.outlets + ' outlets' : ''), li);
   }
 }
 // What a trend shows under the current filter: smart picks, or the newest raw results.
@@ -183,11 +184,11 @@ function draw() {
   for (const name of ['Trends', 'Headlines']) { const b = el('button', name, top); b.setAttribute('aria-pressed', String(page === name)); b.onclick = () => { page = name; openTrend = null; draw(); }; }
   el('button', '↻ Refresh', top).onclick = refresh;
   if (notice) el('small', notice, out);
-  buttons(out, '', ['All', 'International', 'National', 'State', 'Seattle'], (n) => n === scope, (n) => { scope = n; openTrend = null; draw(); });
-  if (page === 'Trends') buttons(out, 'History', Object.keys(MONTHS), (n) => opts.history === n, (n) => { opts.history = n; save(); });
-  buttons(out, 'Headline filter', ['Smart', 'Raw'], (n) => opts.filter === n, (n) => { opts.filter = n; save(); });
   const design = el('details', '', out); design.open = window.designOpen === true; design.ontoggle = () => { window.designOpen = design.open; };
-  el('summary', 'Design options', design);
+  el('summary', 'Filters and design · ' + (scope === 'All' ? 'everywhere' : scope) + ', ' + opts.history + ', ' + opts.filter.toLowerCase() + ' headlines', design);
+  buttons(design, 'Place', ['All', 'International', 'National', 'State', 'Seattle'], (n) => n === scope, (n) => { scope = n; openTrend = null; draw(); });
+  buttons(design, 'History', Object.keys(MONTHS), (n) => opts.history === n, (n) => { opts.history = n; save(); });
+  buttons(design, 'Headline filter', ['Smart', 'Raw'], (n) => opts.filter === n, (n) => { opts.filter = n; save(); });
   for (const key of Object.keys(CHOICES)) buttons(design, LABELS[key], CHOICES[key], (n) => opts[key] === n, (n) => { opts[key] = n; openTrend = null; save(); });
 
   const hit = (text) => text.toLowerCase().includes(query);
@@ -205,22 +206,21 @@ function draw() {
       const top = trends.flatMap((x) => x.lists[0][1]).sort((a, b) => b.score - a.score).slice(0, 5);
       if (top.length) { el('h2', 'Top five', out); headlineList(top, out); }
     }
-    for (const { t, lists } of trends) {
-      el('h2', t.name, out);
-      for (const [label, list] of lists) if (list.length) { el('h3', label, out); headlineList(list, out); }
-      if (!lists.some((x) => x[1].length)) el('small', 'Nothing new.', out);
-      searchesBox(t.id, out);
+    for (const { t, lists, news } of trends) {
+      const box = el('details', '', out); box.open = Boolean(query); el('summary', t.name + ' (' + news.length + ')', box);
+      for (const [label, list] of lists) if (list.length) { el('h3', label, box); headlineList(list, box); }
+      if (!news.length) el('small', 'Nothing new.', box);
+      searchesBox(t.id, box);
     }
     return;
   }
   if (opts.layout === 'Overview' && !openTrend && !query) {
-    const grid = el('div', '', out, 'grid');
+    const grid = el('div', '', out, 'grid compact');
     for (const { t, metrics, news } of trends) {
-      const card = el('div', '', grid, 'card'); const tags = el('div', '', card); for (const s of t.scopes) el('span', s, tags, 'tag');
-      el('h3', t.name, card);
+      const card = el('div', '', grid, 'card'); el('h3', t.name, card);
       const m = metrics[0]; const pts = m && data?.metrics?.[m.id];
-      if (pts?.length) { el('div', m.name, card); el('div', fmt(pts.at(-1)[1]) + m.unit, card, 'big'); chart(windowed(pts).pts, m.unit, card); }
-      else el('small', news.length + ' headlines', card);
+      if (pts?.length) { el('small', m.name, card); el('div', fmt(pts.at(-1)[1]) + m.unit, card, 'big'); chart(windowed(pts).pts, m.unit, card); card.querySelector('svg').nextSibling.remove(); }
+      else el('small', news.length + (news.length === 1 ? ' headline' : ' headlines'), card);
       el('button', 'Open', card, 'open').onclick = () => { openTrend = t.id; draw(); window.scrollTo(0, 0); };
     }
     return;
