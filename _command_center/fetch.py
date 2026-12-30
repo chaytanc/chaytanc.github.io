@@ -95,6 +95,18 @@ METRICS.update({
     'major_strikes': lambda: major_strikes(),
     'profit_share': lambda: profit_share(),
 })
+# Figures with no free feed, typed in from the publisher's own report. Add a row when a new one comes out.
+BY_HAND = {
+    # Bright Line Watch expert rating of US democracy, 0 to 100, by survey month.
+    'democracy_experts': [('2020-10-01', 61), ('2021-11-01', 66), ('2024-12-01', 67), ('2025-09-01', 54), ('2026-01-01', 58),
+                          ('2026-02-01', 57), ('2026-07-01', 60), ('2026-10-01', 61), ('2026-11-01', 69)],
+    # OpenSecrets: federal lobbying per year, and all federal election spending in midterm cycles (2026 is its projection), billions.
+    'lobbying': [('2024-01-01', 4.4), ('2025-01-01', 5.0)],
+    'midterm_money': [('2022-11-01', 8.9), ('2026-11-01', 11.9)],
+    # Public Citizen: corporate money put into midterm elections, millions.
+    'corporate_election_money': [('2022-11-01', 184.1), ('2026-11-01', 737)],
+}
+METRICS.update({key: (lambda rows=rows: rows) for key, rows in BY_HAND.items()})
 def monthly(pairs, combine):
     """Group (date, value) pairs by month, leaving out the month still in progress."""
     months = {}
@@ -207,11 +219,35 @@ def cluster(items):
         g['best'] = max(g['items'], key=lambda i: (weight(i['outlet']), i['date']))
     return groups
 
+def stem(word):
+    for end in ('ers', 'ing', 'er', 'ed', 'es', 's'):
+        if word.endswith(end) and len(word) - len(end) >= 3:
+            word = word[:-len(end)]
+            break
+    return word.rstrip('e') or word
+
+def retelling(a, b):
+    """Looser than same_story, for the few stories shown side by side: three shared word stems."""
+    a, b = {stem(w) for w in a}, {stem(w) for w in b}
+    shared = len(a & b)
+    return shared >= 3 and shared / min(len(a), len(b)) >= 0.3
+
+def merge_retellings(ranked):
+    kept = []
+    for g in ranked:
+        match = next((k for k in kept if retelling(k['words'], g['words'])), None)
+        if match:
+            match['outlets'] |= g['outlets']
+        else:
+            kept.append(g)
+    return kept
+
 def pick(main_items, wider_items, seen, today):
     """"big": up to three most widely covered stories. "miss": two from the wider searches that few others carry."""
     old = [set(words) for day, words in seen if day < today]
     groups = [g for g in cluster(main_items + wider_items) if not any(same_story(g['words'], o) for o in old)]
-    ranked = sorted(groups, key=lambda g: (g['score'], g['best']['date']), reverse=True)
+    ranked = merge_retellings(sorted(groups, key=lambda g: (g['score'], g['best']['date']), reverse=True))
+    groups = ranked
     # Only stories that several outlets carry count as big; a quiet week shows just the top one.
     big = [g for g in ranked if len(g['outlets']) > 1][:3] or ranked[:1]
     wider = {i['url'] for i in wider_items}
@@ -261,6 +297,11 @@ def main(out):
         except Exception as e:
             result['failed'].append(f'{key}: {type(e).__name__} {str(e)[:80]}')
         time.sleep(1)
+    if out.exists():  # a source that fails today keeps its last numbers instead of going blank
+        last = json.loads(out.read_text()).get('metrics', {})
+        for key in METRICS:
+            if key not in result['metrics'] and key in last:
+                result['metrics'][key] = last[key]
     headlines(out.parent, result)
     out.write_text(json.dumps(result))
     print('metrics', {k: len(v) for k, v in result['metrics'].items()})

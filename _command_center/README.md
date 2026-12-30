@@ -15,3 +15,8 @@ The numbers and headlines are not secret. `.github/workflows/command-center.yml`
 - `outlets.json`: the hand-set outlet ratings.
 
 Adding a trend takes an entry in `searches.json`, any new series in `fetch.py`, and the trend's name, question and charts in the encrypted content, under the same key.
+
+## Hand-entered numbers and signs of change
+
+- `BY_HAND` in `fetch.py` holds figures with no free feed. Add a row when the publisher releases a new one.
+- "Signs of change" live in the encrypted content, per trend: a number crossing a line, or a headline matching a pattern.

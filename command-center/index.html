@@ -18,7 +18,7 @@ svg{width:100%;height:80px;display:block;touch-action:pan-y}
 .bar{display:flex;gap:2px;height:18px}.bar i{border-radius:3px}.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
 a{color:var(--link)}.unrated{color:#05070d;background:#ffd21f;border-radius:4px;padding:0 5px;font-weight:700}small{color:var(--mut)}h2{margin:28px 0 8px;border-bottom:1px solid var(--edge)}
 ul{padding-left:18px}li{margin:7px 0}summary{cursor:pointer;margin:12px 0 6px}
-.name{border:0;background:none;padding:0;text-align:left;color:var(--mut);font-size:13px}.one svg{height:260px}.plot{display:flex;gap:6px;align-self:stretch}.plot svg{flex:1;min-width:0}.axis{position:relative;width:48px;flex:none}.axis small{position:absolute;right:0;transform:translateY(-50%);font-size:12px}.history{margin:0;gap:4px}.history button{padding:4px 10px;font-size:13px}.toned{border-top:4px solid var(--tone)}h2.toned{padding-top:8px}.strip{display:flex;align-self:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
+.name{border:0;background:none;padding:0;text-align:left;color:var(--mut);font-size:13px}.one svg{height:260px}.flag{color:#ffd21f;font-weight:700}.signs{margin:10px 0;gap:4px}.signs h3{font-size:15px}.signs .name{color:var(--ink);font-size:14px}.plot{display:flex;gap:6px;align-self:stretch}.plot svg{flex:1;min-width:0}.axis{position:relative;width:48px;flex:none}.axis small{position:absolute;right:0;transform:translateY(-50%);font-size:12px}.history{margin:0;gap:4px}.history button{padding:4px 10px;font-size:13px}.toned{border-top:4px solid var(--tone)}h2.toned{padding-top:8px}.strip{display:flex;align-self:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
 </style></head><body>
 <form id="f"><h1>Locked</h1><input id="p" type="password" autocomplete="current-password" aria-label="Password" required> <button>Open</button><p id="m" role="status"></p></form>
 <main id="out"></main>
@@ -92,9 +92,11 @@ function change(pts, unit) {
   const target = (Number(date.slice(0, 4)) - 1) + date.slice(4);
   const before = pts.filter((p) => p[0] <= target).at(-1);
   if (!before) return '';
+  const months = (d) => Number(d.slice(0, 4)) * 12 + Number(d.slice(5, 7));
+  const since = months(date) - months(before[0]) > 18 ? ' since ' + before[0].slice(0, 4) : ' from a year earlier';
   const diff = Math.round((now - before[1]) * 100) / 100;
   const word = diff > 0 ? '▲ up ' : diff < 0 ? '▼ down ' : 'unchanged';
-  return word + (diff ? Math.abs(diff).toLocaleString() + (unit === '%' ? ' points' : unit) : '') + ' from a year earlier';
+  return word + (diff ? Math.abs(diff).toLocaleString() + (unit === '%' ? ' points' : unit) : '') + since;
 }
 let opts = { history: '1 year', chart: 'Bars', news: 'Tucked away', filter: 'Smart', graphs: 'All together' };
 let at = 0;
@@ -131,6 +133,46 @@ function headlineList(news, out) {
 function stories(id) {
   if (opts.filter === 'Raw') return [['Newest results', data?.news?.[id] || []]];
   return [['Big', data?.smart?.[id]?.big || []], ['You might miss', data?.smart?.[id]?.miss || []]];
+}
+// Signs of change: each is a number crossing a line, or words turning up in a headline.
+function signs(t) {
+  return (t.signs || []).map((s) => {
+    if (s.re) {
+      const re = new RegExp(s.re, 'i');
+      const all = [...(data?.news?.[t.id] || []), ...(data?.smart?.[t.id]?.big || []), ...(data?.smart?.[t.id]?.miss || [])];
+      const found = [...new Map(all.filter((n) => re.test(n.title)).map((n) => [n.url, n])).values()];
+      return { ...s, on: found.length > 0, found, status: found.length ? 'In the headlines' : 'Not seen' };
+    }
+    const now = data?.metrics?.[s.metric]?.at(-1)?.[1];
+    if (now === undefined) return { ...s, on: false, status: 'No data' };
+    const on = s.op === 'above' ? now > s.value : now < s.value;
+    return { ...s, on, gap: Math.abs(now - s.value) / Math.abs(s.value || 1), status: (on ? 'Happened' : 'Not yet') + ' · now ' + fmt(now) };
+  });
+}
+function signList(t, out) {
+  const list = signs(t);
+  if (!list.length) return;
+  const box = el('div', '', out, 'card signs'); el('h3', 'What would change the picture', box);
+  for (const s of list) {
+    const row = el('div', '', box); el('span', s.on ? '⚑ ' : '○ ', row, s.on ? 'flag' : ''); el('span', s.text, row); el('small', ' · ' + s.status, row);
+    if (s.found?.length) headlineList(s.found.slice(0, 3), box);
+  }
+}
+function glance(trends, out) {
+  const all = trends.flatMap((x) => signs(x.t).map((s) => ({ ...s, t: x.t })));
+  if (!all.length) return;
+  const box = el('div', '', out, 'card signs'); el('h3', 'At a glance', box);
+  const row = (s, mark) => {
+    const b = el('button', mark + ' ' + s.t.name + ': ' + s.text, box, 'name');
+    b.onclick = () => { openTrend = s.t.id; at = 0; draw(); window.scrollTo(0, 0); };
+    el('small', s.status, box);
+  };
+  const on = all.filter((s) => s.on);
+  el('small', on.length ? 'Showing now' : 'No signs of change showing right now.', box);
+  for (const s of on) row(s, '⚑');
+  const near = all.filter((s) => !s.on && s.gap !== undefined).sort((a, b) => a.gap - b.gap).filter((s, i, l) => l.findIndex((o) => o.t === s.t) === i).slice(0, 3);
+  if (near.length) el('small', 'Closest to happening', box);
+  for (const s of near) row(s, '○');
 }
 function searchesBox(id, out) {
   const spec = data?.searches?.[id];
@@ -243,6 +285,7 @@ function draw() {
     return;
   }
   if (!openTrend && !query) {
+    glance(trends, out);
     const legend = el('div', '', out, 'chips');
     FAMILIES.forEach((f) => { if (!trends.some((x) => FAMILIES[family(x.t.id)] === f)) return; const item = el('small', '', legend); el('span', '', item, 'key').style.background = 'var(' + f[1] + ')'; el('span', f[0], item); });
     const grid = el('div', '', out, 'grid compact');
@@ -262,6 +305,8 @@ function draw() {
         strip.onscroll = () => { count.textContent = (Math.round(strip.scrollLeft / strip.clientWidth) + 1) + ' of ' + metrics.length + ' · swipe'; };
       }
       if (!metrics.length) el('small', news.length + (news.length === 1 ? ' headline' : ' headlines'), card);
+      const showing = signs(t).filter((s) => s.on).length;
+      if (showing) el('small', '⚑ ' + showing + (showing === 1 ? ' sign' : ' signs') + ' of change', card, 'flag');
       el('button', 'Open', card, 'open').onclick = () => { openTrend = t.id; at = 0; draw(); window.scrollTo(0, 0); };
     }
     return;
@@ -275,6 +320,7 @@ function draw() {
     tint(el('h2', t.name, out), t.id);
     const tags = el('div', '', out); for (const s of t.scopes) el('span', s, tags, 'tag');
     el('p', t.question, out);
+    if (!query) signList(t, out);
     const headlines = () => {
       if (opts.news === 'Off') return;
       const box = el('details', '', out); box.open = opts.news === 'First' || Boolean(query); el('summary', 'Headlines (' + news.length + ')', box);
