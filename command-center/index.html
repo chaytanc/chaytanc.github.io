@@ -1,31 +1,84 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Locked</title>
 <style>
-:root{color-scheme:dark}body{margin:0 auto;max-width:720px;padding:20px;background:#05070d;color:#e8fbff;font:16px/1.5 system-ui,sans-serif}
-input,button{font:inherit;padding:10px 12px;border-radius:6px;border:1px solid #356;background:#0b1620;color:inherit}
-article{border:1px solid #245;border-radius:8px;padding:12px 14px;margin:10px 0}a{color:#ffb43d}small{color:#8fa3c8}h2{margin-top:28px}
+:root{color-scheme:dark;--ink:#e8fbff;--mut:#8fa3c8;--line:#3987e5}
+body{margin:0 auto;max-width:1100px;padding:16px;background:#05070d;color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+input,button{font:inherit;padding:9px 12px;border-radius:6px;border:1px solid #356;background:#0b1620;color:inherit}
+button[aria-pressed=true]{border-color:#6ffaff;background:#12303c}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.card{border:1px solid #1d3550;border-radius:10px;padding:10px 12px;background:#0a111b;min-width:0}
+.big{font-size:30px;font-weight:700;line-height:1.2}
+.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid #456;border-radius:99px;padding:1px 7px;color:var(--mut);margin-right:4px}
+svg{width:100%;height:80px;display:block;touch-action:pan-y}
+a{color:#ffb43d}small{color:var(--mut)}h2{margin:28px 0 8px;border-bottom:1px solid #1d3550}
+ul{padding-left:18px}li{margin:7px 0}table{width:100%;font-size:13px}td+td{text-align:right}
 </style></head><body>
 <form id="f"><h1>Locked</h1><input id="p" type="password" autocomplete="current-password" aria-label="Password" required> <button>Open</button><p id="m" role="status"></p></form>
 <main id="out"></main>
 <script>
 const $ = (id) => document.getElementById(id);
+const DATA_URL = 'https://raw.githubusercontent.com/chaytanc/chaytanc.github.io/command-data/metrics.json';
 const bytes = (s) => Uint8Array.from(atob(s), (ch) => ch.charCodeAt(0));
-function el(tag, text, parent) { const e = document.createElement(tag); if (text) e.textContent = text; parent.appendChild(e); return e; }
-function source(s, parent) {
-  const line = el('div', '', parent);
-  if (/^https:\/\//.test(s.url)) { const a = el('a', s.name, line); a.href = s.url; a.rel = 'noopener noreferrer'; a.target = '_blank'; } else el('span', s.name, line);
-  el('small', ' · reputability: ' + s.rating, line);
+function el(tag, text, parent, cls) { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; parent.appendChild(e); return e; }
+function link(name, url, parent) {
+  if (!/^https:\/\//.test(url)) return el('span', name, parent);
+  const a = el('a', name, parent); a.href = url; a.rel = 'noopener noreferrer'; a.target = '_blank'; return a;
 }
-function render(d) {
-  const out = $('out');
-  el('h1', d.title, out); el('p', d.note, out);
-  for (const section of d.sections) {
-    el('h2', section.name, out);
-    for (const item of section.items) {
-      const a = el('article', '', out);
-      el('strong', item.title, a);
-      if (item.detail) el('div', item.detail, a);
-      (item.sources || []).forEach((s) => source(s, a));
+function chart(points, unit, parent) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 300 80'); svg.setAttribute('preserveAspectRatio', 'none');
+  const vals = points.map((p) => p[1]); const lo = Math.min(...vals), hi = Math.max(...vals);
+  const x = (i) => (i / Math.max(points.length - 1, 1)) * 300; const y = (v) => 74 - ((v - lo) / ((hi - lo) || 1)) * 68;
+  const mk = (tag, attrs) => { const n = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v)); svg.appendChild(n); return n; };
+  mk('polyline', { points: vals.map((v, i) => x(i) + ',' + y(v)).join(' '), fill: 'none', stroke: 'var(--line)', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke' });
+  const cross = mk('line', { y1: 0, y2: 80, stroke: '#8fa3c8', 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke', visibility: 'hidden' });
+  parent.appendChild(svg);
+  const read = el('small', points[0][0] + ' to ' + points.at(-1)[0] + ' · low ' + lo + unit + ', high ' + hi + unit, parent);
+  const idle = read.textContent;
+  svg.addEventListener('pointermove', (ev) => {
+    const r = svg.getBoundingClientRect(); const i = Math.max(0, Math.min(points.length - 1, Math.round(((ev.clientX - r.left) / r.width) * (points.length - 1))));
+    cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
+    read.textContent = points[i][0] + ': ' + points[i][1] + unit;
+  });
+  svg.addEventListener('pointerleave', () => { cross.setAttribute('visibility', 'hidden'); read.textContent = idle; });
+}
+let scope = 'All';
+function render(d, live) {
+  const out = $('out'); out.textContent = '';
+  el('h1', d.title, out);
+  el('small', live ? 'Data fetched ' + live.fetched.slice(0, 10) + '. Ratings are Claude’s judgment.' : 'Live data has not loaded yet. Ratings are Claude’s judgment.', out);
+  const chips = el('div', '', out, 'chips');
+  for (const name of ['All', 'International', 'National', 'State', 'Seattle']) {
+    const b = el('button', name, chips); b.setAttribute('aria-pressed', String(name === scope));
+    b.onclick = () => { scope = name; render(d, live); };
+  }
+  const show = (s) => scope === 'All' || s === scope;
+  for (const cat of d.categories) {
+    const metrics = cat.metrics.filter((m) => show(m.scope));
+    const preds = cat.predictions.filter((p) => show(p.scope));
+    const news = show(cat.newsScope) ? (live?.news?.[cat.id] || []) : [];
+    if (!metrics.length && !preds.length && !news.length) continue;
+    el('h2', cat.name, out);
+    const grid = el('div', '', out, 'grid');
+    for (const m of metrics) {
+      const card = el('div', '', grid, 'card'); el('span', m.scope, card, 'tag'); el('div', m.name, card);
+      const pts = live?.metrics?.[m.id];
+      if (pts?.length) { el('div', pts.at(-1)[1].toLocaleString() + m.unit, card, 'big'); chart(pts, m.unit, card); }
+      else el('small', 'No data yet', card);
+      const line = el('div', '', card); link(m.source.name, m.source.url, line); el('small', ' · ' + m.source.rating, line);
+    }
+    if (news.length) {
+      el('h3', 'Headlines', out); const ul = el('ul', '', out);
+      for (const n of news) { const li = el('li', '', ul); link(n.title, n.url, li); el('small', ' · ' + n.outlet + ' · ' + n.date + ' · reputability: ' + (d.outlets[n.outlet] || 'unrated, not on my list'), li); }
+    }
+    if (preds.length) {
+      el('h3', 'Predictions for 2027', out); const pg = el('div', '', out, 'grid');
+      for (const p of preds) {
+        const card = el('div', '', pg, 'card'); el('span', p.scope, card, 'tag'); el('div', p.title, card); el('small', 'Watch: ' + p.watch, card);
+        for (const s of p.sources) { const line = el('div', '', card); link(s.name, s.url, line); el('small', ' · ' + s.rating, line); }
+      }
     }
   }
 }
@@ -38,6 +91,7 @@ $('f').addEventListener('submit', async (ev) => {
     const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: bytes(box.salt), iterations: box.iterations, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
     data = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(box.iv) }, key, bytes(box.ct))));
   } catch (e) { $('m').textContent = "That didn't open it."; return; }
-  $('f').remove(); render(data);
+  $('f').remove(); render(data, null);
+  try { const r = await fetch(DATA_URL, { cache: 'no-store' }); if (r.ok) render(data, await r.json()); } catch (e) {}
 });
 </script></body></html>
