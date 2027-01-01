@@ -1,0 +1,15 @@
+name: Probe TikTok public trend page
+on:
+  push:
+    branches: [tmp-probe-tiktok]
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          curl -sSL -m 30 -A 'Mozilla/5.0 (compatible; command-center)' -o page -w 'HTTP %{http_code} %{size_download} bytes, ended at %{url_effective}\n' 'https://ads.tiktok.com/business/creativecenter/inspiration/popular/hashtag/pc/en'
+          grep -o '"hashtagName":"[^"]*"' page | head -20 || echo 'no hashtag names in page'
+          grep -o '<script id="__NEXT_DATA__"' page | head -1 || echo 'no embedded data block'
+          grep -o '<title>[^<]*</title>' page | head -1 || true
