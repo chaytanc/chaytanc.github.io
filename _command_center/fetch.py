@@ -565,6 +565,55 @@ def maps(last, failed):
             out += [m for m in last if m['id'] == spec['id']]
     return out
 
+# What people are suddenly looking up. Both are free public feeds.
+GOOGLE_TRENDS = 'https://trends.google.com/trending/rss?geo=US'
+WIKI_TOP = 'https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/'
+NOT_ARTICLES = ('Main_Page', 'Special:', 'Wikipedia:', 'Portal:', 'File:', 'Help:', 'Category:', 'Template:')
+ADULT = re.compile(r'porn|xxx|xnxx|xvideos|onlyfans|\\bsex\\b', re.I)
+
+def google_searches():
+    """Google's fast-rising US searches, each with the first news story it lists."""
+    out = []
+    for it in ET.fromstring(get(GOOGLE_TRENDS)).iter('item'):
+        found = {}
+        for node in it.iter():
+            found.setdefault(node.tag.split('}')[-1], (node.text or '').strip())
+        term, url = found.get('title', ''), found.get('news_item_url', '')
+        if term and not ADULT.search(term):
+            out.append({'term': term, 'traffic': found.get('approx_traffic', ''), 'story': found.get('news_item_title', ''),
+                        'outlet': found.get('news_item_source', ''), 'url': url if url.startswith('https://') else ''})
+    return out[:10]
+
+def wiki_day(day):
+    return json.loads(get(WIKI_TOP + day.strftime('%Y/%m/%d')))['items'][0]['articles']
+
+def wiki_views():
+    """The most viewed English Wikipedia articles of the latest full day. New means not on the list a week before."""
+    today = dt.datetime.now(dt.timezone.utc).date()
+    try:
+        day = today - dt.timedelta(days=1)
+        top = wiki_day(day)
+    except OSError:  # yesterday is not published yet
+        day = today - dt.timedelta(days=2)
+        top = wiki_day(day)
+    before = {a['article'] for a in wiki_day(day - dt.timedelta(days=7))}
+    rows = [a for a in top if not a['article'].startswith(NOT_ARTICLES) and not ADULT.search(a['article'])]
+    return {'date': day.isoformat(), 'articles': [{'title': a['article'].replace('_', ' '), 'views': a['views'], 'new': a['article'] not in before,
+            'url': 'https://en.wikipedia.org/wiki/' + urllib.parse.quote(a['article'])} for a in rows[:10]]}
+
+def trending(last, failed):
+    out = {}
+    for key, fn in (('google', google_searches), ('wikipedia', wiki_views)):
+        try:
+            out[key] = fn()
+            if not out[key]:
+                raise ValueError('empty')
+        except Exception as e:
+            failed.append(f'trending {key}: {type(e).__name__} {str(e)[:80]}')
+            if last.get(key):
+                out[key] = last[key]
+    return out
+
 def headlines(out_dir, result):
     state_file = out_dir / 'state.json'
     state = json.loads(state_file.read_text()) if state_file.exists() else {}
@@ -594,7 +643,7 @@ def spoken(result):
     """The smart filter's headlines alone, small enough to fetch and read aloud. Open questions are left out."""
     sections = {trend: [{'title': s['title'], 'outlet': s['outlet'], 'date': s['date'], 'lead': name == 'big'} for name in ('big', 'miss') for s in lists[name]]
                 for trend, lists in result['smart'].items() if not trend.startswith('q_')}
-    return {'fetched': result['fetched'], 'sections': sections}
+    return {'fetched': result['fetched'], 'sections': sections, 'trending': result.get('trending', {})}
 
 def main(out):
     out = Path(out)
@@ -609,6 +658,7 @@ def main(out):
     previous = json.loads(out.read_text()) if out.exists() else {}
     result['maps'] = maps(previous.get('maps', []), result['failed'])
     result['sectors'] = sectors(previous.get('sectors', []), result['failed'])
+    result['trending'] = trending(previous.get('trending', {}), result['failed'])
     if previous:  # a source that fails today keeps its last numbers instead of going blank
         last = previous.get('metrics', {})
         for key in METRICS:
@@ -623,6 +673,7 @@ def main(out):
         print('map', m['id'], len(m['values']), m['date'], 'home', m['values'].get('WA', m['values'].get('USA')), 'range', min(m['values'].values()), max(m['values'].values()), 'past', {n: len(v) for n, v in m.get('past', {}).items()})
     print('sectors', [(x['code'], x['date'], x['change'].get('1')) for x in result['sectors']])
     print('new', {k: result['metrics'].get(k, [None])[-1] for k in ('bitcoin', 'ether', 'farm_prices', 'world_food_prices', 'hunger_world', 'drought_us', 'tone_inflation', 'tone_unemployment', 'tone_china', 'tone_protest')})
+    print('trending', {k: len(v) for k, v in result['trending'].items()}, [x['term'] for x in result['trending'].get('google', [])][:5], [x['title'] for x in result['trending'].get('wikipedia', {}).get('articles', [])][:5])
     print('failed', result['failed'])
 
 if __name__ == '__main__':

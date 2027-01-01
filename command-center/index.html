@@ -442,6 +442,29 @@ function sectorCard(out) {
     el('small', name + ': farming ' + part(farm) + ', manufacturing ' + part(make), card);
   }
 }
+// What people are suddenly searching for and reading about.
+function lookingUp(out) {
+  const t = data?.trending;
+  if (!t?.google && !t?.wikipedia) return;
+  const card = el('div', '', out, 'card'); el('h3', 'What people are looking up', card);
+  if (t.google) {
+    el('div', 'Rising Google searches, United States', card);
+    const ul = el('ul', '', card);
+    for (const g of t.google.slice(0, 6)) {
+      const li = el('li', '', ul); el('span', g.term, li); if (g.traffic) el('small', ' · ' + g.traffic + ' searches', li);
+      if (g.url) { el('small', ' · ', li); link(g.story || 'Story', g.url, li); el('small', ' · ' + g.outlet, li); }
+    }
+    el('small', 'Source: Google Trends · reputability: High: Google’s own counts, rounded down', card);
+  }
+  if (t.wikipedia) {
+    el('div', 'Most read on English Wikipedia, ' + t.wikipedia.date, card);
+    const ul = el('ul', '', card);
+    for (const a of t.wikipedia.articles.slice(0, 6)) {
+      const li = el('li', '', ul); link(a.title, a.url, li); el('small', ' · ' + fmt(a.views) + ' views' + (a.new ? ' · new this week' : ''), li);
+    }
+    el('small', 'Source: Wikimedia page view counts · reputability: High', card);
+  }
+}
 function searchesBox(id, out) {
   const spec = data?.searches?.[id];
   if (!spec) return;
@@ -610,7 +633,7 @@ function draw() {
     el('p', t.question, out);
     if (!query) signList(t, out);
     if (!query && (scope === 'All' || t.scopes.includes(scope))) mapView(t, out);
-    if (!query && t.id === 'mood') toneBox(out);
+    if (!query && t.id === 'mood') { lookingUp(out); toneBox(out); }
     if (!query && t.id === 'industry' && scope !== 'State' && scope !== 'Seattle') sectorCard(out);
     const headlines = () => {
       if (opts.news === 'Off') return;

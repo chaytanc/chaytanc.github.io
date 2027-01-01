@@ -16,6 +16,8 @@ The numbers and headlines are not secret. `.github/workflows/command-center.yml`
 
 Adding a trend takes an entry in `searches.json`, any new series in `fetch.py`, and the trend's name, question and charts in the encrypted content, under the same key.
 
+- `trending` in `metrics.json` and `headlines.json`: rising US searches (Google Trends RSS) and the most read English Wikipedia articles (Wikimedia page view API), shown under Mood and culture.
+
 ## Hand-entered numbers and signs of change
 
 - `BY_HAND` in `fetch.py` holds figures with no free feed. Add a row when the publisher releases a new one.
