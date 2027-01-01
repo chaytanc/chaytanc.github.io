@@ -1,107 +1,101 @@
 {
- "fetched": "2026-12-31T22:09+00:00",
+ "fetched": "2027-01-01T07:38+00:00",
  "sections": {
   "ai_work": [
    {
-    "title": "Google says cutting-edge AI code stolen in Christmas hack",
-    "outlet": "BBC",
+    "title": "Google system breached by hacker who stole AI model code",
+    "outlet": "The Star",
     "date": "2026-12-30",
     "lead": true
    },
    {
-    "title": "Google says the Gemini hack was material. It hasn\u2019t said why",
-    "outlet": "CNBC",
-    "date": "2026-12-30",
+    "title": "AI-powered hackers breach settlement accounts at more than 50 Chinese payment firms, central bank warns",
+    "outlet": "CEO Economy",
+    "date": "2026-12-27",
     "lead": true
    },
    {
-    "title": "North Korea\u2019s Hackers Used American AI to Steal Faces, Files and Crypto",
-    "outlet": "WSJ",
-    "date": "2026-12-26",
+    "title": "The worst hacks, breaches, and cyberattacks of 2026",
+    "outlet": "TechCrunch",
+    "date": "2026-12-30",
     "lead": true
    }
   ],
   "living": [
    {
-    "title": "Corporate America Keeps Raising Prices\u2014and Customers Are Paying",
-    "outlet": "WSJ",
-    "date": "2026-12-26",
+    "title": "Ray Dalio Says America Will Pay Its Debts but the Dollars It Pays With Will Be Worth Less",
+    "outlet": "Yahoo Finance",
+    "date": "2026-12-30",
     "lead": true
    },
    {
-    "title": "Maryland healthcare costs rise as federal policy changes threaten coverage",
-    "outlet": "Baltimore Sun",
-    "date": "2026-12-26",
+    "title": "New year, new minimum wage for New Jersey",
+    "outlet": "NJ Spotlight News",
+    "date": "2026-12-31",
     "lead": true
    },
    {
-    "title": "Insured but not assured: the high cost of falling ill in Southeast Asia",
-    "outlet": "South China Morning Post",
-    "date": "2026-12-25",
-    "lead": true
-   },
-   {
-    "title": "Health Costs Are Skyrocketing\u2014and Companies Are Facing Brutal Choices",
-    "outlet": "WSJ",
+    "title": "Disney and Albertsons drop working spouses from health plans: How to stay covered",
+    "outlet": "Yahoo Finance",
     "date": "2026-12-28",
-    "lead": false
+    "lead": true
    }
   ],
   "inequality": [
    {
-    "title": "California Democrats want to make businesses \u2018pay their fair share.\u2019 It\u2019s not clear how",
-    "outlet": "CalMatters",
-    "date": "2026-12-30",
+    "title": "Becerra Pushes Tax Hikes on Wealthy, but Legislature\u2019s Support Remains Uncertain",
+    "outlet": "The Hemet & San Jacinto Chronicle",
+    "date": "2026-12-31",
     "lead": true
    }
   ],
   "china_tech": [
    {
-    "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
-    "outlet": "BBC",
-    "date": "2026-12-28",
+    "title": "China Set to Start With Measured Retaliation Over US Chip Curbs",
+    "outlet": "Bloomberg.com",
+    "date": "2026-12-31",
     "lead": true
    },
    {
-    "title": "Trump signals selective China chip curbs, Beijing vows to retaliate",
-    "outlet": "South China Morning Post",
-    "date": "2026-12-25",
-    "lead": true
-   },
-   {
-    "title": "Exclusive | \u2018More powerful than rare earths\u2019: China has plenty of ways to hit back at the US",
-    "outlet": "South China Morning Post",
-    "date": "2026-12-29",
-    "lead": true
-   },
-   {
-    "title": "Demand surges, but hurdles persist. How far can China\u2019s chip drive go in 2027?",
+    "title": "Trump signs car ban, Nasa space bill targeting China, as Beijing condemns move",
     "outlet": "South China Morning Post",
     "date": "2026-12-31",
+    "lead": true
+   },
+   {
+    "title": "China\u2019s fiscal overhaul, Xi-Trump summits: the year\u2019s biggest economic stories",
+    "outlet": "South China Morning Post",
+    "date": "2026-12-31",
+    "lead": true
+   },
+   {
+    "title": "Will Chinese tech giants keep going with their massive AI spending in 2027?",
+    "outlet": "South China Morning Post",
+    "date": "2027-01-01",
     "lead": false
    }
   ],
   "robots": [
    {
-    "title": "XPeng CEO says humanoid robots could become more profitable than its cars",
-    "outlet": "TechCrunch",
-    "date": "2026-12-29",
+    "title": "In the humanoid robot arms race, China and the US hustle for a battlefield edge",
+    "outlet": "South China Morning Post",
+    "date": "2026-12-28",
     "lead": true
    },
    {
-    "title": "Tech That Will Change Your Life in 2027 From AI Agents to Humanoid Robots",
-    "outlet": "WSJ",
-    "date": "2026-12-31",
+    "title": "HD Hyundai Heavy Industries Signs First Industrial Transition Agreement in Shipbuilding",
+    "outlet": "\uc870\uc120\uc77c\ubcf4",
+    "date": "2026-12-30",
     "lead": true
    },
    {
-    "title": "Humanoid robots: Are machines ready to work alongside us?",
-    "outlet": "DW.com",
-    "date": "2026-12-29",
+    "title": "Japan\u2019s Donut Robotics to Debut a Humanoid Controlled by Brain Waves at CES\u00ae 2027",
+    "outlet": "The Ames Tribune",
+    "date": "2026-12-28",
     "lead": true
    },
    {
-    "title": "Chinese Robot Firms Jump 59% to Top U.S. at CES 2027",
+    "title": "Show Is Over: Robot Race Shifts to Making Money [CES 2027 Preview]",
     "outlet": "Seoul Economic Daily",
     "date": "2026-12-28",
     "lead": false
@@ -109,77 +103,77 @@
   ],
   "industry": [
    {
-    "title": "China's factory activity contracts for a third straight month",
-    "outlet": "CNBC",
+    "title": "China's manufacturing PMI edges up in December, indicating continued expansion in manufacturing production: expert",
+    "outlet": "Global Times",
     "date": "2026-12-31",
     "lead": true
    },
    {
-    "title": "DATAWATCH: Russia's services PMI falls to 48.9 in December",
-    "outlet": "Yahoo Finance",
+    "title": "El Nino drought hits kharif and rabi crops, but India unlikely to face foodgrain shortage: Shivraj Chouhan",
+    "outlet": "The Economic Times",
     "date": "2026-12-30",
     "lead": true
    },
    {
-    "title": "Russia's manufacturing sector returns to growth in December as PMI rises to 51.9",
-    "outlet": "PropNewsTime",
-    "date": "2026-12-30",
+    "title": "US strikes put Cuba\u2019s nickel and cobalt reserves in focus",
+    "outlet": "Nation Thailand",
+    "date": "2026-12-29",
     "lead": true
    }
   ],
   "democracy": [
    {
-    "title": "Nigeria opposition ADC appeals ruling threatening Atiku's presidential bid",
-    "outlet": "Reuters",
-    "date": "2026-12-29",
-    "lead": true
-   },
-   {
-    "title": "Supreme Court rejects Trump administration's attempt to restrict mail-in voting",
-    "outlet": "ABC News - Breaking News, Latest News and Videos",
-    "date": "2026-12-30",
-    "lead": true
-   },
-   {
-    "title": "Georgia Democrat urges state Supreme Court to reinstate his midterm win",
+    "title": "Georgia Supreme Court takes up Democrat\u2019s fight to keep GOP from claiming seat he won",
     "outlet": "Democracy Docket",
+    "date": "2026-12-28",
+    "lead": true
+   },
+   {
+    "title": "PA court dismisses challenge to 17-year election delay, rules postponement matter of sovereignty",
+    "outlet": "The Jerusalem Post",
     "date": "2026-12-31",
     "lead": true
    },
    {
-    "title": "Wisconsin Supreme Court will pause decision in gerrymander case until Dems can propose a new map next year",
-    "outlet": "Democracy Docket",
+    "title": "Court battles shaping the 2027 elections",
+    "outlet": "Vanguard News",
     "date": "2026-12-31",
-    "lead": false
+    "lead": true
    },
    {
-    "title": "Trump\u2019s proof of citizenship order for overseas voters \u2018unlawful,\u2019 federal judge says",
+    "title": "Judge temporarily bars Texas from handing voter data to Trump\u2019s DOJ",
     "outlet": "Democracy Docket",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "lead": false
    }
   ],
   "protests": [
    {
-    "title": "Connecticut demonstrators rally against U.S. strikes on Cuba",
-    "outlet": "CT Insider",
-    "date": "2026-12-31",
+    "title": "Mainers gather to protest U.S. strikes on Cuba",
+    "outlet": "The Portland Press Herald",
+    "date": "2026-12-30",
     "lead": true
    },
    {
-    "title": "Johnstown demonstrators protest U.S. military strikes against Cuba",
-    "outlet": "WJAC",
-    "date": "2026-12-31",
+    "title": "Police investigating after rival groups clash at Cuba demonstration in Glasgow",
+    "outlet": "BBC",
+    "date": "2026-12-30",
     "lead": true
    },
    {
-    "title": "Thousands of Cubans march in Havana to oppose US attack",
+    "title": "Trump's Cuba strikes defy voters' midterm rebuke",
     "outlet": "Reuters",
     "date": "2026-12-28",
     "lead": true
    },
    {
-    "title": "Hezbollah protesters block roads near Lebanon\u2019s central bank",
+    "title": "Kristen Gyles | The wolf of Washington",
+    "outlet": "Jamaica Gleaner",
+    "date": "2027-01-01",
+    "lead": false
+   },
+   {
+    "title": "Protests rock Indian city over \u2018AI-generated exam paper\u2019",
     "outlet": "Al Jazeera",
     "date": "2026-12-31",
     "lead": false
@@ -187,45 +181,39 @@
   ],
   "demographics": [
    {
-    "title": "How is Ho Chi Minh City striving to encourage childbirth?: Part 2 - 5 million VND per woman who gives birth to two children before age 35, and what else?",
-    "outlet": "Vietnam.vn",
-    "date": "2026-12-31",
-    "lead": true
-   },
-   {
-    "title": "Utah population reaches 3.59 million as growth continues to slow",
-    "outlet": "Utah Policy",
-    "date": "2026-12-31",
-    "lead": true
-   },
-   {
-    "title": "Taiwan to introduce monthly child allowance as birth rate hits record low",
-    "outlet": "Korea JoongAng Daily",
+    "title": "Vietnam\u2019s most populous city records lowest fertility rate",
+    "outlet": "Tuoi Tre News | The News Gateway to Vietnam",
     "date": "2026-12-30",
     "lead": true
    },
    {
-    "title": "Thailand debates \u2018singles tax\u2019 82 years after wartime levy",
-    "outlet": "Nation Thailand",
-    "date": "2026-12-28",
+    "title": "Riverside County Experiences Rare Population Decline Amid Decades Of Growth",
+    "outlet": "Patch",
+    "date": "2026-12-29",
+    "lead": true
+   },
+   {
+    "title": "US Losing One Person Every Two Minutes Through Negative Net Migration",
+    "outlet": "Newsweek",
+    "date": "2026-12-31",
     "lead": false
    }
   ],
   "world": [
    {
-    "title": "Commodities enter 2027 unloved, under positioned and technically challenged - Saxo Bank",
-    "outlet": "\u0628\u0648\u0627\u0628\u0629 \u0627\u0644\u062a\u0643\u0646\u0648\u0644\u0648\u062c\u064a\u0627 \u0627\u0644\u0645\u0627\u0644\u064a\u0629",
-    "date": "2026-12-31",
+    "title": "Trump raises US auto tariffs on Canada in trade war escalation",
+    "outlet": "BBC",
+    "date": "2027-01-01",
     "lead": true
    },
    {
-    "title": "Iraq Shifts the Risks of Hormuz Oil Shipments to Buyers",
-    "outlet": "Crude Oil Prices Today | OilPrice.com",
-    "date": "2026-12-28",
+    "title": "Current price of oil as of December 29, 2026",
+    "outlet": "Fortune",
+    "date": "2026-12-29",
     "lead": true
    },
    {
-    "title": "From oil prices to artificial intelligence, what will drive energy investment in 2027?",
+    "title": "China\u2019s oil purchases could support crude prices in 2027, complicating OPEC+ strategy",
     "outlet": "Oil & Gas 360",
     "date": "2026-12-30",
     "lead": true
@@ -233,135 +221,141 @@
   ],
   "power": [
    {
-    "title": "US solar industry fights back against Trump\u2019s renewables crackdown",
-    "outlet": "Financial Times",
+    "title": "Coherent Is Down 13% in Five Trading Sessions. What Will It Take to Get COHR Stock Back to $280?",
+    "outlet": "Yahoo Finance",
     "date": "2026-12-30",
     "lead": true
    }
   ],
   "local": [
    {
-    "title": "WaState's emission report far from reaching 2030 requirements",
-    "outlet": "Missoula Current",
+    "title": "Alaska and Hawaiian Plan Four New Seattle Routes for 2027",
+    "outlet": "TravelWires",
+    "date": "2026-12-30",
+    "lead": true
+   },
+   {
+    "title": "Kraken Face Struggling Canucks in Vancouver NHL Matchup",
+    "outlet": "Peradaban.id",
     "date": "2026-12-31",
     "lead": true
    },
    {
-    "title": "HUBRIS: Donald Trump\u2019s Attack On Cuba",
-    "outlet": "The Seattle Medium",
-    "date": "2026-12-31",
-    "lead": true
-   },
-   {
-    "title": "Seahawks Elevate Joe Mixon Ahead of Christmas Game Against Rams",
-    "outlet": "\uc7ac\uacbd\uc77c\ubcf4",
-    "date": "2026-12-26",
+    "title": "Seattle U Faces No 1 Illinois to Boost National Profile",
+    "outlet": "Peradaban.id",
+    "date": "2026-12-30",
     "lead": true
    }
   ],
   "climate": [
    {
-    "title": "Wisconsin Greenhouse Gas Emissions Decline 14 Percent",
-    "outlet": "TCH Daily News",
-    "date": "2026-12-30",
-    "lead": true
-   },
-   {
-    "title": "Karnataka allows borewell drilling under Rs 6,000-crore rural development scheme",
-    "outlet": "The New Indian Express",
+    "title": "Prairie storms, record rainfall and destructive tornadoes among Canada's top weather stories of 2026",
+    "outlet": "DiscoverMooseJaw",
     "date": "2026-12-31",
     "lead": true
    },
    {
-    "title": "Warning signs everywhere say experts as nature struggles under climate extremes",
-    "outlet": "Newswav",
+    "title": "Choking fires, deadly heat and devastating floods: 2026 in extreme weather",
+    "outlet": "PreventionWeb.net",
     "date": "2026-12-28",
+    "lead": true
+   },
+   {
+    "title": "[New Year's Address] Kim Seonghwan: \"Speed Up Large-Scale Renewable Energy Deployment... Convert 30% of New Cars to EVs\"",
+    "outlet": "\uc544\uc2dc\uc544\uacbd\uc81c",
+    "date": "2027-01-01",
     "lead": true
    }
   ],
   "markets": [
    {
-    "title": "Canadian 10-year bond yield rises as global debt selloff pressures markets",
+    "title": "Michael Burry Says the AI Bubble Is Busted, Warns on Nvidia and Shorts Palantir (PLTR) Again",
     "outlet": "Yahoo Finance",
     "date": "2026-12-29",
     "lead": true
    },
    {
-    "title": "If 2026 was the year of living dangerously, 2027 looks like a straight choice between boom and bust | Larry Elliott",
-    "outlet": "The Guardian",
+    "title": "US bond yields end 2026 above 5% for first time since 2001: What\u2019s driving the surge?",
+    "outlet": "CNBC TV18",
     "date": "2026-12-31",
     "lead": true
    },
    {
-    "title": "Vietnam grants SCEX its first crypto exchange license as regulated market takes shape",
-    "outlet": "The Block",
-    "date": "2026-12-28",
+    "title": "Prediction: This Stock Market Bubble Will Burst in 2027, and 1 Popular Stock Could Crash With It",
+    "outlet": "Nasdaq",
+    "date": "2026-12-29",
     "lead": true
    },
    {
-    "title": "New York\u2019s tax hikes could make municipal bonds more lucrative than the S&P 500",
-    "outlet": "New York Post",
-    "date": "2026-12-30",
+    "title": "JPMorgan CEO Jamie Dimon warns \u2018someone\u2019s gonna get hurt\u2019 as one debt triggers big risk for retirees",
+    "outlet": "Yahoo Finance",
+    "date": "2026-12-31",
     "lead": false
    }
   ],
   "wars": [
    {
-    "title": "Iran says it is ready for renewed war as Trump weighs resuming strikes",
+    "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
+    "outlet": "BBC",
+    "date": "2026-12-31",
+    "lead": true
+   },
+   {
+    "title": "UN rights chief urges probe of strike in Sudan that killed Al Jazeera cameraman",
     "outlet": "Reuters",
     "date": "2026-12-31",
     "lead": true
    },
    {
-    "title": "Rwanda deepens role in Congo conflict despite peace push, UN report says",
-    "outlet": "Reuters",
+    "title": "Trump claims Putin wants to end Ukraine war but Zelenskyy doesn't",
+    "outlet": "ABC News - Breaking News, Latest News and Videos",
     "date": "2026-12-31",
     "lead": true
    },
    {
-    "title": "Russia and Ukraine enter 2-day New Year\u2019s ceasefire and swap hundreds more prisoners",
-    "outlet": "AP News",
+    "title": "In rare move, Trump administration continues TPS legal status for Ukraine",
+    "outlet": "Al Jazeera",
     "date": "2026-12-31",
-    "lead": true
+    "lead": false
    },
    {
-    "title": "Sudan denies Ethiopian charge of killing civilians by shelling border town",
-    "outlet": "Reuters",
+    "title": "On the streets of Sudan, hopes of unity fade as war casts shadow over 2027",
+    "outlet": "Al Jazeera",
     "date": "2026-12-31",
     "lead": false
    }
   ],
   "europe": [
    {
-    "title": "Macron Calls on French to Resist Defeatism in Presidential Vote",
-    "outlet": "Bloomberg",
-    "date": "2026-12-31",
+    "title": "How Europe's far-right parties compare to Germany's hardline AfD",
+    "outlet": "DW.com",
+    "date": "2026-12-26",
     "lead": true
    },
    {
-    "title": "Emmanuel Macron to deliver final New Year's speech as French president",
-    "outlet": "France 24",
-    "date": "2026-12-31",
+    "title": "France's Macron urges 'spirit of resistance' in final New Year's address",
+    "outlet": "The Hawk",
+    "date": "2027-01-01",
     "lead": true
    },
    {
-    "title": "- Europe\u2019s Rightward Shift: Implications For Malaysia And Southeast Asia",
-    "outlet": "Bernama",
+    "title": "Elections 2027: votes in over 40 countries to reshape international politics",
+    "outlet": "Newswav",
     "date": "2026-12-31",
     "lead": true
    }
   ],
   "mood": [
    {
-    "title": "Amupitan \u2018s leadership rebuilding confidence, restoring public trust in Nigeria\u2019s electoral system \u2014 Group",
-    "outlet": "Blueprint Newspapers",
+    "title": "2027: Opposition Parties Identify Eight Threats To Credible Polls, Warn Of Electoral Risks",
+    "outlet": "LEADERSHIP Newspapers",
     "date": "2026-12-31",
     "lead": true
    },
    {
-    "title": "2027 Polls: CCC Warns INEC, Courts Over Confusion on Candidates\u2019 Status, Rising Electoral Violence",
-    "outlet": "Politics Digest",
-    "date": "2026-12-31",
+    "title": "Anatomy of A Misread Model: Scenario, Sentiment and Structure in Nigeria\u2019s 2027 Presidential Election",
+    "outlet": "THISDAYLIVE",
+    "date": "2026-12-30",
     "lead": true
    }
   ]
