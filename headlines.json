@@ -1,367 +1,343 @@
 {
- "fetched": "2027-01-01T20:29+00:00",
+ "fetched": "2027-01-02T07:07+00:00",
  "sections": {
   "ai_work": [
    {
-    "title": "8 new state laws aimed at keeping work and life more human in 2027",
-    "outlet": "Business Insider",
-    "date": "2027-01-01",
-    "lead": true
-   },
-   {
-    "title": "Google system breached by hacker who stole AI model code",
-    "outlet": "The Star",
+    "title": "EXCLUSIVE: Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, person says",
+    "outlet": "Reuters",
     "date": "2026-12-30",
     "lead": true
    },
    {
-    "title": "Asia Nations Face New Cyber Attacks as Hackers Expand Targets",
-    "outlet": "Bloomberg.com",
+    "title": "Google Gemini AI Breach: Hacker Reportedly Steals Model Code",
+    "outlet": "NewsBricks",
+    "date": "2026-12-30",
+    "lead": true
+   },
+   {
+    "title": "AI Hackers Breach Over 50 Chinese Payment Firms, Putting Cybersecurity Stocks in Focus",
+    "outlet": "TipRanks",
     "date": "2026-12-27",
     "lead": true
    }
   ],
   "living": [
    {
-    "title": "The new year brings new wages, healthcare cuts and tariffs to the US",
-    "outlet": "Al Jazeera",
-    "date": "2027-01-01",
-    "lead": true
-   },
-   {
-    "title": "Ray Dalio Says America Will Pay Its Debts but the Dollars It Pays With Will Be Worth Less",
-    "outlet": "Yahoo Finance",
-    "date": "2026-12-30",
-    "lead": true
-   },
-   {
-    "title": "New year, new minimum wage for New Jersey",
-    "outlet": "NJ Spotlight News",
-    "date": "2026-12-31",
-    "lead": true
-   }
-  ],
-  "inequality": [
-   {
-    "title": "Don\u2019t Lift the Social Security Tax Cap",
-    "outlet": "National Review",
-    "date": "2026-12-31",
-    "lead": true
-   }
-  ],
-  "china_tech": [
-   {
-    "title": "Inside the new US chip bill: What it targets, how China might retaliate, and what\u2019s next",
+    "title": "Higher wages bring New Year cheer to women workers in Asia but rising cost threaten gains",
     "outlet": "The Star",
     "date": "2027-01-01",
     "lead": true
    },
    {
-    "title": "US chip curbs on China set to become law, risking renewed trade tensions",
+    "title": "Could America Ever Have Free Healthcare? Experts Weigh In",
+    "outlet": "Yahoo Finance",
+    "date": "2027-01-01",
+    "lead": true
+   },
+   {
+    "title": "He Cheers as the Dollar Jumps 9% at 66 Because It's Supposed to Bring Prices Down. Then He Realizes What That Does to His Next Social Security Raise",
+    "outlet": "24/7 Wall St.",
+    "date": "2027-01-02",
+    "lead": true
+   },
+   {
+    "title": "Private hospitals face harder test in medical bill issue",
+    "outlet": "The Star",
+    "date": "2027-01-01",
+    "lead": false
+   },
+   {
+    "title": "Gov. Deb Haaland takes office with focus on affordability after historic New Mexico election",
+    "outlet": "ABC News - Breaking News, Latest News and Videos",
+    "date": "2026-12-31",
+    "lead": false
+   }
+  ],
+  "inequality": [
+   {
+    "title": "In 2027, we need to tax wealth properly",
+    "outlet": "Funding the Future",
+    "date": "2027-01-02",
+    "lead": true
+   }
+  ],
+  "china_tech": [
+   {
+    "title": "US restricts China's access to AI chips following Nvidia scandal",
     "outlet": "Reuters",
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "lead": true
    },
    {
-    "title": "Jacky Liang funeral, Labubu under fire: 7 US-China relations reads",
+    "title": "South Korea\u2019s annual exports rise fastest in 53 years amid uneven growth fears",
     "outlet": "South China Morning Post",
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "lead": true
    },
    {
-    "title": "Opinion | US AI models are pulling ahead, but Beijing still has an edge",
+    "title": "\u2018Good news\u2019 coming: China teases chip gains at Z.ai amid tightening US curbs",
     "outlet": "South China Morning Post",
-    "date": "2027-01-01",
+    "date": "2026-12-31",
+    "lead": true
+   },
+   {
+    "title": "Breaking China, Asia, HK News, Opinions and Insights",
+    "outlet": "South China Morning Post",
+    "date": "2027-01-02",
     "lead": false
    }
   ],
   "robots": [
    {
-    "title": "Tesla posts the first videos of its new Optimus humanoids playing a soccer match",
-    "outlet": "Business Insider",
-    "date": "2027-01-01",
-    "lead": true
-   },
-   {
-    "title": "OpenAI-backed robot company 1X is shipping its humanoids \u2014 only to friends and family",
-    "outlet": "Business Insider",
-    "date": "2026-12-29",
-    "lead": true
-   },
-   {
-    "title": "In the humanoid robot arms race, China and the US hustle for a battlefield edge",
-    "outlet": "South China Morning Post",
-    "date": "2026-12-28",
-    "lead": true
-   },
-   {
-    "title": "Chinese humanoid robots head for Italian factories. Keep the keys at home",
-    "outlet": "Il Politico Web",
-    "date": "2026-12-29",
-    "lead": false
-   }
-  ],
-  "industry": [
-   {
-    "title": "El Nino drought hits kharif and rabi crops, but India unlikely to face foodgrain shortage: Shivraj Chouhan",
-    "outlet": "The Economic Times",
-    "date": "2026-12-30",
-    "lead": true
-   },
-   {
-    "title": "Moa nickel-cobalt mine to signal US strategy on Cuba, expert says",
-    "outlet": "BNamericas",
-    "date": "2026-12-29",
-    "lead": true
-   },
-   {
-    "title": "China Manufacturing PMI Contracts for Third Straight Month; High-Tech Index Hits Over One-Year Low",
-    "outlet": "VOCO News",
-    "date": "2027-01-01",
-    "lead": true
-   }
-  ],
-  "democracy": [
-   {
-    "title": "Georgia Supreme Court takes up Democrat\u2019s fight to keep GOP from claiming seat he won",
-    "outlet": "Democracy Docket",
-    "date": "2026-12-28",
-    "lead": true
-   },
-   {
-    "title": "PA court dismisses challenge to 17-year election delay, rules postponement matter of sovereignty",
-    "outlet": "The Jerusalem Post",
-    "date": "2026-12-31",
-    "lead": true
-   },
-   {
-    "title": "Court battles shaping the 2027 elections",
-    "outlet": "Vanguard News",
-    "date": "2026-12-31",
-    "lead": true
-   },
-   {
-    "title": "New Year\u2019s resolutions for American democracy: What we want to see in 2027",
-    "outlet": "Democracy Docket",
-    "date": "2027-01-01",
-    "lead": false
-   }
-  ],
-  "protests": [
-   {
-    "title": "Mainers gather to protest U.S. strikes on Cuba",
-    "outlet": "The Portland Press Herald",
-    "date": "2026-12-30",
-    "lead": true
-   },
-   {
-    "title": "Police investigating after rival groups clash at Cuba demonstration in Glasgow",
-    "outlet": "BBC",
-    "date": "2026-12-30",
-    "lead": true
-   },
-   {
-    "title": "Trump's Cuba strikes defy voters' midterm rebuke",
-    "outlet": "Reuters",
-    "date": "2026-12-28",
-    "lead": true
-   },
-   {
-    "title": "Venezuelan opposition leader Machado calls for protests demanding elections",
-    "outlet": "Al Jazeera",
-    "date": "2027-01-01",
-    "lead": false
-   },
-   {
-    "title": "Kristen Gyles | The wolf of Washington",
-    "outlet": "Jamaica Gleaner",
-    "date": "2027-01-01",
-    "lead": false
-   }
-  ],
-  "demographics": [
-   {
-    "title": "How is Ho Chi Minh City striving to promote childbirth? - Final part: Don't create pressure, create favorable conditions.",
-    "outlet": "Vietnam.vn",
-    "date": "2027-01-01",
-    "lead": true
-   },
-   {
-    "title": "Howard Schultz Is Leaving Seattle Before Its 9.9% Income Tax Starts in 2028. The State Tax That Hits Estates Over $3 Million Is Already Here",
-    "outlet": "24/7 Wall St.",
-    "date": "2027-01-01",
-    "lead": true
-   },
-   {
-    "title": "Vietnam\u2019s most populous city records lowest fertility rate",
-    "outlet": "Tuoi Tre News | The News Gateway to Vietnam",
-    "date": "2026-12-30",
-    "lead": true
-   },
-   {
-    "title": "Opinion | Why China and Europe should cooperate to support Africa",
-    "outlet": "South China Morning Post",
-    "date": "2026-12-30",
-    "lead": false
-   }
-  ],
-  "world": [
-   {
-    "title": "Current price of oil as of December 29, 2026",
-    "outlet": "Fortune",
-    "date": "2026-12-29",
-    "lead": true
-   },
-   {
-    "title": "US-Iran war: 7 things UAE residents need to know today (Jan. 1, 2027)",
+    "title": "Watch: Tesla's humanoid robots take on soccer without humans",
     "outlet": "Gulf News",
     "date": "2027-01-01",
     "lead": true
    },
    {
-    "title": "China\u2019s oil purchases could support crude prices in 2027, complicating OPEC+ strategy",
-    "outlet": "Oil & Gas 360",
+    "title": "Who Will Use The 100,000 Robots Made Next Year?",
+    "outlet": "Yahoo Finance",
+    "date": "2026-12-31",
+    "lead": true
+   },
+   {
+    "title": "1X Ships First Neo Humanoid Robots, 2 Days Ahead Of Deadline",
+    "outlet": "Forbes",
+    "date": "2026-12-29",
+    "lead": true
+   }
+  ],
+  "industry": [
+   {
+    "title": "China Manufacturing PMI Rises as the Gap Between Suppliers Widens",
+    "outlet": "CEOWORLD magazine",
+    "date": "2027-01-02",
+    "lead": true
+   },
+   {
+    "title": "Extremadura farm closures exceed national rate as costs soar",
+    "outlet": "RUSSPAIN.com",
+    "date": "2027-01-01",
+    "lead": true
+   },
+   {
+    "title": "US-China rare earth feud risks \u2018domino effect,\u2019 mining CEO says",
+    "outlet": "Mining.com",
+    "date": "2026-12-31",
+    "lead": true
+   }
+  ],
+  "democracy": [
+   {
+    "title": "ADC-PCC Challenges AbdulRazaq over Court Ruling, Says Atiku\u2019s Candidacy Not in Dispute",
+    "outlet": "THISDAYLIVE",
+    "date": "2027-01-02",
+    "lead": true
+   },
+   {
+    "title": "Wisconsin Supreme Court pauses challenge to congressional district maps",
+    "outlet": "Wisconsin State Journal",
+    "date": "2026-12-31",
+    "lead": true
+   },
+   {
+    "title": "Texas argues pro-voting lawsuit cannot yet block it from giving voter rolls to DOJ",
+    "outlet": "Democracy Docket",
+    "date": "2026-12-31",
+    "lead": false
+   }
+  ],
+  "protests": [
+   {
+    "title": "Seattle protesters condemn U.S. strikes on Cuba as Cuban-Americans elsewhere celebrate",
+    "outlet": "KIRO 7 News Seattle",
+    "date": "2026-12-29",
+    "lead": true
+   },
+   {
+    "title": "Cuba deploys military vehicle in Havana after US strike",
+    "outlet": "Al Jazeera",
+    "date": "2026-12-31",
+    "lead": true
+   },
+   {
+    "title": "Glasgow police investigate alleged assault on woman at protest over US attack on Cuba",
+    "outlet": "The Guardian",
+    "date": "2026-12-30",
+    "lead": true
+   },
+   {
+    "title": "US-Israel strikes target Iran\u2019s supreme leader and other officials",
+    "outlet": "Al Jazeera",
+    "date": "2027-01-02",
+    "lead": false
+   },
+   {
+    "title": "Why this Cuban-American Seattle poet has \u2018mixed feelings\u2019 after the U.S. attack in Havana",
+    "outlet": "KUOW",
+    "date": "2026-12-30",
+    "lead": false
+   }
+  ],
+  "demographics": [
+   {
+    "title": "Net International Migration Sends Census Population Clock Backward",
+    "outlet": "immigration-analytics.com",
+    "date": "2027-01-01",
+    "lead": true
+   },
+   {
+    "title": "PH fertility rate drops to historic low as family planning gaps persist",
+    "outlet": "Explained PH",
+    "date": "2026-12-31",
+    "lead": true
+   },
+   {
+    "title": "Will over-65s outnumber children in the UK? PwC forecasts it for 2027, a first on record",
+    "outlet": "Nacionale",
+    "date": "2026-12-30",
+    "lead": true
+   }
+  ],
+  "world": [
+   {
+    "title": "Vast Network of Gulf Oil Transfers Shifts to Evade Iran Attacks",
+    "outlet": "Bloomberg.com",
+    "date": "2026-12-30",
+    "lead": true
+   },
+   {
+    "title": "Energy Investors Watch Shipping and Refining Risks in 2027",
+    "outlet": "cwibc.co.id",
+    "date": "2027-01-02",
+    "lead": true
+   },
+   {
+    "title": "Two LNG Tankers Alter Course From Florida Straits After US Strikes on Cuba: Data Shows",
+    "outlet": "Insurance Journal",
     "date": "2026-12-30",
     "lead": true
    }
   ],
   "power": [
    {
-    "title": "Inside the lobbying war over the US AI laws",
-    "outlet": "The Guardian",
-    "date": "2027-01-01",
+    "title": "2026 Year in Review",
+    "outlet": "Reuters",
+    "date": "2026-12-31",
     "lead": true
    }
   ],
   "local": [
    {
-    "title": "Trump\u2019s reckless Cuba attack ramps up global instability | Seattle Times",
-    "outlet": "Buffalo News",
-    "date": "2026-12-30",
-    "lead": true
-   },
-   {
-    "title": "Seattle mayor reflects on first year in office, lays out 2027 priorities",
-    "outlet": "KOMO",
+    "title": "Seattle welcomes 2027 with fireworks and drones at the Space Needle",
+    "outlet": "LiveNOW from FOX",
     "date": "2027-01-01",
-    "lead": true
-   },
-   {
-    "title": "Alaska and Hawaiian Plan Four New Seattle Routes for 2027",
-    "outlet": "TravelWires",
-    "date": "2026-12-30",
     "lead": true
    }
   ],
   "climate": [
    {
-    "title": "Maha drought crisis deepens: Nine more talukas added to the list, total hits 325",
-    "outlet": "Social News XYZ",
-    "date": "2026-12-29",
-    "lead": true
-   },
-   {
-    "title": "Pune water cuts: PMC announces alternate-day supply from Dec 30, strict rules & \u20b910,000 fine for wastage",
-    "outlet": "Livemint",
-    "date": "2026-12-27",
-    "lead": true
-   },
-   {
-    "title": "Choking fires, deadly heat and devastating floods: 2026 in extreme weather",
-    "outlet": "PreventionWeb.net",
-    "date": "2026-12-28",
-    "lead": true
-   }
-  ],
-  "markets": [
-   {
-    "title": "Wall Street Is Entering 2027 With a $1.5 Trillion Bubble (No, Not AI) Possibly Bursting Before Our Eyes",
-    "outlet": "Yahoo Finance",
-    "date": "2027-01-01",
-    "lead": true
-   },
-   {
-    "title": "These Are The Make-or-Break Forces Underlying AI and Markets in 2027",
-    "outlet": "Bloomberg.com",
-    "date": "2026-12-30",
-    "lead": true
-   },
-   {
-    "title": "Michael Burry Says the AI Bubble Is Busted, Warns on Nvidia and Shorts Palantir (PLTR) Again",
-    "outlet": "Yahoo Finance",
-    "date": "2026-12-29",
-    "lead": true
-   },
-   {
-    "title": "JPMorgan CEO Jamie Dimon warns \u2018someone\u2019s gonna get hurt\u2019 as one debt triggers big risk for retirees",
-    "outlet": "Yahoo Finance",
-    "date": "2026-12-31",
-    "lead": false
-   }
-  ],
-  "wars": [
-   {
-    "title": "Trump says 'nothing imminent' on Iran strikes as Tehran seeks regional talks",
-    "outlet": "Reuters",
-    "date": "2026-12-31",
-    "lead": true
-   },
-   {
-    "title": "Iran 'ready for war' as President Trump considers potential new strikes",
-    "outlet": "ABC News - Breaking News, Latest News and Videos",
-    "date": "2027-01-01",
-    "lead": true
-   },
-   {
-    "title": "Trump claims Putin wants to end Ukraine war but Zelenskyy doesn't",
-    "outlet": "ABC News - Breaking News, Latest News and Videos",
-    "date": "2026-12-31",
-    "lead": true
-   },
-   {
-    "title": "Stolen cars, lost livelihoods: Sudanese pledge to recover losses from war",
-    "outlet": "Al Jazeera",
-    "date": "2027-01-01",
-    "lead": false
-   }
-  ],
-  "europe": [
-   {
-    "title": "2027: The elections that could reshape Europe's political future",
+    "title": "Climate change: Flooding, drought, fire and heat waves around the world",
     "outlet": "DW.com",
     "date": "2027-01-01",
     "lead": true
    },
    {
-    "title": "Macron Bids Farewell in Final New Year\u2019s Address: \u2018Honor of My Life\u2019",
-    "outlet": "Newsweek",
+    "title": "Climate change: A global challenge entering 2027",
+    "outlet": "Vietnam.vn",
+    "date": "2027-01-02",
+    "lead": true
+   },
+   {
+    "title": "El Nino could bring earlier heat and drought risks to Vietnam in 2027",
+    "outlet": "english.vov.vn",
+    "date": "2027-01-02",
+    "lead": true
+   }
+  ],
+  "markets": [
+   {
+    "title": "\"The Big Short\" Michael Burry: AI Bubble Has Burst \u2013 Why Now Isn\u2019t the Time to Short Nvidia",
+    "outlet": "36Kr",
+    "date": "2026-12-29",
+    "lead": true
+   },
+   {
+    "title": "Benefit Street Sees Limited AI Contagion Risk in Private Credit",
+    "outlet": "Thailand Business News",
+    "date": "2027-01-02",
+    "lead": true
+   },
+   {
+    "title": "Best AI Stocks to Buy in 2027: 10 Top Picks & How to Invest",
+    "outlet": "The Motley Fool",
     "date": "2027-01-01",
     "lead": true
    },
    {
-    "title": "How Europe\u2019s march to the right could shape 2027",
-    "outlet": "The Independent",
+    "title": "3 Indian Bank Stocks With Retail Credit Exposure In A Higher Rate Cycle",
+    "outlet": "Yahoo Finance",
+    "date": "2027-01-01",
+    "lead": false
+   }
+  ],
+  "wars": [
+   {
+    "title": "China's Xi calls for peaceful Taiwan ties as Trump remarks stir concern",
+    "outlet": "Reuters",
+    "date": "2026-12-31",
+    "lead": true
+   },
+   {
+    "title": "Xi has reasons to wait on Taiwan despite Trump invasion warning",
+    "outlet": "The Japan Times",
+    "date": "2026-12-31",
+    "lead": true
+   },
+   {
+    "title": "Why does Gadarif matter in Sudan\u2019s war?",
+    "outlet": "Al Jazeera",
+    "date": "2026-12-31",
+    "lead": false
+   }
+  ],
+  "europe": [
+   {
+    "title": "2027 French presidential election: all the key dates to know before the two rounds of voting",
+    "outlet": "Entrevue.fr",
+    "date": "2027-01-01",
+    "lead": true
+   },
+   {
+    "title": "2027, a pivotal election year that could radically alter Europe's face",
+    "outlet": "Le Monde.fr",
+    "date": "2027-01-01",
+    "lead": true
+   },
+   {
+    "title": "From France to Nigeria, the elections that will shape the world in 2027",
+    "outlet": "Firstpost",
     "date": "2027-01-01",
     "lead": true
    }
   ],
   "mood": [
    {
-    "title": "Confidence in Mahama government\u2019s anti-corruption fight drops to 50.2% \u2013 Poll",
-    "outlet": "Adomonline.com",
-    "date": "2027-01-01",
+    "title": "Seoul Loneliness Hotline Finds 7 in 10 Callers Are Middle-Aged",
+    "outlet": "Seoul Economic Daily",
+    "date": "2026-12-29",
     "lead": true
    },
    {
-    "title": "2027: Opposition Parties Identify Eight Threats To Credible Polls, Warn Of Electoral Risks",
-    "outlet": "LEADERSHIP Newspapers",
-    "date": "2026-12-31",
+    "title": "Loneliness Is Not Just a Modern Problem, Study Finds",
+    "outlet": "TechnoSports Media Group",
+    "date": "2027-01-02",
     "lead": true
    },
    {
-    "title": "Fall 2026 Vanderbilt Statewide Poll reveals economic concerns, disapproval of Trump and AI",
-    "outlet": "The Vanderbilt Hustler",
-    "date": "2026-12-31",
+    "title": "Between Family Visits: What AI Companions Can and Can\u2019t Do for Older Adults Living Alone",
+    "outlet": "Impakter",
+    "date": "2026-12-28",
     "lead": true
    }
   ]
@@ -369,138 +345,138 @@
  "trending": {
   "google": [
    {
-    "term": "college playoff bracket",
-    "traffic": "500+",
-    "story": "2026-27 CFP First-Round Odds: Results For All 4 Games",
-    "outlet": "FOX Sports",
-    "url": "https://www.foxsports.com/stories/college-football/2026-27-cfp-first-round-odds-lines-spreads-what-know-all-4-games"
-   },
-   {
-    "term": "heisman trophy",
+    "term": "cairns taipans",
     "traffic": "200+",
-    "story": "Did Heisman Voters Get It Wrong With Jeremiah Smith?",
-    "outlet": "247Sports",
-    "url": "https://247sports.com/video/did-heisman-voters-get-it-wrong-with-jeremiah-smith-14995058/"
+    "story": "Basketball coach faces lengthy ban after 'impending violence' threat",
+    "outlet": "BBC",
+    "url": "https://www.bbc.com/sport/basketball/articles/cm7006wplwjyo"
    },
    {
-    "term": "dean butler",
-    "traffic": "500+",
-    "story": "\u2018Little House on the Prairie\u2019s Dean Butler Reveals Michael Landon\u2019s One Request of Him",
-    "outlet": "IMDb",
-    "url": "https://www.imdb.com/fr/news/ni66173938/?ref_=nwc_art_perm"
+    "term": "maria timofeeva",
+    "traffic": "100+",
+    "story": "January 2, 2027: Caroline Dolehide vs Oksana Selekhmeteva Tennis Prediction Market",
+    "outlet": "Robinhood",
+    "url": "https://robinhood.com/us/en/prediction-markets/tennis/events/5c08389f-92f4-4ae4-bddd-f8c651e6e730/"
    },
    {
-    "term": "dick vitale",
-    "traffic": "500+",
-    "story": "New Cowboys Rumors on Bill Belichick, Mike Tomlin, Potential HC Targets Amid Schottenheimer Buzz",
-    "outlet": "Bleacher Report",
-    "url": "https://bleacherreport.com/articles/25551816-new-cowboys-rumors-bill-belichick-mike-tomlin-potential-hc-targets-amid-schottenheimer-buzz"
-   },
-   {
-    "term": "flyers vs sharks",
+    "term": "insurance",
     "traffic": "2000+",
-    "story": "Flyers at Sharks projected lineups",
-    "outlet": "NHL.com",
-    "url": "https://www.nhl.com/news/philadelphia-flyers-san-jose-sharks-game-preview-january-1-2027"
+    "story": "What will impact your wallet in 2027? Economic analyst offers his list",
+    "outlet": "WBFF",
+    "url": "https://foxbaltimore.com/news/nation-world/what-will-impact-your-wallet-in-2027-economic-analyst-offers-his-list"
    },
    {
-    "term": "devils vs ducks",
-    "traffic": "1000+",
-    "story": "Devils at Ducks projected lineups",
-    "outlet": "NHL.com",
-    "url": "https://www.nhl.com/news/new-jersey-devils-anaheim-ducks-game-preview-january-1-2027"
+    "term": "joseph baena",
+    "traffic": "100+",
+    "story": "Katherine Schwarzenegger Shares Family Christmas Photos With Parents Maria Shriver and Arnold",
+    "outlet": "People.com",
+    "url": "https://people.com/katherine-schwarzenegger-shares-family-christmas-photos-with-parents-maria-shriver-arnold-12433033"
    },
    {
-    "term": "siena basketball",
+    "term": "cuban drones",
+    "traffic": "5000+",
+    "story": "Inside the Cuban military drone facility hit by US airstrikes",
+    "outlet": "CNN",
+    "url": "https://www.cnn.com/2027/01/01/americas/inside-cuban-drone-facility-us-airstrikes-intl-latam"
+   },
+   {
+    "term": "mortgage loan rates today",
     "traffic": "500+",
-    "story": "Arizona 24-14 Duke (Dec 28, 2026) Final Score",
-    "outlet": "ESPN",
-    "url": "https://www.espn.com/college-football/game/_/gameId/401915453/duke-arizona"
+    "story": "Average US 30-year mortgage rate rises to 7.25%, the highest in six weeks",
+    "outlet": "ABC News - Breaking News, Latest News and Videos",
+    "url": "https://abcnews.com/Business/wireStory/average-us-30-year-mortgage-rate-rises-725-139283810"
    },
    {
-    "term": "kyngstonn viliamu-asa",
-    "traffic": "500+",
-    "story": "Notre Dame Defense Bolstered with the Return of Kyngstonn Viliamu-Asa in Cotton Bowl",
-    "outlet": "247Sports",
-    "url": "https://247sports.com/college/notre-dame/article/notre-dame-fighting-irish-defense-bolstered-with-the-return-of-star-linebacker-kyngstonn-viliamu-asa-in-cotton-bowl-against-iowa-hawkeyes-295005841/"
+    "term": "how many episodes in season 3 of p valley",
+    "traffic": "10000+",
+    "story": "P-Valley Season 3 Episode 7 Preview: Release Date, Time & Where To Watch",
+    "outlet": "The Review Geek",
+    "url": "https://www.thereviewgeek.com/pvalley-s3e7releasedate/"
    },
    {
-    "term": "the debut movie",
+    "term": "iphone 20",
     "traffic": "500+",
-    "story": "A Breakout the Very First Time He Stepped on Set",
-    "outlet": "The New York Times",
-    "url": "https://www.nytimes.com/2026/12/30/movies/eldar-isgandarov-the-debut-club-kid.html"
+    "story": "iPhone 20 Pro\u2019s secret revealed: how Apple\u2019s new curved display hides its bezels",
+    "outlet": "PhoneArena",
+    "url": "https://www.phonearena.com/news/iphone-20-pro-secret-revealed-how-apples-new-curved-display-hides-its-bezels_id185876"
    },
    {
-    "term": "amanda serrano",
+    "term": "hayden christensen",
     "traffic": "500+",
-    "story": "SERRANO VS. FALZON | Post-Fight Press Conference \u2014 MVP",
-    "outlet": "Most Valuable Promotions",
-    "url": "https://mostvaluablepromotions.com/videos/serrano-vs-falzon-post-fight-press-conference-lrnzy"
+    "story": "Hayden Christensen Movies and TV Shows, and What\u2019s on Disney+",
+    "outlet": "Digital Boom",
+    "url": "https://adigitalboom.com/culture/hayden-christensen-movies-and-tv-shows/"
+   },
+   {
+    "term": "rosario dawson",
+    "traffic": "2000+",
+    "story": "Star Wars: Ahsoka Season 2 - Final Trailer Revealed",
+    "outlet": "StarWars.com",
+    "url": "https://www.starwars.com/news/ahsoka-final-trailer-podcast-announce"
    }
   ],
   "wikipedia": {
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "articles": [
     {
      "title": "Avengers: Doomsday",
-     "views": 274387,
+     "views": 280088,
      "new": false,
      "url": "https://en.wikipedia.org/wiki/Avengers%3A_Doomsday"
     },
     {
+     "title": "New Year's Day",
+     "views": 248016,
+     "new": true,
+     "url": "https://en.wikipedia.org/wiki/New_Year%27s_Day"
+    },
+    {
+     "title": "Mary Bell",
+     "views": 239758,
+     "new": true,
+     "url": "https://en.wikipedia.org/wiki/Mary_Bell"
+    },
+    {
      "title": "King (2026 film)",
-     "views": 220669,
+     "views": 196178,
      "new": false,
      "url": "https://en.wikipedia.org/wiki/King_%282026_film%29"
     },
     {
      "title": "Werwulf",
-     "views": 184047,
+     "views": 183810,
      "new": false,
      "url": "https://en.wikipedia.org/wiki/Werwulf"
     },
     {
-     "title": "Deaths in 2026",
-     "views": 154974,
-     "new": false,
-     "url": "https://en.wikipedia.org/wiki/Deaths_in_2026"
-    },
-    {
-     "title": "Irandu Vaanam",
-     "views": 147504,
+     "title": "Journey (band)",
+     "views": 147476,
      "new": true,
-     "url": "https://en.wikipedia.org/wiki/Irandu_Vaanam"
+     "url": "https://en.wikipedia.org/wiki/Journey_%28band%29"
     },
     {
      "title": "Harry Potter (TV series)",
-     "views": 125013,
+     "views": 145876,
      "new": false,
      "url": "https://en.wikipedia.org/wiki/Harry_Potter_%28TV_series%29"
     },
     {
-     "title": "Dune: Part Three",
-     "views": 115905,
+     "title": "Irandu Vaanam",
+     "views": 141203,
      "new": false,
-     "url": "https://en.wikipedia.org/wiki/Dune%3A_Part_Three"
+     "url": "https://en.wikipedia.org/wiki/Irandu_Vaanam"
     },
     {
-     "title": "Mary Bell",
-     "views": 98033,
+     "title": "Steve Perry",
+     "views": 140570,
      "new": true,
-     "url": "https://en.wikipedia.org/wiki/Mary_Bell"
+     "url": "https://en.wikipedia.org/wiki/Steve_Perry"
     },
     {
-     "title": "New Year's Eve",
-     "views": 92074,
+     "title": "Andy Cohen",
+     "views": 139180,
      "new": true,
-     "url": "https://en.wikipedia.org/wiki/New_Year%27s_Eve"
-    },
-    {
-     "title": "National Payments Corporation of India",
-     "views": 89898,
-     "new": false,
-     "url": "https://en.wikipedia.org/wiki/National_Payments_Corporation_of_India"
+     "url": "https://en.wikipedia.org/wiki/Andy_Cohen"
     }
    ]
   }
